@@ -6,7 +6,7 @@ import {
   ACCENTS,
   APPEARANCE_KEY,
   DEFAULT_APPEARANCE,
-} from "@/PROFILECOMPONENTS/providers/appearancePreferences";
+} from "@/PROFILE_COMPONENTS/providers/appearancePreferences";
 
 const DEFAULTS = {
   ...DEFAULT_APPEARANCE,
@@ -173,14 +173,12 @@ root.style.setProperty("--accent-color", accent.hex);
     root.classList.toggle("dark", dark);
     root.dataset.theme = dark ? "dark" : "light";
 
-    root.style.setProperty(
-      "--app-font-size",
+    root.style.fontSize =
       preferences.fontSize === "Small"
         ? "14px"
         : preferences.fontSize === "Large"
           ? "18px"
-          : "16px"
-    );
+          : "16px";
 
     root.style.setProperty(
       "--eye-warmth",

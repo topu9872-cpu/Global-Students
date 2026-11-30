@@ -1,0 +1,482 @@
+"use client";
+
+import { useState, type FormEvent } from "react";
+import {
+  Bell,
+  Check,
+  Eye,
+  Heart,
+  Palette,
+  PersonStanding,
+  Plus,
+  X,
+} from "lucide-react";
+import { ACCENTS } from "@/PROFILE_COMPONENTS/providers/appearancePreferences";
+import {
+  SettingsCard as Card,
+  SettingsDropdown,
+  SettingsField as Field,
+  SettingsLabel as Label,
+  SettingsToggle as Toggle,
+  ThemePreview,
+  getSettingsFieldClass,
+  type AppearancePreferences,
+} from "@/PROFILE_COMPONENTS/SettingsSections";
+
+export function SettingsPreferenceSections({
+  appearance,
+  dark,
+  accent,
+  onAppearanceChange,
+  textScaling,
+  onTextScalingChange,
+}: {
+  appearance: AppearancePreferences;
+  dark: boolean;
+  accent: string;
+  onAppearanceChange: (patch: Partial<AppearancePreferences>) => void;
+  textScaling: string;
+  onTextScalingChange: (value: string) => void;
+}) {
+  const [notifications, setNotifications] = useState({
+    push: true,
+    email: true,
+    opportunity: true,
+    community: true,
+  });
+  const [subjects, setSubjects] = useState([
+    "Computer Science",
+    "Study Abroad",
+  ]);
+  const [addingSubject, setAddingSubject] = useState(false);
+  const [newSubject, setNewSubject] = useState("");
+  const [accessibility, setAccessibility] = useState({
+    highContrast: true,
+    reducedMotion: true,
+    screenReader: true,
+  });
+  const dividerClass = dark ? "border-slate-700" : "border-slate-200";
+  const fieldClass = getSettingsFieldClass(dark);
+
+  const addSubject = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const value = newSubject.trim();
+    if (value && !subjects.includes(value)) {
+      setSubjects((current) => [...current, value]);
+    }
+    setNewSubject("");
+    setAddingSubject(false);
+  };
+
+  return (
+    <>
+      <Card
+        icon={<Palette className="h-6 w-6" style={{ color: accent }} />}
+        title="Appearance"
+        desc="Make your workspace feel like yours"
+        dark={dark}
+      >
+        <div className="w-full space-y-7">
+          <section>
+            <div className="mb-3 flex items-center justify-between">
+              <div>
+                <h3 className="text-sm font-bold">Theme</h3>
+                <p className="mt-1 text-xs text-slate-400">
+                  Choose your display preference
+                </p>
+              </div>
+              <span className="text-xs font-medium capitalize text-slate-400">
+                {appearance.themeMode}
+              </span>
+            </div>
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 sm:gap-3">
+              {(
+                [
+                  ["light", "Light"],
+                  ["dark", "Dark"],
+                  ["system", "System"],
+                ] as const
+              ).map(([id, label]) => {
+                const active = appearance.themeMode === id;
+                return (
+                  <button
+                    key={id}
+                    type="button"
+                    onClick={() => onAppearanceChange({ themeMode: id })}
+                    style={active ? { borderColor: accent } : undefined}
+                    className={`w-full rounded-xl border p-3 text-left transition-all ${
+                      active
+                        ? dark
+                          ? "bg-slate-800 shadow-sm"
+                          : "bg-white shadow-sm"
+                        : dark
+                          ? "border-slate-700 bg-slate-800/40 hover:bg-slate-800"
+                          : "border-slate-200 bg-slate-50 hover:bg-white"
+                    }`}
+                  >
+                    <div className="hidden sm:block">
+                      <ThemePreview id={id} accent={accent} />
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs font-semibold">{label}</span>
+                      {active && (
+                        <Check
+                          className="h-4 w-4"
+                          style={{ color: accent }}
+                        />
+                      )}
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </section>
+
+          <section className={`border-t pt-6 ${dividerClass}`}>
+            <div className="mb-4">
+              <h3 className="text-sm font-bold">Accent Color</h3>
+              <p className="mt-1 text-xs text-slate-400">
+                Personalize buttons, highlights and active elements
+              </p>
+            </div>
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
+              {ACCENTS.map((color) => {
+                const selected = appearance.accentId === color.id;
+                return (
+                  <button
+                    key={color.id}
+                    type="button"
+                    onClick={() => onAppearanceChange({ accentId: color.id })}
+                    aria-label={`${color.id} accent color`}
+                    aria-pressed={selected}
+                    className={`flex w-full min-w-0 items-center gap-2 rounded-xl border p-2 transition-all sm:gap-2.5 sm:p-2.5 ${
+                      selected
+                        ? dark
+                          ? "bg-slate-800"
+                          : "bg-white shadow-sm"
+                        : dark
+                          ? "border-slate-700 hover:bg-slate-800"
+                          : "border-slate-200 hover:bg-slate-50"
+                    }`}
+                    style={selected ? { borderColor: accent } : undefined}
+                  >
+                    <span
+                      className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full"
+                      style={{ backgroundColor: color.hex }}
+                    >
+                      {selected && <Check className="h-3 w-3 text-white" />}
+                    </span>
+                    <span className="min-w-0 truncate text-xs font-medium capitalize">
+                      {color.id}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </section>
+
+          <section className={`border-t pt-6 ${dividerClass}`}>
+            <div className="flex items-center justify-between gap-4">
+              <div>
+                <h3 className="text-sm font-bold">Font Size</h3>
+                <p className="mt-1 text-xs text-slate-400">
+                  Adjust text for comfortable reading
+                </p>
+              </div>
+              <SettingsDropdown
+                label="Font Size"
+                value={appearance.fontSize}
+                onChange={(fontSize) =>
+                  onAppearanceChange({ fontSize })
+                }
+                options={["Small", "Normal", "Large"].map((size) => ({
+                  value: size,
+                  label: size,
+                }))}
+                dark={dark}
+                className="w-32"
+              />
+            </div>
+          </section>
+
+          <section
+            className={`rounded-2xl border p-4 ${
+              dark
+                ? "border-slate-700 bg-slate-800/50"
+                : "border-slate-200 bg-slate-50"
+            }`}
+          >
+            <div className="flex items-center justify-between gap-3">
+              <div className="flex items-center gap-3">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-500/10">
+                  <Eye className="h-5 w-5 text-amber-500" />
+                </div>
+                <div>
+                  <h3 className="text-sm font-bold">Eye Protection</h3>
+                  <p className="mt-1 text-xs text-slate-400">
+                    Reduce blue light and screen glare
+                  </p>
+                </div>
+              </div>
+              <Toggle
+                checked={appearance.eyeProtection}
+                onChange={(value) =>
+                  onAppearanceChange({ eyeProtection: value })
+                }
+                accent={accent}
+                dark={dark}
+              />
+            </div>
+            {appearance.eyeProtection && (
+              <div className="mt-5">
+                <div className="mb-2 flex justify-between">
+                  <span className="text-xs font-medium">Warmth Intensity</span>
+                  <span className="text-xs font-semibold text-amber-500">
+                    {appearance.eyeWarmth}%
+                  </span>
+                </div>
+                <input
+                  type="range"
+                  min="0"
+                  max="100"
+                  step="5"
+                  value={appearance.eyeWarmth}
+                  onChange={(event) =>
+                    onAppearanceChange({
+                      eyeWarmth: Number(event.target.value),
+                    })
+                  }
+                  className="w-full accent-amber-500"
+                />
+              </div>
+            )}
+            <div className={`mt-4 border-t pt-4 ${dividerClass}`}>
+              <div className="flex items-center justify-between gap-3">
+                <div>
+                  <p className="text-xs font-semibold">Automatic Schedule</p>
+                  <p className="mt-1 text-xs text-slate-400">
+                    Turn on Eye Protection at specific times
+                  </p>
+                </div>
+                <Toggle
+                  checked={appearance.eyeSchedule}
+                  onChange={(value) =>
+                    onAppearanceChange({ eyeSchedule: value })
+                  }
+                  accent={accent}
+                  dark={dark}
+                />
+              </div>
+              {appearance.eyeSchedule && (
+                <div className="mt-4 grid grid-cols-2 gap-3">
+                  {(
+                    [
+                      ["Start Time", "eyeStart", appearance.eyeStart],
+                      ["End Time", "eyeEnd", appearance.eyeEnd],
+                    ] as const
+                  ).map(([label, key, value]) => (
+                    <div key={key}>
+                      <Label text={label} dark={dark} />
+                      <input
+                        type="time"
+                        value={value}
+                        onChange={(event) =>
+                          onAppearanceChange({ [key]: event.target.value })
+                        }
+                        className={`${fieldClass} px-3`}
+                      />
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          </section>
+        </div>
+      </Card>
+
+      <Card
+        icon={
+          <Bell
+            className="h-6 w-6"
+            style={{ color: accent, fill: accent }}
+          />
+        }
+        title="Notifications"
+        desc="Choose what notifications you want"
+        dark={dark}
+      >
+        <div className="grid w-full grid-cols-2 gap-4 sm:grid-cols-4">
+          {(
+            [
+              ["push", "Push", "Notifications"],
+              ["email", "Email", "Notifications"],
+              ["opportunity", "Opportunity", "Alerts"],
+              ["community", "Community", "Notifications"],
+            ] as const
+          ).map(([key, top, bottom]) => (
+            <label
+              key={key}
+              className="flex cursor-pointer select-none items-center gap-2.5"
+            >
+              <Toggle
+                checked={notifications[key]}
+                onChange={(value) =>
+                  setNotifications((current) => ({ ...current, [key]: value }))
+                }
+                accent={accent}
+                dark={dark}
+              />
+              <span
+                className={`text-xs font-semibold leading-tight ${
+                  dark ? "text-slate-200" : "text-[#1E2B4D]"
+                }`}
+              >
+                {top}
+                <br />
+                {bottom}
+              </span>
+            </label>
+          ))}
+        </div>
+      </Card>
+
+      <Card
+        icon={
+          <Heart className="h-6 w-6" style={{ color: accent, fill: accent }} />
+        }
+        title="Content Preferences"
+        desc="Select your interests and preferred content"
+        dark={dark}
+      >
+        <div className="w-full">
+          <Label text="Preferred Subjects" dark={dark} />
+          <div className="flex flex-wrap items-center gap-2.5">
+            {subjects.map((subject) => (
+              <span
+                key={subject}
+                className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-semibold ${
+                  dark
+                    ? "border-slate-700 bg-slate-800 text-slate-200"
+                    : "border-[#C9DAFB] bg-[#E3ECFD] text-[#1447B8]"
+                }`}
+              >
+                {subject}
+                <button
+                  type="button"
+                  onClick={() =>
+                    setSubjects((current) =>
+                      current.filter((item) => item !== subject),
+                    )
+                  }
+                  aria-label={`Remove ${subject}`}
+                >
+                  <X className="h-3.5 w-3.5 opacity-75 hover:opacity-100" />
+                </button>
+              </span>
+            ))}
+            {addingSubject ? (
+              <form
+                onSubmit={addSubject}
+                className="inline-flex items-center gap-1.5"
+              >
+                <input
+                  value={newSubject}
+                  onChange={(event) => setNewSubject(event.target.value)}
+                  placeholder="Subject..."
+                  autoFocus
+                  className={`rounded-full border px-3 py-1 text-xs focus:outline-none ${
+                    dark
+                      ? "border-slate-600 bg-slate-800 text-white"
+                      : "border-blue-300 bg-white"
+                  }`}
+                />
+                <button
+                  type="submit"
+                  style={{ backgroundColor: accent }}
+                  className="rounded-full px-2.5 py-1 text-xs font-medium text-white"
+                >
+                  Add
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setAddingSubject(false)}
+                  aria-label="Cancel adding subject"
+                >
+                  <X className="h-4 w-4 text-slate-400" />
+                </button>
+              </form>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setAddingSubject(true)}
+                className={`inline-flex items-center gap-1 rounded-full border px-3.5 py-1.5 text-xs font-semibold ${
+                  dark
+                    ? "border-slate-700 bg-slate-800 text-slate-200"
+                    : "border-slate-200 bg-white text-[#1E2B4D]"
+                }`}
+              >
+                <Plus className="h-3.5 w-3.5 text-slate-400" />
+                Add More
+              </button>
+            )}
+          </div>
+        </div>
+      </Card>
+
+      <Card
+        icon={<PersonStanding className="h-7 w-7" style={{ color: accent }} />}
+        title="Accessibility"
+        desc="Make Global Students more accessible"
+        dark={dark}
+      >
+        <div className="flex w-full flex-wrap items-center justify-between gap-4">
+          <div className="flex flex-wrap items-center gap-6">
+            {(
+              [
+                ["highContrast", "High Contrast"],
+                ["reducedMotion", "Reduced Motion"],
+                ["screenReader", "Screen Reader"],
+              ] as const
+            ).map(([key, label]) => (
+              <label
+                key={key}
+                className="inline-flex cursor-pointer items-center gap-2.5"
+              >
+                <Toggle
+                  checked={accessibility[key]}
+                  onChange={(value) =>
+                    setAccessibility((current) => ({
+                      ...current,
+                      [key]: value,
+                    }))
+                  }
+                  accent={accent}
+                  dark={dark}
+                />
+                <span
+                  className={`text-xs font-semibold ${
+                    dark ? "text-slate-200" : "text-[#1E2B4D]"
+                  }`}
+                >
+                  {label}
+                </span>
+              </label>
+            ))}
+          </div>
+          <Field label="Text Scaling" dark={dark} className="min-w-32.5">
+            <SettingsDropdown
+              label="Text Scaling"
+              value={textScaling}
+              onChange={onTextScalingChange}
+              options={["90%", "Normal", "110%", "125%"].map((size) => ({
+                value: size,
+                label: size,
+              }))}
+              dark={dark}
+            />
+          </Field>
+        </div>
+      </Card>
+    </>
+  );
+}

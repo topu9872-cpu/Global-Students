@@ -1,5 +1,5 @@
 
-import ProfileHeader from "@/PROFILECOMPONENTS/ProfileHeader";
+import ProfileHeader from "@/PROFILE_COMPONENTS/ProfileHeader";
 import type { ReactNode } from "react";
 
 export default function ProfileLayout({

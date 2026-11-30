@@ -4,14 +4,17 @@ import { useState } from "react";
 import Image from "next/image";
 import { BadgeCheck, Crown } from "lucide-react";
 import {
+  FaBookOpen,
   FaCalendarAlt,
   FaGraduationCap,
   FaLock,
   FaMapMarkerAlt,
+  FaTrophy,
 } from "react-icons/fa";
 import { AiFillHome } from "react-icons/ai";
 import { FaPencil, FaShield } from "react-icons/fa6";
 import { IoSettingsSharp } from "react-icons/io5";
+import { MdAccessTimeFilled } from "react-icons/md";
 
 const TABS = [
   { id: "overview", label: "Overview", Icon: AiFillHome },
@@ -40,7 +43,26 @@ const ProfileHeader = ({
     setInternalTab(id);
     onTabChange?.(id);
   };
-
+  const stats = [
+    {
+      label: "Enrolled Courses",
+      value: "12",
+      icon: FaBookOpen,
+      iconStyle: "text-[var(--stat-courses)]",
+    },
+    {
+      label: "Learning Hours",
+      value: "48.5h",
+      icon: MdAccessTimeFilled,
+      iconStyle: "text-[var(--stat-learning)]",
+    },
+    {
+      label: "Certificates",
+      value: "03",
+      icon: FaTrophy,
+      iconStyle: "text-[var(--stat-achievements)]",
+    },
+  ];
   return (
     <div className="mx-auto w-full max-w-6xl space-y-3 sm:space-y-4">
       {/* Profile Banner */}
@@ -135,12 +157,41 @@ const ProfileHeader = ({
                   <FaGraduationCap className="h-3.5 w-3.5 shrink-0 text-(--accent-color) sm:h-4 sm:w-4" />
                   <span className="truncate">Dream Big, Study Global</span>
                 </div>
+                <section className="flex flex-wrap items-center gap-6">
+                  {stats.map(({ label, value, icon: Icon, iconStyle }) => (
+                    <div
+                      key={label}
+                      className="flex items-center gap-3 py-1 px-2 rounded-full"
+                      style={{
+                        backgroundColor:
+                          "color-mix(in srgb, var(--accent-color) 10%, transparent)",
+                        borderColor: "var(--accent-color) ",
+                        color: "var(--text-primary)",
+                      }}
+                    >
+                      <div
+                        className={`flex size-11 shrink-0 items-center justify-center rounded-xl ${iconStyle}`}
+                      >
+                        <Icon className="text-xl " />
+                      </div>
+
+                      <div>
+                        <h3 className="text-xl font-semibold tracking-tight var(--text-primary)">
+                          {value}
+                        </h3>
+                        <p className="text-xs font-medium var(--text-primary)">
+                          {label}
+                        </p>
+                      </div>
+                    </div>
+                  ))}
+                </section>
               </div>
             </div>
 
             {/* Membership */}
-            <div className="relative flex flex-wrap items-center justify-between gap-2.5 border-t border-(--border-color)/50 pt-3 sm:gap-4 md:-top-5 md:flex-col md:items-end md:border-none md:pt-0">
-              <div className="flex flex-wrap items-center gap-2 md:flex-col md:items-end">
+            <div className="relative flex flex-wrap items-center justify-between gap-2.5 border-t border-(--border-color)/50 sm:gap-4 md:-top-5 md:flex-col md:items-end md:border-none md:pt-0">
+              <div className="flex flex-wrap items-center gap-4 md:flex-col md:items-end">
                 <button
                   type="button"
                   className="flex cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-bold transition-all active:scale-97 sm:gap-2 sm:text-sm"
