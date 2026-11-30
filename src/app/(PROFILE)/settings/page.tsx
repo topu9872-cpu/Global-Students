@@ -1,4 +1,4 @@
-import { LazyLoader } from "@/COMPONENTS/LazyLoder";
+import { LazyLoader } from "@/COMPONENTS/Shere/LazyLoder";
 
 const SettingsPageContent = LazyLoader(
   () => import("@/PROFILE_COMPONENTS/settings.SettingsPage"),

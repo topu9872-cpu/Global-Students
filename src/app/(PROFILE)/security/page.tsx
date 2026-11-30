@@ -1,4 +1,4 @@
-import { LazyLoader } from "@/COMPONENTS/LazyLoder";
+import { LazyLoader } from "@/COMPONENTS/Shere/LazyLoder";
 
 const SecurityPageContent = LazyLoader(
   () => import("@/PROFILE_COMPONENTS/security.SecurityPage"),
