@@ -186,7 +186,6 @@ export function SettingsPreferenceSections({
                   value: size,
                   label: size,
                 }))}
-                dark={dark}
                 className="w-32"
               />
             </div>
@@ -465,7 +464,6 @@ export function SettingsPreferenceSections({
                 value: size,
                 label: size,
               }))}
-              dark={dark}
             />
           </Field>
         </div>

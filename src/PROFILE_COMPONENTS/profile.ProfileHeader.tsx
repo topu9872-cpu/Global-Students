@@ -3,12 +3,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BadgeCheck, Crown } from "lucide-react";
+import { BadgeCheck } from "lucide-react";
 import {
   FaBookOpen,
   FaCalendarAlt,
   FaGraduationCap,
-  FaLock,
   FaMapMarkerAlt,
   FaTrophy,
 } from "react-icons/fa";
@@ -47,7 +46,6 @@ const TABS = [
     Icon: FaGraduationCap,
     href: "/academic",
   },
-  { id: "account", label: "Account", Icon: FaLock, href: "/account" },
   { id: "security", label: "Security", Icon: FaShield, href: "/security" },
   {
     id: "settings",
@@ -70,7 +68,7 @@ const ProfileHeader = ({
   return (
     <div className="mx-auto w-full max-w-6xl space-y-3 sm:space-y-4">
       {/* Profile Banner */}
-      <section className="relative isolate overflow-hidden rounded-2xl bg-(--card-bg) sm:rounded-3xl">
+      <section className="relative isolate overflow-hidden bg-(--card-bg)">
         <div className="relative flex min-h-57.5 items-center sm:min-h-65">
           {/* Background Image */}
           <div className="absolute inset-0 z-0">
@@ -80,7 +78,7 @@ const ProfileHeader = ({
               fill
               priority
               sizes="(max-width: 1200px) 100vw, 1200px"
-              className="object-cover"
+              className="rounded-b-3xl object-cover"
             />
           </div>
 
@@ -124,7 +122,7 @@ const ProfileHeader = ({
             {/* Profile Identity */}
             <div className="flex min-w-0 items-center gap-3.5 sm:gap-5">
               <div className="relative shrink-0">
-                <div className="relative h-18 w-18 overflow-hidden rounded-full border-4 border-(--card-bg) bg-slate-100 shadow-lg sm:h-28 sm:w-28">
+                <div className="relative h-18 w-18 overflow-hidden rounded-full border-4 border-(--card-bg) bg-(--page-bg) shadow-lg sm:h-28 sm:w-28">
                   <Image
                     src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=300&auto=format&fit=crop&q=80"
                     alt="Profile picture"
@@ -161,30 +159,32 @@ const ProfileHeader = ({
                   <FaGraduationCap className="h-3.5 w-3.5 shrink-0 text-(--accent-color) sm:h-4 sm:w-4" />
                   <span className="truncate">Dream Big, Study Global</span>
                 </div>
-                <section className="flex flex-wrap items-center gap-6">
+
+                <section className="grid grid-cols-3 gap-1.5 sm:gap-4">
                   {heaserStats.map(
                     ({ label, value, icon: Icon, iconStyle }) => (
                       <div
                         key={label}
-                        className="flex items-center gap-3 py-1 px-2 rounded-full"
+                        className="flex min-w-0 flex-col items-center gap-1 rounded-lg px-1 py-2 text-center sm:flex-row sm:gap-3 sm:rounded-xl sm:px-4 sm:py-3 sm:text-left"
                         style={{
                           backgroundColor:
                             "color-mix(in srgb, var(--accent-color) 10%, transparent)",
-                          borderColor: "var(--accent-color) ",
+                          border:
+                            "1px solid color-mix(in srgb, var(--accent-color) 20%, transparent)",
                           color: "var(--text-primary)",
                         }}
                       >
                         <div
-                          className={`flex size-11 shrink-0 items-center justify-center rounded-xl ${iconStyle}`}
+                          className={`flex size-7 shrink-0 items-center justify-center rounded-md sm:size-10 sm:rounded-xl ${iconStyle}`}
                         >
-                          <Icon className="text-xl " />
+                          <Icon className="text-sm sm:text-lg" />
                         </div>
 
-                        <div>
-                          <h3 className="text-xl font-semibold tracking-tight var(--text-primary)">
+                        <div className="min-w-0">
+                          <h3 className="text-sm font-semibold leading-tight sm:text-xl">
                             {value}
                           </h3>
-                          <p className="text-xs font-medium var(--text-primary)">
+                          <p className="truncate text-[9px] leading-tight sm:text-xs">
                             {label}
                           </p>
                         </div>
@@ -272,7 +272,7 @@ const ProfileHeader = ({
               className={`flex min-w-fit flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-full border border-(--accent-color) px-3 py-2 text-xs font-semibold whitespace-nowrap transition-all active:scale-97 sm:gap-2 sm:px-4 sm:py-3 sm:text-sm ${
                 active
                   ? "text-white shadow-sm"
-                  : "text-(--text-secondary) hover:bg-gray-200"
+                  : "text-(--text-secondary) hover:bg-(--page-bg)"
               }`}
             >
               <Icon

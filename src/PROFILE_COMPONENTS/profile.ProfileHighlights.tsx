@@ -377,7 +377,7 @@ const AchievementsCard: React.FC<AchievementsCardProps> = ({
   badges,
   onViewAll,
 }) => (
-  <div className="rounded-2xl border border-white/80 bg-[#F7FAFF]/90 p-5 shadow-[0_4px_20px_-4px_rgba(20,56,130,0.06)] transition-colors dark:border-slate-800 dark:bg-slate-900/80 dark:shadow-none">
+  <div className="rounded-2xl border border-(--border-color) bg-(--card-bg) p-5 shadow-sm transition-colors">
     <div className="mb-4 flex items-center justify-between">
       <div className="flex items-center gap-2">
         <FaTrophy className="h-4 w-4 text-(--accent-color)" />
@@ -414,7 +414,7 @@ const AchievementsCard: React.FC<AchievementsCardProps> = ({
 );
 
 const SocialLinksCard: React.FC<SocialLinksCardProps> = ({ links }) => (
-  <div className="rounded-2xl border border-white/80 bg-[#F7FAFF]/90 p-5 shadow-[0_4px_20px_-4px_rgba(20,56,130,0.06)] transition-colors dark:border-slate-800 dark:bg-slate-900/80 dark:shadow-none">
+  <div className="rounded-2xl border border-(--border-color) bg-(--card-bg) p-5 shadow-sm transition-colors">
     <div className="mb-2 flex items-center gap-2">
       <FiShare2 className="h-4 w-4 text-(--accent-color)" />
       <h3 className="font-semibold text-(--text-primary)">Social Links</h3>
@@ -438,7 +438,7 @@ const SocialLinksCard: React.FC<SocialLinksCardProps> = ({ links }) => (
         ))}
       </div>
     ) : (
-      <p className="rounded-xl bg-slate-50 px-3 py-4 text-center text-xs text-(--text-secondary) dark:bg-slate-800/50">
+      <p className="rounded-xl bg-(--page-bg) px-3 py-4 text-center text-xs text-(--text-secondary)">
         No social links added yet.
       </p>
     )}
@@ -446,7 +446,7 @@ const SocialLinksCard: React.FC<SocialLinksCardProps> = ({ links }) => (
 );
 
 const QuickActionsCard: React.FC<QuickActionsCardProps> = ({ onAction }) => (
-  <div className="rounded-2xl border border-white/80 bg-[#F7FAFF]/90 p-5 shadow-[0_4px_20px_-4px_rgba(20,56,130,0.06)] transition-colors dark:border-slate-800 dark:bg-slate-900/80 dark:shadow-none">
+  <div className="rounded-2xl border border-(--border-color) bg-(--card-bg) p-5 shadow-sm transition-colors">
     <div className="mb-4 flex items-center gap-2">
       <FiZap className="h-4 w-4 text-(--accent-color)" />
       <h3 className="font-semibold text-(--text-primary)">Quick Actions</h3>
@@ -456,7 +456,7 @@ const QuickActionsCard: React.FC<QuickActionsCardProps> = ({ onAction }) => (
       <button
         type="button"
         onClick={() => onAction("change-password")}
-        className="flex cursor-pointer items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-(--text-primary) shadow-sm transition hover:border-(--accent-color) dark:border-slate-700 dark:bg-slate-800 dark:shadow-none"
+        className="flex cursor-pointer items-center gap-2 rounded-xl border border-(--border-color) bg-(--card-bg) px-3 py-2.5 text-(--text-primary) shadow-sm transition hover:border-(--accent-color) hover:bg-(--page-bg)"
       >
         <FiLock className="h-3.5 w-3.5 shrink-0 text-(--accent-color)" />
         <span className="truncate">Change Password</span>
@@ -464,7 +464,7 @@ const QuickActionsCard: React.FC<QuickActionsCardProps> = ({ onAction }) => (
 
       <Link
         href="/profile/edit"
-        className="flex cursor-pointer items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-(--text-primary) shadow-sm transition hover:border-(--accent-color) dark:border-slate-700 dark:bg-slate-800 dark:shadow-none"
+        className="flex cursor-pointer items-center gap-2 rounded-xl border border-(--border-color) bg-(--card-bg) px-3 py-2.5 text-(--text-primary) shadow-sm transition hover:border-(--accent-color) hover:bg-(--page-bg)"
       >
         <FiEdit className="h-3.5 w-3.5 shrink-0 text-(--accent-color)" />
         <span className="truncate">Update Profile</span>
@@ -473,7 +473,7 @@ const QuickActionsCard: React.FC<QuickActionsCardProps> = ({ onAction }) => (
       <button
         type="button"
         onClick={() => onAction("download-certificate")}
-        className="flex cursor-pointer items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-(--text-primary) shadow-sm transition hover:border-(--accent-color) dark:border-slate-700 dark:bg-slate-800 dark:shadow-none"
+        className="flex cursor-pointer items-center gap-2 rounded-xl border border-(--border-color) bg-(--card-bg) px-3 py-2.5 text-(--text-primary) shadow-sm transition hover:border-(--accent-color) hover:bg-(--page-bg)"
       >
         <FiDownload className="h-3.5 w-3.5 shrink-0 text-(--accent-color)" />
         <span className="truncate">Download Certificate</span>
@@ -482,7 +482,7 @@ const QuickActionsCard: React.FC<QuickActionsCardProps> = ({ onAction }) => (
       <button
         type="button"
         onClick={() => onAction("logout")}
-        className="flex cursor-pointer items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-(--text-primary) shadow-sm transition hover:border-(--accent-color) dark:border-slate-700 dark:bg-slate-800 dark:shadow-none"
+        className="flex cursor-pointer items-center gap-2 rounded-xl border border-(--border-color) bg-(--card-bg) px-3 py-2.5 text-(--text-primary) shadow-sm transition hover:border-(--accent-color) hover:bg-(--page-bg)"
       >
         <FiLogOut className="h-3.5 w-3.5 shrink-0 text-(--accent-color)" />
         <span className="truncate">Logout</span>

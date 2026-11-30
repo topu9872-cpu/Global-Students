@@ -36,7 +36,7 @@ const TABS: EditProfileTab[] = [
 ];
 
 const inputClassName =
-  "h-11 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm font-medium text-[#1E2B4D] shadow-sm outline-none transition placeholder:text-slate-400 hover:border-slate-300 focus-visible:border-(--accent-color) focus-visible:ring-2 focus-visible:ring-(--accent-color) focus-visible:ring-offset-2 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:shadow-none dark:hover:border-slate-500 dark:focus-visible:ring-offset-slate-900";
+  "h-11 w-full rounded-xl border border-(--border-color) bg-(--card-bg) px-3.5 text-sm font-medium text-(--text-primary) shadow-sm outline-none transition placeholder:text-(--text-secondary) hover:border-(--accent-color) focus-visible:border-(--accent-color) focus-visible:ring-2 focus-visible:ring-(--accent-color) focus-visible:ring-offset-2 dark:[color-scheme:dark]";
 
 function Field({
   label,
@@ -70,10 +70,7 @@ export default function EditProfileForm({
 }: EditProfileFormProps) {
   const selectClassName = `${inputClassName} appearance-none pr-10`;
 
-  const updateSocialLink = (
-    id: string,
-    patch: Partial<ProfileSocialLink>,
-  ) => {
+  const updateSocialLink = (id: string, patch: Partial<ProfileSocialLink>) => {
     onUpdateField(
       "socialLinks",
       form.socialLinks.map((link) =>
@@ -101,8 +98,8 @@ export default function EditProfileForm({
   };
 
   return (
-    <section className="min-w-0 overflow-hidden rounded-2xl border border-white/80 bg-[#F7FAFF]/90 shadow-[0_4px_20px_-4px_rgba(20,56,130,0.06)] transition-colors dark:border-slate-800 dark:bg-slate-900/80 dark:shadow-none">
-      <div className="border-b border-slate-200 px-3 pt-3 dark:border-slate-700 sm:px-5 sm:pt-5">
+    <section className="min-w-0 overflow-hidden rounded-2xl border border-(--border-color) bg-(--card-bg) shadow-sm transition-colors">
+      <div className="border-b border-(--border-color) px-3 pt-3 sm:px-5 sm:pt-5">
         <div
           role="tablist"
           aria-label="Profile sections"
@@ -121,8 +118,8 @@ export default function EditProfileForm({
                 onClick={() => onTabChange(id)}
                 className={`flex min-h-11 items-center justify-center gap-2 rounded-t-xl border border-b-0 px-2.5 py-2 text-xs font-semibold transition sm:text-sm ${
                   active
-                    ? "border-transparent bg-white text-(--accent-color) shadow-sm dark:bg-slate-800"
-                    : "border-transparent bg-slate-50 text-(--text-secondary) hover:bg-white dark:bg-slate-800/40 dark:hover:bg-slate-800"
+                    ? "border-transparent bg-(--card-bg) text-(--accent-color) shadow-sm"
+                    : "border-transparent bg-(--page-bg) text-(--text-secondary) hover:bg-(--card-bg)"
                 }`}
                 style={
                   active
@@ -278,7 +275,7 @@ export default function EditProfileForm({
                   </div>
                 </Field>
               </div>
-              <div className="flex flex-col justify-center gap-1 border-t border-slate-200 pt-4 dark:border-slate-700 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between sm:gap-5">
+              <div className="flex flex-col justify-center gap-1 border-t border-(--border-color) pt-4 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between sm:gap-5">
                 <div className="flex items-center gap-2.5">
                   <span
                     className="flex size-9 items-center justify-center rounded-full text-(--accent-color)"
@@ -322,6 +319,40 @@ export default function EditProfileForm({
 
           {activeTab === "academic" && (
             <div className="grid gap-x-5 gap-y-4 sm:grid-cols-2">
+              <Field label="Education Level" htmlFor="studyLevel">
+                <div className="relative">
+                  <select
+                    id="studyLevel"
+                    className={selectClassName}
+                    value={form.studyLevel}
+                    onChange={(event) =>
+                      onUpdateField("studyLevel", event.target.value)
+                    }
+                  >
+                    <option value="kindergarten">Kindergarten (KG)</option>
+                    <option value="primary_school">Primary School</option>
+                    <option value="middle_school">Middle School</option>
+                    <option value="high_school">High School</option>
+                    <option value="associate_degree">Associate Degree</option>
+                    <option value="bachelors_degree">Bachelor's Degree</option>
+                    <option value="masters_degree">Master's Degree</option>
+                    <option value="doctoral_degree">Doctoral Degree</option>
+                    <option value="other">Other</option>
+                  </select>
+                  <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 size-4 -translate-y-1/2 text-(--text-secondary)" />
+                </div>
+              </Field>
+              <Field label="Field of Study" htmlFor="fieldOfStudy">
+                <input
+                  id="fieldOfStudy"
+                  className={inputClassName}
+                  placeholder="e.g. Computer Science"
+                  value={form.fieldOfStudy}
+                  onChange={(event) =>
+                    onUpdateField("fieldOfStudy", event.target.value)
+                  }
+                />
+              </Field>
               <Field label="University / Institution" htmlFor="university">
                 <div className="relative">
                   <BookOpen className="pointer-events-none absolute left-3.5 top-1/2 size-4.25 -translate-y-1/2 text-(--accent-color)" />
@@ -337,35 +368,46 @@ export default function EditProfileForm({
                   />
                 </div>
               </Field>
-              <Field label="Study Level" htmlFor="studyLevel">
-                <div className="relative">
-                  <select
-                    id="studyLevel"
-                    className={selectClassName}
-                    value={form.studyLevel}
-                    onChange={(event) =>
-                      onUpdateField("studyLevel", event.target.value)
-                    }
-                  >
-                    <option>High school</option>
-                    <option>Associate degree</option>
-                    <option>Bachelor&apos;s degree</option>
-                    <option>Master&apos;s degree</option>
-                    <option>Doctoral degree</option>
-                    <option>Other</option>
-                  </select>
-                  <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 size-4 -translate-y-1/2 text-(--text-secondary)" />
-                </div>
-              </Field>
-              <Field label="Field of Study" htmlFor="fieldOfStudy">
+              <Field label="Department" htmlFor="department">
                 <input
-                  id="fieldOfStudy"
+                  id="department"
                   className={inputClassName}
-                  placeholder="e.g. Computer Science"
-                  value={form.fieldOfStudy}
+                  placeholder="e.g. Computer Science & Engineering"
+                  value={form.department}
                   onChange={(event) =>
-                    onUpdateField("fieldOfStudy", event.target.value)
+                    onUpdateField("department", event.target.value)
                   }
+                />
+              </Field>
+              <Field label="Student ID" htmlFor="studentId">
+                <input
+                  id="studentId"
+                  className={inputClassName}
+                  placeholder="Your student ID"
+                  value={form.studentId}
+                  onChange={(event) =>
+                    onUpdateField("studentId", event.target.value)
+                  }
+                />
+              </Field>
+              <Field label="Academic Year & Semester" htmlFor="academicPeriod">
+                <input
+                  id="academicPeriod"
+                  className={inputClassName}
+                  placeholder="e.g. 2025 - Fall Semester"
+                  value={form.academicPeriod}
+                  onChange={(event) =>
+                    onUpdateField("academicPeriod", event.target.value)
+                  }
+                />
+              </Field>
+              <Field label="GPA / CGPA" htmlFor="gpa">
+                <input
+                  id="gpa"
+                  className={inputClassName}
+                  placeholder="e.g. 3.87 / 4.00"
+                  value={form.gpa}
+                  onChange={(event) => onUpdateField("gpa", event.target.value)}
                 />
               </Field>
               <Field label="Expected Graduation Year" htmlFor="graduationYear">
@@ -401,7 +443,7 @@ export default function EditProfileForm({
 
           {activeTab === "preferences" && (
             <div className="space-y-4">
-              <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-800/50 sm:p-5">
+              <div className="rounded-2xl border border-(--border-color) bg-(--page-bg) p-4 sm:p-5">
                 <div className="flex items-start gap-3">
                   <span
                     className="flex size-10 shrink-0 items-center justify-center rounded-xl text-(--accent-color)"
@@ -438,7 +480,7 @@ export default function EditProfileForm({
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-800/50 sm:p-5">
+              <div className="rounded-2xl border border-(--border-color) bg-(--page-bg) p-4 sm:p-5">
                 <div className="flex items-start gap-3">
                   <span
                     className="flex size-10 shrink-0 items-center justify-center rounded-xl text-(--accent-color)"
@@ -463,14 +505,13 @@ export default function EditProfileForm({
                           label,
                         }))}
                         onChange={(value) => onUpdateField("language", value)}
-                        dark={false}
                       />
                     </div>
                   </div>
                 </div>
               </div>
 
-              <label className="flex cursor-pointer items-start gap-3 rounded-2xl border border-slate-200 p-4 transition hover:bg-slate-50 dark:border-slate-700 dark:hover:bg-slate-800/50 sm:p-5">
+              <label className="flex cursor-pointer items-start gap-3 rounded-2xl border border-(--border-color) p-4 transition hover:bg-(--page-bg) sm:p-5">
                 <input
                   type="checkbox"
                   checked={form.emailUpdates}
@@ -504,7 +545,7 @@ export default function EditProfileForm({
                 <button
                   type="button"
                   onClick={addSocialLink}
-                  className="inline-flex min-h-10 items-center justify-center gap-2 self-start rounded-xl border border-slate-200 bg-white px-3.5 text-sm font-medium text-(--accent-color) shadow-sm transition hover:border-(--accent-color) dark:border-slate-700 dark:bg-slate-800"
+                  className="inline-flex min-h-10 items-center justify-center gap-2 self-start rounded-xl border border-(--border-color) bg-(--card-bg) px-3.5 text-sm font-medium text-(--accent-color) shadow-sm transition hover:border-(--accent-color) hover:bg-(--page-bg)"
                 >
                   <Plus className="size-4" />
                   Add social link
@@ -512,7 +553,7 @@ export default function EditProfileForm({
               </div>
 
               {form.socialLinks.length === 0 ? (
-                <p className="rounded-xl border border-dashed border-slate-300 px-4 py-6 text-center text-sm text-(--text-secondary) dark:border-slate-700">
+                <p className="rounded-xl border border-dashed border-(--border-color) px-4 py-6 text-center text-sm text-(--text-secondary)">
                   No social links added yet.
                 </p>
               ) : (
@@ -524,13 +565,10 @@ export default function EditProfileForm({
                     return (
                       <div
                         key={link.id}
-                        className="rounded-xl border border-slate-200 bg-white/70 p-3 dark:border-slate-700 dark:bg-slate-800/40 sm:p-4"
+                        className="rounded-xl border border-(--border-color) bg-(--card-bg) p-3 sm:p-4"
                       >
                         <div className="grid items-end gap-3 sm:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)_auto]">
-                          <Field
-                            label="Platform"
-                            htmlFor={platformId}
-                          >
+                          <Field label="Platform" htmlFor={platformId}>
                             <input
                               id={platformId}
                               type="text"
@@ -565,7 +603,7 @@ export default function EditProfileForm({
                             type="button"
                             onClick={() => removeSocialLink(link.id)}
                             aria-label={`Remove social link ${index + 1}`}
-                            className="inline-flex size-11 items-center justify-center rounded-xl border border-slate-200 text-slate-500 transition hover:border-rose-300 hover:bg-rose-50 hover:text-rose-600 dark:border-slate-700 dark:hover:border-rose-900 dark:hover:bg-rose-950/30 dark:hover:text-rose-400"
+                            className="inline-flex size-11 items-center justify-center rounded-xl border border-(--border-color) text-(--text-secondary) transition hover:border-rose-500/40 hover:bg-rose-500/10 hover:text-rose-600 dark:hover:text-rose-400"
                           >
                             <Trash2 className="size-4" />
                           </button>
@@ -575,7 +613,7 @@ export default function EditProfileForm({
                   })}
                 </div>
               )}
-              <p className="rounded-xl bg-slate-50 px-3.5 py-3 text-xs leading-relaxed text-(--text-secondary) dark:bg-slate-800/50">
+              <p className="rounded-xl bg-(--page-bg) px-3.5 py-3 text-xs leading-relaxed text-(--text-secondary)">
                 Social links are optional. Only add profiles you want other
                 students to see.
               </p>
@@ -583,11 +621,11 @@ export default function EditProfileForm({
           )}
         </div>
 
-        <footer className="flex flex-col-reverse gap-3 border-t border-slate-200 px-4 py-4 dark:border-slate-700 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-7">
+        <footer className="flex flex-col-reverse gap-3 border-t border-(--border-color) px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-7">
           <button
             type="button"
             onClick={onReset}
-            className="inline-flex min-h-10 items-center justify-center gap-2 self-start rounded-xl border border-slate-200 bg-white px-3.5 text-sm font-medium text-[#1E2B4D] shadow-sm transition hover:border-slate-300 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:shadow-none dark:hover:border-slate-500"
+            className="inline-flex min-h-10 items-center justify-center gap-2 self-start rounded-xl border border-(--border-color) bg-(--card-bg) px-3.5 text-sm font-medium text-(--text-primary) shadow-sm transition hover:border-(--accent-color) hover:bg-(--page-bg)"
           >
             <RotateCcw className="size-4" />
             Reset Changes
@@ -596,20 +634,20 @@ export default function EditProfileForm({
             {saved && (
               <span
                 role="status"
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-emerald-700"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-emerald-700 dark:text-emerald-400"
               >
                 <Check className="size-4" />
                 Changes saved
               </span>
             )}
             {saveError && (
-              <span role="alert" className="text-sm font-medium text-rose-700">
+              <span role="alert" className="text-sm font-medium text-rose-700 dark:text-rose-400">
                 {saveError}
               </span>
             )}
             <Link
               href="/profile"
-              className="inline-flex min-h-10 items-center justify-center rounded-xl border border-slate-200 bg-white px-5 text-sm font-medium text-[#1E2B4D] shadow-sm transition hover:border-slate-300 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:shadow-none dark:hover:border-slate-500"
+              className="inline-flex min-h-10 items-center justify-center rounded-xl border border-(--border-color) bg-(--card-bg) px-5 text-sm font-medium text-(--text-primary) shadow-sm transition hover:border-(--accent-color) hover:bg-(--page-bg)"
             >
               Cancel
             </Link>

@@ -8,13 +8,13 @@ export type EditProfileTabId =
   | "preferences"
   | "social";
 
-export type EditProfileTab = {
+export interface EditProfileTab {
   id: EditProfileTabId;
   label: string;
   Icon: LucideIcon;
 };
 
-export type ProfileForm = {
+export interface ProfileForm  {
   fullName: string;
   email: string;
   phone: string;
@@ -26,6 +26,10 @@ export type ProfileForm = {
   university: string;
   studyLevel: string;
   fieldOfStudy: string;
+  department: string;
+  studentId: string;
+  academicPeriod: string;
+  gpa: string;
   graduationYear: string;
   interests: string;
   visibility: string;
@@ -39,7 +43,7 @@ export type ProfileFieldUpdater = <K extends keyof ProfileForm>(
   value: ProfileForm[K],
 ) => void;
 
-export type EditProfileFormProps = {
+export interface EditProfileFormProps  {
   form: ProfileForm;
   activeTab: EditProfileTabId;
   onTabChange: (tab: EditProfileTabId) => void;
@@ -50,7 +54,7 @@ export type EditProfileFormProps = {
   saveError: string;
 };
 
-export type ProfileEditFieldProps = {
+export interface ProfileEditFieldProps  {
   label: string;
   htmlFor: string;
   required?: boolean;

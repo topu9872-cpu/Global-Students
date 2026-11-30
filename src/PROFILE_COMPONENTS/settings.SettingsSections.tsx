@@ -27,21 +27,20 @@ import {
 } from "@/PROFILE_COMPONENTS/General_Settings";
 
 export const getSettingsFieldClass = (dark: boolean) =>
-  `h-11 w-full rounded-xl border px-3 text-sm font-medium shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--accent-color) focus-visible:ring-offset-2 ${
+  `h-11 w-full rounded-xl border px-3 text-sm font-medium text-(--text-primary) shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--accent-color) focus-visible:ring-offset-2 ${
     dark
-      ? "border-slate-700 bg-slate-800 text-slate-100 shadow-none hover:border-slate-500 focus-visible:ring-offset-slate-900"
-      : "border-slate-200 bg-white text-[#1E2B4D] hover:border-slate-300 focus-visible:ring-offset-white"
+      ? "border-slate-700 bg-slate-800 shadow-none hover:border-slate-500 focus-visible:ring-offset-slate-900"
+      : "border-slate-200 bg-white hover:border-slate-300 focus-visible:ring-offset-white"
   }`;
 
-const getSettingsDropdownButtonClass = (dark: boolean) =>
-  `${getSettingsFieldClass(dark)} flex cursor-pointer items-center justify-between gap-3 text-left dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:border-slate-500 dark:focus-visible:ring-offset-slate-900`;
+const getSettingsDropdownButtonClass =
+  "flex h-11 w-full cursor-pointer items-center justify-between gap-3 rounded-xl border border-(--border-color) bg-(--card-bg) px-3 text-left text-sm font-medium text-(--text-primary) shadow-sm transition-colors hover:border-(--accent-color) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--accent-color) focus-visible:ring-offset-2";
 
 export const SettingsDropdown = ({
   label,
   value,
   options,
   onChange,
-  dark,
   icon,
   className = "",
 }: SettingsDropdownProps) => {
@@ -76,7 +75,7 @@ export const SettingsDropdown = ({
         aria-haspopup="listbox"
         aria-expanded={open}
         onClick={() => setOpen(!open)}
-        className={getSettingsDropdownButtonClass(dark)}
+        className={getSettingsDropdownButtonClass}
       >
         <span className="flex min-w-0 items-center gap-2.5">
           {icon}
@@ -84,19 +83,15 @@ export const SettingsDropdown = ({
         </span>
         <ChevronDown
           aria-hidden="true"
-          className={`h-4 w-4 shrink-0 text-slate-400 transition-transform ${
+          className={`h-4 w-4 shrink-0 text-(--text-secondary) transition-transform ${
             open ? "rotate-180" : ""
           }`}
         />
       </button>
       {open && (
-        <div
-          className={`absolute left-0 right-0 top-full z-50 mt-2 overflow-hidden rounded-xl border shadow-xl dark:border-slate-700 dark:bg-slate-900 ${dark ? "border-slate-700 bg-slate-900" : "border-slate-200 bg-white"}`}
-        >
+        <div className="absolute left-0 right-0 top-full z-50 mt-2 overflow-hidden rounded-xl border border-(--border-color) bg-(--card-bg) text-(--text-primary) shadow-xl">
           {searchable && (
-            <label
-              className={`flex items-center gap-2 border-b p-2 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 ${dark ? "border-slate-700 bg-slate-800 text-slate-300" : "border-slate-100 bg-slate-50 text-slate-500"}`}
-            >
+            <label className="flex items-center gap-2 border-b border-(--border-color) bg-(--page-bg) p-2 text-(--text-secondary)">
               <Search aria-hidden="true" className="h-4 w-4 shrink-0" />
               <input
                 type="search"
@@ -104,7 +99,7 @@ export const SettingsDropdown = ({
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder={`Search ${label.toLowerCase()}...`}
                 aria-label={`Search ${label}`}
-                className="min-w-0 flex-1 bg-transparent text-sm outline-none dark:text-slate-100"
+                className="min-w-0 flex-1 bg-transparent text-sm text-(--text-primary) outline-none placeholder:text-(--text-secondary)"
               />
             </label>
           )}
@@ -125,13 +120,17 @@ export const SettingsDropdown = ({
                 }}
                 className={`flex min-h-9 w-full items-center justify-between gap-3 rounded-lg px-2.5 py-2 text-left text-sm ${
                   option.value === value
-                    ? dark
-                      ? "bg-slate-800 font-semibold text-white dark:bg-slate-800 dark:text-white"
-                      : "bg-blue-50 font-semibold text-[#1456F5] dark:bg-slate-800 dark:text-white"
-                    : dark
-                      ? "text-slate-200 hover:bg-slate-800"
-                      : "text-slate-700 hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-slate-800"
+                    ? "font-semibold text-(--accent-color)"
+                    : "text-(--text-primary) hover:bg-(--page-bg)"
                 }`}
+                style={
+                  option.value === value
+                    ? {
+                        backgroundColor:
+                          "color-mix(in srgb, var(--accent-color) 12%, var(--card-bg))",
+                      }
+                    : undefined
+                }
               >
                 <span className="truncate">{option.label}</span>
                 {option.value === value && (
@@ -140,7 +139,7 @@ export const SettingsDropdown = ({
               </button>
             ))}
             {!filteredOptions.length && (
-              <p className="p-4 text-center text-sm text-slate-500 dark:text-slate-400">
+              <p className="p-4 text-center text-sm text-(--text-secondary)">
                 No matching options
               </p>
             )}
@@ -315,7 +314,6 @@ export function GeneralSettingsSection({
                 value={settings[key]}
                 options={options}
                 onChange={(value) => onUpdate(key, value)}
-                dark={dark}
                 icon={icon}
               />
             </SettingsField>

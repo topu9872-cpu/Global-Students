@@ -39,7 +39,6 @@ export type SettingsDropdownProps = {
   value: string;
   options: readonly SettingsDropdownOption[];
   onChange: (value: string) => void;
-  dark: boolean;
   icon?: ReactNode;
   className?: string;
 };

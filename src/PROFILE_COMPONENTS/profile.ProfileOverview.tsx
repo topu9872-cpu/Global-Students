@@ -49,7 +49,7 @@ const CustomChartTooltip: React.FC<CustomTooltipProps> = ({ active, payload }) =
 };
 
 const AboutMeCard: React.FC<AboutMeCardProps> = ({ profile }) => (
-  <div className="flex flex-col justify-between rounded-2xl border border-white/80 bg-[#F7FAFF]/90 p-6 shadow-[0_4px_20px_-4px_rgba(20,56,130,0.06)] transition-colors dark:border-slate-800 dark:bg-slate-900/80 dark:shadow-none">
+  <div className="flex flex-col justify-between rounded-2xl border border-(--border-color) bg-(--card-bg) p-6 shadow-sm transition-colors">
     <div>
       <div className="mb-4 flex items-center gap-2.5">
         <FiUser className="h-5 w-5 text-(--accent-color)" />
@@ -103,7 +103,7 @@ const LearningStatsCard: React.FC<LearningStatsCardProps> = ({
   onSelectMonth,
   onViewDetails,
 }) => (
-  <div className="flex flex-col justify-between rounded-2xl border border-white/80 bg-[#F7FAFF]/90 p-6 shadow-[0_4px_20px_-4px_rgba(20,56,130,0.06)] transition-colors dark:border-slate-800 dark:bg-slate-900/80 dark:shadow-none">
+  <div className="flex flex-col justify-between rounded-2xl border border-(--border-color) bg-(--card-bg) p-6 shadow-sm transition-colors">
     <div>
       <div className="mb-4 flex items-center justify-between">
         <div className="flex items-center gap-2.5">
@@ -133,9 +133,10 @@ const LearningStatsCard: React.FC<LearningStatsCardProps> = ({
   ].map(({ label, value, icon: Icon, iconStyle }) => (
     <div
       key={label}
-      className="rounded-xl border p-3"
+      className="rounded-xl border p-3 transition-colors"
       style={{
-        backgroundColor: "var(--card-background)",
+        backgroundColor:
+          "color-mix(in srgb, var(--accent-color) 8%, var(--card-bg))",
         borderColor: "var(--border-color)",
         color: "var(--text-primary)",
       }}
