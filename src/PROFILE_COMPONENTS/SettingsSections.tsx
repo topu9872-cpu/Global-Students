@@ -8,30 +8,23 @@ import {
   Languages,
   Search,
 } from "lucide-react";
-import {
-  useState,
-  type ReactNode,
-} from "react";
+import { useState } from "react";
+import type {
+  GeneralSettingsField,
+  GeneralSettingsSectionProps,
+  SettingsCardProps,
+  SettingsDropdownProps,
+  SettingsFieldProps,
+  SettingsLabelProps,
+  SettingsToggleProps,
+  ThemePreviewProps,
+} from "@/PROFILE_COMPONENTS/Profile_Types/SettingsPage";
 import {
   COUNTRY_OPTIONS,
   DATE_FORMATS,
   formatDate,
   LANGUAGE_OPTIONS,
-  type GeneralSettings,
 } from "@/PROFILE_COMPONENTS/General_Settings";
-
-export type ThemeMode = "light" | "dark" | "system";
-
-export type AppearancePreferences = {
-  themeMode: ThemeMode;
-  accentId: string;
-  fontSize: string;
-  eyeProtection: boolean;
-  eyeWarmth: number;
-  eyeSchedule: boolean;
-  eyeStart: string;
-  eyeEnd: string;
-};
 
 export const getSettingsFieldClass = (dark: boolean) =>
   `h-11 w-full rounded-xl border px-3 text-sm font-medium shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--accent-color) focus-visible:ring-offset-2 ${
@@ -43,15 +36,6 @@ export const getSettingsFieldClass = (dark: boolean) =>
 const getSettingsDropdownButtonClass = (dark: boolean) =>
   `${getSettingsFieldClass(dark)} flex cursor-pointer items-center justify-between gap-3 text-left`;
 
-type SettingsDropdownOption = { value: string; label: string };
-type GeneralSettingsField = {
-  key: keyof GeneralSettings;
-  label: string;
-  icon: ReactNode;
-  options: readonly SettingsDropdownOption[];
-  hint?: string;
-};
-
 export const SettingsDropdown = ({
   label,
   value,
@@ -60,15 +44,7 @@ export const SettingsDropdown = ({
   dark,
   icon,
   className = "",
-}: {
-  label: string;
-  value: string;
-  options: readonly SettingsDropdownOption[];
-  onChange: (value: string) => void;
-  dark: boolean;
-  icon?: ReactNode;
-  className?: string;
-}) => {
+}: SettingsDropdownProps) => {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const searchable = options.length > 10;
@@ -181,13 +157,7 @@ export const SettingsCard = ({
   desc,
   dark,
   children,
-}: {
-  icon: ReactNode;
-  title: string;
-  desc: string;
-  dark: boolean;
-  children: ReactNode;
-}) => (
+}: SettingsCardProps) => (
   <section
     className={`rounded-2xl border px-5 py-5 transition-colors sm:px-7 ${
       dark
@@ -231,10 +201,7 @@ export const SettingsCard = ({
 export const SettingsLabel = ({
   text,
   dark,
-}: {
-  text: string;
-  dark: boolean;
-}) => (
+}: SettingsLabelProps) => (
   <span
     className={`mb-1.5 block text-xs font-semibold ${
       dark ? "text-slate-300" : "text-[#1E2B4D]"
@@ -249,12 +216,7 @@ export const SettingsField = ({
   dark,
   className = "",
   children,
-}: {
-  label: string;
-  dark: boolean;
-  className?: string;
-  children: ReactNode;
-}) => (
+}: SettingsFieldProps) => (
   <div className={className}>
     <SettingsLabel text={label} dark={dark} />
     {children}
@@ -266,12 +228,7 @@ export const SettingsToggle = ({
   onChange,
   accent,
   dark,
-}: {
-  checked: boolean;
-  onChange: (value: boolean) => void;
-  accent: string;
-  dark: boolean;
-}) => (
+}: SettingsToggleProps) => (
   <button
     type="button"
     role="switch"
@@ -293,10 +250,7 @@ export const SettingsToggle = ({
 export const ThemePreview = ({
   id,
   accent,
-}: {
-  id: ThemeMode;
-  accent: string;
-}) => (
+}: ThemePreviewProps) => (
   <div
     className={`mb-3 flex h-12 gap-1.5 rounded-lg p-2 ${
       id === "dark" ? "bg-slate-950" : "bg-slate-200"
@@ -330,12 +284,7 @@ export function GeneralSettingsSection({
   dark,
   accent,
   onUpdate,
-}: {
-  settings: GeneralSettings;
-  dark: boolean;
-  accent: string;
-  onUpdate: (key: keyof GeneralSettings, value: string) => void;
-}) {
+}: GeneralSettingsSectionProps) {
   const fields: GeneralSettingsField[] = [
     {
       key: "language",

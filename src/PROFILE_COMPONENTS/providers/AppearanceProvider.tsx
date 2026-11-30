@@ -1,30 +1,22 @@
 
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState } from "react";
+import type {
+  AppearanceProviderPreferences,
+  AppearanceProviderProps,
+} from "@/PROFILE_COMPONENTS/Profile_Types/AppearanceProvider";
 import {
   ACCENTS,
   APPEARANCE_KEY,
   DEFAULT_APPEARANCE,
 } from "@/PROFILE_COMPONENTS/providers/appearancePreferences";
 
-const DEFAULTS = {
-  ...DEFAULT_APPEARANCE,
-} as {
-  themeMode: "light" | "dark" | "system";
-  accentId: string;
-  fontSize: "Small" | "Normal" | "Large";
-  eyeProtection: boolean;
-  eyeWarmth: number;
-  eyeSchedule: boolean;
-  eyeStart: string;
-  eyeEnd: string;
-};
+const DEFAULTS: AppearanceProviderPreferences = { ...DEFAULT_APPEARANCE };
 
-type Preferences = typeof DEFAULTS;
-
-export function AppearanceProvider({ children }: { children: ReactNode }) {
-  const [preferences, setPreferences] = useState<Preferences>(DEFAULTS);
+export function AppearanceProvider({ children }: AppearanceProviderProps) {
+  const [preferences, setPreferences] =
+    useState<AppearanceProviderPreferences>(DEFAULTS);
   const [loaded, setLoaded] = useState(false);
   const [systemDark, setSystemDark] = useState(false);
   const [currentTime, setCurrentTime] = useState("");
@@ -66,7 +58,8 @@ export function AppearanceProvider({ children }: { children: ReactNode }) {
   // Sync preferences across components and browser tabs
 useEffect(() => {
   const syncPreferences = (event: Event) => {
-    const customEvent = event as CustomEvent<Partial<Preferences>>;
+    const customEvent =
+      event as CustomEvent<Partial<AppearanceProviderPreferences>>;
 
     setPreferences((current) => ({
       ...current,

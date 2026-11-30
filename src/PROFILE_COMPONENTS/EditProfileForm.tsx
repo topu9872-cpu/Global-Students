@@ -1,0 +1,545 @@
+"use client";
+
+import {
+  BookOpen,
+  Check,
+  ChevronDown,
+  Eye,
+  Globe2,
+  GraduationCap,
+  Link2,
+  Mail,
+  MapPin,
+  RotateCcw,
+  Save,
+  Settings,
+  ShieldCheck,
+  UserRound,
+} from "lucide-react";
+import Link from "next/link";
+import type {
+  EditProfileTab,
+  EditProfileFormProps,
+  ProfileEditFieldProps,
+} from "@/PROFILE_COMPONENTS/Profile_Types/EditProfilePage";
+
+const TABS: EditProfileTab[] = [
+  { id: "personal", label: "Personal Info", Icon: UserRound },
+  { id: "academic", label: "Academic Info", Icon: GraduationCap },
+  { id: "preferences", label: "Preferences", Icon: Settings },
+  { id: "social", label: "Social Links", Icon: Link2 },
+];
+
+const inputClassName =
+  "h-11 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm font-medium text-[#1E2B4D] shadow-sm outline-none transition placeholder:text-slate-400 hover:border-slate-300 focus-visible:border-(--accent-color) focus-visible:ring-2 focus-visible:ring-(--accent-color) focus-visible:ring-offset-2 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:shadow-none dark:hover:border-slate-500 dark:focus-visible:ring-offset-slate-900";
+
+function Field({
+  label,
+  htmlFor,
+  required = false,
+  children,
+}: ProfileEditFieldProps) {
+  return (
+    <div className="min-w-0 space-y-2">
+      <label
+        htmlFor={htmlFor}
+        className="block text-sm font-semibold text-(--text-primary)"
+      >
+        {label}
+        {required && <span className="ml-1 text-rose-500">*</span>}
+      </label>
+      {children}
+    </div>
+  );
+}
+
+export default function EditProfileForm({
+  form,
+  activeTab,
+  onTabChange,
+  onUpdateField,
+  onSubmit,
+  onReset,
+  saved,
+  saveError,
+}: EditProfileFormProps) {
+  const selectClassName = `${inputClassName} appearance-none pr-10`;
+
+  return (
+    <section className="min-w-0 overflow-hidden rounded-2xl border border-white/80 bg-[#F7FAFF]/90 shadow-[0_4px_20px_-4px_rgba(20,56,130,0.06)] transition-colors dark:border-slate-800 dark:bg-slate-900/80 dark:shadow-none">
+      <div className="border-b border-slate-200 px-3 pt-3 dark:border-slate-700 sm:px-5 sm:pt-5">
+        <div
+          role="tablist"
+          aria-label="Profile sections"
+          className="grid grid-cols-2 gap-2 sm:grid-cols-4"
+        >
+          {TABS.map(({ id, label, Icon }) => {
+            const active = activeTab === id;
+            return (
+              <button
+                key={id}
+                type="button"
+                role="tab"
+                id={`tab-${id}`}
+                aria-selected={active}
+                aria-controls={`panel-${id}`}
+                onClick={() => onTabChange(id)}
+                className={`flex min-h-11 items-center justify-center gap-2 rounded-t-xl border border-b-0 px-2.5 py-2 text-xs font-semibold transition sm:text-sm ${
+                  active
+                    ? "border-transparent bg-white text-(--accent-color) shadow-sm dark:bg-slate-800"
+                    : "border-transparent bg-slate-50 text-(--text-secondary) hover:bg-white dark:bg-slate-800/40 dark:hover:bg-slate-800"
+                }`}
+                style={
+                  active
+                    ? {
+                        borderColor: "var(--accent-color)",
+                        boxShadow: "inset 0 -3px 0 var(--accent-color)",
+                      }
+                    : undefined
+                }
+              >
+                <Icon className="size-4 shrink-0 sm:size-[18px]" />
+                <span className="truncate">{label}</span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      <form id="edit-profile-form" onSubmit={onSubmit}>
+        <div
+          role="tabpanel"
+          id={`panel-${activeTab}`}
+          aria-labelledby={`tab-${activeTab}`}
+          className="px-4 pb-5 pt-5 sm:px-6 sm:pb-6 sm:pt-6 lg:px-7"
+        >
+          <div className="mb-5">
+            <h2 className="text-xl font-bold tracking-tight">
+              {TABS.find((tab) => tab.id === activeTab)?.label}
+            </h2>
+            <p className="mt-1 text-sm text-(--text-secondary)">
+              {activeTab === "personal" && "Tell us about yourself"}
+              {activeTab === "academic" &&
+                "Share your education and areas of interest"}
+              {activeTab === "preferences" &&
+                "Choose how you want to use your profile"}
+              {activeTab === "social" &&
+                "Add links to help others find you online"}
+            </p>
+          </div>
+
+          {activeTab === "personal" && (
+            <div className="grid gap-x-5 gap-y-4 sm:grid-cols-2">
+              <Field label="Full Name" htmlFor="fullName" required>
+                <input
+                  id="fullName"
+                  className={inputClassName}
+                  autoComplete="name"
+                  value={form.fullName}
+                  onChange={(event) =>
+                    onUpdateField("fullName", event.target.value)
+                  }
+                  required
+                />
+              </Field>
+              <Field label="Email Address" htmlFor="email" required>
+                <div className="relative">
+                  <Mail className="pointer-events-none absolute left-3.5 top-1/2 size-[17px] -translate-y-1/2 text-(--accent-color)" />
+                  <input
+                    id="email"
+                    type="email"
+                    className={`${inputClassName} pl-10`}
+                    autoComplete="email"
+                    value={form.email}
+                    onChange={(event) =>
+                      onUpdateField("email", event.target.value)
+                    }
+                    required
+                  />
+                </div>
+              </Field>
+              <Field label="Phone Number" htmlFor="phone" required>
+                <input
+                  id="phone"
+                  type="tel"
+                  className={inputClassName}
+                  autoComplete="tel"
+                  value={form.phone}
+                  onChange={(event) =>
+                    onUpdateField("phone", event.target.value)
+                  }
+                  required
+                />
+              </Field>
+              <Field label="Date of Birth" htmlFor="dateOfBirth" required>
+                <input
+                  id="dateOfBirth"
+                  type="date"
+                  className={inputClassName}
+                  value={form.dateOfBirth}
+                  onChange={(event) =>
+                    onUpdateField("dateOfBirth", event.target.value)
+                  }
+                  required
+                />
+              </Field>
+              <Field label="Country" htmlFor="country" required>
+                <div className="relative">
+                  <Globe2 className="pointer-events-none absolute left-3.5 top-1/2 size-[17px] -translate-y-1/2 text-(--accent-color)" />
+                  <select
+                    id="country"
+                    className={`${selectClassName} pl-10`}
+                    value={form.country}
+                    onChange={(event) =>
+                      onUpdateField("country", event.target.value)
+                    }
+                    required
+                  >
+                    <option>Bangladesh</option>
+                    <option>India</option>
+                    <option>Pakistan</option>
+                    <option>Nepal</option>
+                    <option>Sri Lanka</option>
+                    <option>United States</option>
+                    <option>United Kingdom</option>
+                    <option>Canada</option>
+                    <option>Australia</option>
+                  </select>
+                  <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 size-4 -translate-y-1/2 text-(--text-secondary)" />
+                </div>
+              </Field>
+              <Field label="City" htmlFor="city" required>
+                <div className="relative">
+                  <MapPin className="pointer-events-none absolute left-3.5 top-1/2 size-[17px] -translate-y-1/2 text-(--accent-color)" />
+                  <input
+                    id="city"
+                    className={`${inputClassName} pl-10`}
+                    autoComplete="address-level2"
+                    value={form.city}
+                    onChange={(event) =>
+                      onUpdateField("city", event.target.value)
+                    }
+                    required
+                  />
+                </div>
+              </Field>
+              <div className="sm:col-span-2">
+                <Field label="Bio / About Me" htmlFor="bio">
+                  <div className="relative">
+                    <textarea
+                      id="bio"
+                      rows={3}
+                      maxLength={500}
+                      className={`${inputClassName} h-auto min-h-24 resize-y px-3.5 py-3 pb-7 leading-relaxed`}
+                      value={form.bio}
+                      onChange={(event) =>
+                        onUpdateField("bio", event.target.value)
+                      }
+                      placeholder="Tell people a little about yourself..."
+                    />
+                    <span className="pointer-events-none absolute bottom-2.5 right-3 text-[11px] text-(--text-secondary)">
+                      {form.bio.length}/500
+                    </span>
+                  </div>
+                </Field>
+              </div>
+              <div className="flex flex-col justify-center gap-1 border-t border-slate-200 pt-4 dark:border-slate-700 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between sm:gap-5">
+                <div className="flex items-center gap-2.5">
+                  <span
+                    className="flex size-9 items-center justify-center rounded-full text-(--accent-color)"
+                    style={{
+                      backgroundColor:
+                        "color-mix(in srgb, var(--accent-color) 10%, transparent)",
+                    }}
+                  >
+                    <Eye className="size-[18px]" />
+                  </span>
+                  <div>
+                    <label
+                      htmlFor="visibility"
+                      className="block text-sm font-semibold"
+                    >
+                      Profile Visibility
+                    </label>
+                    <p className="text-xs text-(--text-secondary)">
+                      Who can see your profile?
+                    </p>
+                  </div>
+                </div>
+                <div className="relative mt-2 sm:mt-0 sm:w-48">
+                  <select
+                    id="visibility"
+                    className={selectClassName}
+                    value={form.visibility}
+                    onChange={(event) =>
+                      onUpdateField("visibility", event.target.value)
+                    }
+                  >
+                    <option>Everyone</option>
+                    <option>Students only</option>
+                    <option>Only me</option>
+                  </select>
+                  <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 size-4 -translate-y-1/2 text-(--text-secondary)" />
+                </div>
+              </div>
+            </div>
+          )}
+
+          {activeTab === "academic" && (
+            <div className="grid gap-x-5 gap-y-4 sm:grid-cols-2">
+              <Field label="University / Institution" htmlFor="university">
+                <div className="relative">
+                  <BookOpen className="pointer-events-none absolute left-3.5 top-1/2 size-[17px] -translate-y-1/2 text-(--accent-color)" />
+                  <input
+                    id="university"
+                    className={`${inputClassName} pl-10`}
+                    autoComplete="organization"
+                    placeholder="Your university"
+                    value={form.university}
+                    onChange={(event) =>
+                      onUpdateField("university", event.target.value)
+                    }
+                  />
+                </div>
+              </Field>
+              <Field label="Study Level" htmlFor="studyLevel">
+                <div className="relative">
+                  <select
+                    id="studyLevel"
+                    className={selectClassName}
+                    value={form.studyLevel}
+                    onChange={(event) =>
+                      onUpdateField("studyLevel", event.target.value)
+                    }
+                  >
+                    <option>High school</option>
+                    <option>Associate degree</option>
+                    <option>Bachelor&apos;s degree</option>
+                    <option>Master&apos;s degree</option>
+                    <option>Doctoral degree</option>
+                    <option>Other</option>
+                  </select>
+                  <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 size-4 -translate-y-1/2 text-(--text-secondary)" />
+                </div>
+              </Field>
+              <Field label="Field of Study" htmlFor="fieldOfStudy">
+                <input
+                  id="fieldOfStudy"
+                  className={inputClassName}
+                  placeholder="e.g. Computer Science"
+                  value={form.fieldOfStudy}
+                  onChange={(event) =>
+                    onUpdateField("fieldOfStudy", event.target.value)
+                  }
+                />
+              </Field>
+              <Field
+                label="Expected Graduation Year"
+                htmlFor="graduationYear"
+              >
+                <input
+                  id="graduationYear"
+                  type="number"
+                  min="2000"
+                  max="2100"
+                  className={inputClassName}
+                  placeholder="e.g. 2027"
+                  value={form.graduationYear}
+                  onChange={(event) =>
+                    onUpdateField("graduationYear", event.target.value)
+                  }
+                />
+              </Field>
+              <div className="sm:col-span-2">
+                <Field label="Academic Interests" htmlFor="interests">
+                  <textarea
+                    id="interests"
+                    rows={3}
+                    className={`${inputClassName} h-auto resize-y py-3`}
+                    placeholder="What subjects or topics interest you?"
+                    value={form.interests}
+                    onChange={(event) =>
+                      onUpdateField("interests", event.target.value)
+                    }
+                  />
+                </Field>
+              </div>
+            </div>
+          )}
+
+          {activeTab === "preferences" && (
+            <div className="space-y-4">
+              <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-800/50 sm:p-5">
+                <div className="flex items-start gap-3">
+                  <span
+                    className="flex size-10 shrink-0 items-center justify-center rounded-xl text-(--accent-color)"
+                    style={{
+                      backgroundColor:
+                        "color-mix(in srgb, var(--accent-color) 10%, transparent)",
+                    }}
+                  >
+                    <ShieldCheck className="size-5" />
+                  </span>
+                  <div className="flex-1">
+                    <h3 className="text-sm font-semibold">
+                      Profile visibility
+                    </h3>
+                    <p className="mt-1 text-sm text-(--text-secondary)">
+                      Choose who can view your profile and connect with you.
+                    </p>
+                    <div className="relative mt-4 max-w-sm">
+                      <select
+                        aria-label="Profile visibility"
+                        className={selectClassName}
+                        value={form.visibility}
+                        onChange={(event) =>
+                          onUpdateField("visibility", event.target.value)
+                        }
+                      >
+                        <option>Everyone</option>
+                        <option>Students only</option>
+                        <option>Only me</option>
+                      </select>
+                      <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 size-4 -translate-y-1/2 text-(--text-secondary)" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-800/50 sm:p-5">
+                <div className="flex items-start gap-3">
+                  <span
+                    className="flex size-10 shrink-0 items-center justify-center rounded-xl text-(--accent-color)"
+                    style={{
+                      backgroundColor:
+                        "color-mix(in srgb, var(--accent-color) 10%, transparent)",
+                    }}
+                  >
+                    <Globe2 className="size-5" />
+                  </span>
+                  <div className="flex-1">
+                    <h3 className="text-sm font-semibold">Language</h3>
+                    <p className="mt-1 text-sm text-(--text-secondary)">
+                      Select your preferred language for learning updates.
+                    </p>
+                    <div className="relative mt-4 max-w-sm">
+                      <select
+                        aria-label="Preferred language"
+                        className={selectClassName}
+                        value={form.language}
+                        onChange={(event) =>
+                          onUpdateField("language", event.target.value)
+                        }
+                      >
+                        <option>English</option>
+                        <option>Bengali</option>
+                        <option>Arabic</option>
+                        <option>French</option>
+                        <option>Spanish</option>
+                      </select>
+                      <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 size-4 -translate-y-1/2 text-(--text-secondary)" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <label className="flex cursor-pointer items-start gap-3 rounded-2xl border border-slate-200 p-4 transition hover:bg-slate-50 dark:border-slate-700 dark:hover:bg-slate-800/50 sm:p-5">
+                <input
+                  type="checkbox"
+                  checked={form.emailUpdates}
+                  onChange={(event) =>
+                    onUpdateField("emailUpdates", event.target.checked)
+                  }
+                  className="mt-0.5 size-4 accent-(--accent-color)"
+                />
+                <span>
+                  <span className="block text-sm font-semibold">
+                    Learning updates
+                  </span>
+                  <span className="mt-1 block text-sm text-(--text-secondary)">
+                    Send me recommendations, scholarship news, and learning
+                    updates by email.
+                  </span>
+                </span>
+              </label>
+            </div>
+          )}
+
+          {activeTab === "social" && (
+            <div className="space-y-4">
+              {(
+                [
+                  ["website", "Personal website", "https://yourwebsite.com"],
+                  ["linkedin", "LinkedIn", "https://linkedin.com/in/yourname"],
+                  ["github", "GitHub", "https://github.com/yourname"],
+                  ["instagram", "Instagram", "https://instagram.com/yourname"],
+                ] as const
+              ).map(([key, label, placeholder]) => (
+                <Field key={key} label={label} htmlFor={key}>
+                  <div className="relative">
+                    <Link2 className="pointer-events-none absolute left-3.5 top-1/2 size-[17px] -translate-y-1/2 text-(--accent-color)" />
+                    <input
+                      id={key}
+                      type="url"
+                      className={`${inputClassName} pl-10`}
+                      placeholder={placeholder}
+                      value={form[key]}
+                      onChange={(event) =>
+                        onUpdateField(key, event.target.value)
+                      }
+                    />
+                  </div>
+                </Field>
+              ))}
+              <p className="rounded-xl bg-slate-50 px-3.5 py-3 text-xs leading-relaxed text-(--text-secondary) dark:bg-slate-800/50">
+                Social links are optional. Only add profiles you want other
+                students to see.
+              </p>
+            </div>
+          )}
+        </div>
+
+        <footer className="flex flex-col-reverse gap-3 border-t border-slate-200 px-4 py-4 dark:border-slate-700 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-7">
+          <button
+            type="button"
+            onClick={onReset}
+            className="inline-flex min-h-10 items-center justify-center gap-2 self-start rounded-xl border border-slate-200 bg-white px-3.5 text-sm font-medium text-[#1E2B4D] shadow-sm transition hover:border-slate-300 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:shadow-none dark:hover:border-slate-500"
+          >
+            <RotateCcw className="size-4" />
+            Reset Changes
+          </button>
+          <div className="flex flex-col-reverse gap-2 sm:flex-row sm:items-center sm:gap-3">
+            {saved && (
+              <span
+                role="status"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-emerald-700"
+              >
+                <Check className="size-4" />
+                Changes saved
+              </span>
+            )}
+            {saveError && (
+              <span role="alert" className="text-sm font-medium text-rose-700">
+                {saveError}
+              </span>
+            )}
+            <Link
+              href="/profile"
+              className="inline-flex min-h-10 items-center justify-center rounded-xl border border-slate-200 bg-white px-5 text-sm font-medium text-[#1E2B4D] shadow-sm transition hover:border-slate-300 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:shadow-none dark:hover:border-slate-500"
+            >
+              Cancel
+            </Link>
+            <button
+              type="submit"
+              className="inline-flex min-h-10 items-center justify-center gap-2 rounded-xl px-5 text-sm font-semibold text-white shadow-sm transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
+              style={{ backgroundColor: "var(--accent-color)" }}
+            >
+              <Save className="size-4" />
+              Save Changes
+            </button>
+          </div>
+        </footer>
+      </form>
+    </section>
+  );
+}

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { BadgeCheck, Crown } from "lucide-react";
 import {
   FaBookOpen,
@@ -15,6 +16,10 @@ import { AiFillHome } from "react-icons/ai";
 import { FaPencil, FaShield } from "react-icons/fa6";
 import { IoSettingsSharp } from "react-icons/io5";
 import { MdAccessTimeFilled } from "react-icons/md";
+import type {
+  ProfileHeaderProps,
+  ProfileNavigationTabId,
+} from "@/PROFILE_COMPONENTS/Profile_Types/ProfilePage";
 
 const TABS = [
   { id: "overview", label: "Overview", Icon: AiFillHome },
@@ -24,22 +29,16 @@ const TABS = [
   { id: "settings", label: "Settings", Icon: IoSettingsSharp },
 ] as const;
 
-type TabId = (typeof TABS)[number]["id"];
-
-type ProfileHeaderProps = {
-  activeTab?: string;
-  onTabChange?: (tab: string) => void;
-};
-
 const ProfileHeader = ({
   activeTab: controlledTab,
   onTabChange,
 }: ProfileHeaderProps) => {
-  const [internalTab, setInternalTab] = useState<TabId>("overview");
+  const [internalTab, setInternalTab] =
+    useState<ProfileNavigationTabId>("overview");
 
   const activeTab = controlledTab ?? internalTab;
 
-  const setTab = (id: TabId) => {
+  const setTab = (id: ProfileNavigationTabId) => {
     setInternalTab(id);
     onTabChange?.(id);
   };
@@ -192,8 +191,8 @@ const ProfileHeader = ({
             {/* Membership */}
             <div className="relative flex flex-wrap items-center justify-between gap-2.5 border-t border-(--border-color)/50 sm:gap-4 md:-top-5 md:flex-col md:items-end md:border-none md:pt-0">
               <div className="flex flex-wrap items-center gap-4 md:flex-col md:items-end">
-                <button
-                  type="button"
+                <Link
+                  href="/profile/edit"
                   className="flex cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-bold transition-all active:scale-97 sm:gap-2 sm:text-sm"
                   style={{
                     backgroundColor:
@@ -204,7 +203,7 @@ const ProfileHeader = ({
                 >
                   <FaPencil className="h-3 w-3 text-(--accent-color) sm:h-3.5 sm:w-3.5" />
                   Edit Profile
-                </button>
+                </Link>
 
                 <span
                   className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold shadow-md sm:gap-2 sm:px-4 sm:py-2"

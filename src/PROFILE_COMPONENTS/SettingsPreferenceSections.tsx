@@ -12,6 +12,7 @@ import {
   X,
 } from "lucide-react";
 import { ACCENTS } from "@/PROFILE_COMPONENTS/providers/appearancePreferences";
+import type { SettingsPreferenceSectionsProps } from "@/PROFILE_COMPONENTS/Profile_Types/SettingsPage";
 import {
   SettingsCard as Card,
   SettingsDropdown,
@@ -20,7 +21,6 @@ import {
   SettingsToggle as Toggle,
   ThemePreview,
   getSettingsFieldClass,
-  type AppearancePreferences,
 } from "@/PROFILE_COMPONENTS/SettingsSections";
 
 export function SettingsPreferenceSections({
@@ -30,14 +30,7 @@ export function SettingsPreferenceSections({
   onAppearanceChange,
   textScaling,
   onTextScalingChange,
-}: {
-  appearance: AppearancePreferences;
-  dark: boolean;
-  accent: string;
-  onAppearanceChange: (patch: Partial<AppearancePreferences>) => void;
-  textScaling: string;
-  onTextScalingChange: (value: string) => void;
-}) {
+}: SettingsPreferenceSectionsProps) {
   const [notifications, setNotifications] = useState({
     push: true,
     email: true,

@@ -11,11 +11,13 @@ import { IoSettingsSharp } from "react-icons/io5";
 import {
   GENERAL_SETTINGS_KEY,
   readGeneralSettings,
-  type GeneralSettings,
 } from "@/PROFILE_COMPONENTS/General_Settings";
+import type {
+  AppearancePreferences,
+  GeneralSettings,
+} from "@/PROFILE_COMPONENTS/Profile_Types/SettingsPage";
 import {
   GeneralSettingsSection,
-  type AppearancePreferences,
 } from "@/PROFILE_COMPONENTS/SettingsSections";
 import { SettingsPreferenceSections } from "@/PROFILE_COMPONENTS/SettingsPreferenceSections";
 
