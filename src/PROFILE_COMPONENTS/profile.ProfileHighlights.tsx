@@ -519,9 +519,9 @@ export default function ProfileHighlights() {
       title: "Quiz Master",
       icon: (
         <img
-          src="https://i.ibb.co.com/0R46NXBJ/icons8-quiz.jpg"
+          src="https://i.ibb.co.com/wZw7nz3Y/icons8-quiz-game-contestants-100.png"
           alt="Quiz Master"
-          className="w-10 h-10 object-contain"
+          className="w-10 h-10 object-contain bg-none"
         />
       ),
     },
