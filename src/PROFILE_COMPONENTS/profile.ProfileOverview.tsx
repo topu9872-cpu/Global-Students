@@ -7,10 +7,9 @@ import {
   FiMapPin,
   FiBookOpen,
   FiBarChart2,
-  FiClock,
-  FiAward,
+
 } from "react-icons/fi";
-import { FaGraduationCap, FaFire } from "react-icons/fa";
+import { FaGraduationCap } from "react-icons/fa";
 import {
   ResponsiveContainer,
   AreaChart,
@@ -28,6 +27,8 @@ import type {
   Profile,
   Stats,
 } from "@/PROFILE_COMPONENTS/Profile_Types/ProfilePage";
+import { heaserStats } from "./profile.ProfileHeader";
+import { AiFillFire } from "react-icons/ai";
 
 const CustomChartTooltip: React.FC<CustomTooltipProps> = ({ active, payload }) => {
   if (!active || !payload || payload.length === 0) {
@@ -120,71 +121,45 @@ const LearningStatsCard: React.FC<LearningStatsCardProps> = ({
         </button>
       </div>
 
-      <div className="mb-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
+<section className="mb-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
+  {[
+    {
+      label: "Stack",
+      value: 10,
+      icon: AiFillFire,
+      iconStyle: "text-yellow-500 ",
+    },
+    ...heaserStats,
+  ].map(({ label, value, icon: Icon, iconStyle }) => (
+    <div
+      key={label}
+      className="rounded-xl border p-3"
+      style={{
+        backgroundColor: "var(--card-background)",
+        borderColor: "var(--border-color)",
+        color: "var(--text-primary)",
+      }}
+    >
+      <div className="flex items-center gap-2.5">
         <div
-          className="rounded-xl border p-3.5 text-center"
-          style={{
-            backgroundColor:
-              "color-mix(in srgb, var(--accent-color) 8%, var(--card-bg))",
-            borderColor:
-              "color-mix(in srgb, var(--accent-color) 18%, var(--border-color))",
-          }}
+          className={`flex size-9 shrink-0 items-center justify-center rounded-lg ${iconStyle}`}
         >
-          <FiBookOpen className="mx-auto mb-1.5 h-4 w-4 text-(--accent-color)" />
-          <div className="text-xl font-bold text-(--text-primary)">
-            {stats.totalCourses}
-          </div>
-          <div className="text-xs text-(--text-secondary)">Total Courses</div>
+          <Icon className="size-4" />
         </div>
 
-        <div
-          className="rounded-xl border p-3.5 text-center"
-          style={{
-            backgroundColor:
-              "color-mix(in srgb, var(--accent-color) 8%, var(--card-bg))",
-            borderColor:
-              "color-mix(in srgb, var(--accent-color) 18%, var(--border-color))",
-          }}
-        >
-          <FiClock className="mx-auto mb-1.5 h-4 w-4 text-(--accent-color)" />
-          <div className="text-xl font-bold text-(--text-primary)">
-            {stats.learningHours}
-          </div>
-          <div className="text-xs text-(--text-secondary)">Learning Hours</div>
-        </div>
-
-        <div
-          className="rounded-xl border p-3.5 text-center"
-          style={{
-            backgroundColor:
-              "color-mix(in srgb, var(--accent-color) 8%, var(--card-bg))",
-            borderColor:
-              "color-mix(in srgb, var(--accent-color) 18%, var(--border-color))",
-          }}
-        >
-          <FiAward className="mx-auto mb-1.5 h-4 w-4 text-amber-500" />
-          <div className="text-xl font-bold text-(--text-primary)">
-            {stats.certificates}
-          </div>
-          <div className="text-xs text-(--text-secondary)">Certificates</div>
-        </div>
-
-        <div
-          className="rounded-xl border p-3.5 text-center"
-          style={{
-            backgroundColor:
-              "color-mix(in srgb, var(--accent-color) 8%, var(--card-bg))",
-            borderColor:
-              "color-mix(in srgb, var(--accent-color) 18%, var(--border-color))",
-          }}
-        >
-          <FaFire className="mx-auto mb-1.5 h-4 w-4 text-orange-500" />
-          <div className="text-xl font-bold text-(--text-primary)">
-            {stats.dayStreak}
-          </div>
-          <div className="text-xs text-(--text-secondary)">Day Streak</div>
+        <div className="min-w-0 flex-1">
+          <h3 className="text-base font-semibold leading-tight">
+            {value}
+          </h3>
+          <p className="mt-1 whitespace-normal wrap-break-word text-[11px] font-medium opacity-70">
+            {label}
+          </p>
         </div>
       </div>
+    </div>
+  ))}
+</section>
+
     </div>
 
     <div className="h-40 w-full">

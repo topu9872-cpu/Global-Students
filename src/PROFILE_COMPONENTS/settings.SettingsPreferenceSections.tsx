@@ -21,7 +21,7 @@ import {
   SettingsToggle as Toggle,
   ThemePreview,
   getSettingsFieldClass,
-} from "@/PROFILE_COMPONENTS/SettingsSections";
+} from "@/PROFILE_COMPONENTS/settings.SettingsSections";
 
 export function SettingsPreferenceSections({
   appearance,

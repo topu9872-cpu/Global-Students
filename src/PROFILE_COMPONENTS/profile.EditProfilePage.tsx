@@ -18,15 +18,20 @@ import {
   Lightbulb,
   UserRound,
 } from "lucide-react";
-import EditProfileForm from "@/PROFILE_COMPONENTS/EditProfileForm";
+import EditProfileForm from "@/PROFILE_COMPONENTS/profile.EditProfileForm";
 import type {
   EditProfileTabId,
   ProfileFieldUpdater,
   ProfileForm,
 } from "@/PROFILE_COMPONENTS/Profile_Types/EditProfilePage";
+import {
+  getProfileSnapshot,
+  parseProfileSocialLinks,
+  PROFILE_STORAGE_KEY,
+  PROFILE_UPDATED_EVENT,
+  subscribeToProfile,
+} from "@/PROFILE_COMPONENTS/ProfileStorage";
 
-const PROFILE_STORAGE_KEY = "global-students:profile:v1";
-const PROFILE_UPDATED_EVENT = "global-students:profile-change";
 const DEFAULT_AVATAR =
   "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=300&auto=format&fit=crop&q=80";
 
@@ -47,27 +52,11 @@ const DEFAULT_PROFILE: ProfileForm = {
   visibility: "Everyone",
   language: "English",
   emailUpdates: true,
-  website: "",
-  linkedin: "",
-  github: "",
-  instagram: "",
+  socialLinks: [],
 };
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null;
-}
-
-function getProfileSnapshot() {
-  return localStorage.getItem(PROFILE_STORAGE_KEY) ?? "";
-}
-
-function subscribeToProfile(onStoreChange: () => void) {
-  window.addEventListener("storage", onStoreChange);
-  window.addEventListener(PROFILE_UPDATED_EVENT, onStoreChange);
-  return () => {
-    window.removeEventListener("storage", onStoreChange);
-    window.removeEventListener(PROFILE_UPDATED_EVENT, onStoreChange);
-  };
 }
 
 function parseProfile(value: string): ProfileForm {
@@ -78,7 +67,10 @@ function parseProfile(value: string): ProfileForm {
     if (!isRecord(parsed)) return DEFAULT_PROFILE;
 
     const restored = { ...DEFAULT_PROFILE };
-    const stringFields: (keyof Omit<ProfileForm, "emailUpdates">)[] = [
+    const stringFields: (keyof Omit<
+      ProfileForm,
+      "emailUpdates" | "socialLinks"
+    >)[] = [
       "fullName",
       "email",
       "phone",
@@ -94,10 +86,6 @@ function parseProfile(value: string): ProfileForm {
       "interests",
       "visibility",
       "language",
-      "website",
-      "linkedin",
-      "github",
-      "instagram",
     ];
     for (const key of stringFields) {
       if (typeof parsed[key] === "string") {
@@ -107,6 +95,7 @@ function parseProfile(value: string): ProfileForm {
     if (typeof parsed.emailUpdates === "boolean") {
       restored.emailUpdates = parsed.emailUpdates;
     }
+    restored.socialLinks = parseProfileSocialLinks(parsed);
     return restored;
   } catch (error) {
     console.error("Failed to load profile details:", error);

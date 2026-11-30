@@ -12,6 +12,12 @@ export type ProfileHeaderProps = {
   onTabChange?: (tab: string) => void;
 };
 
+export type ProfileSocialLink = {
+  id: string;
+  platform: string;
+  url: string;
+};
+
 export interface Profile {
   bio: string;
   email: string;

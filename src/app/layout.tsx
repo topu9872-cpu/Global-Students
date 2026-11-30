@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import { AppearanceProvider } from "@/PROFILE_COMPONENTS/providers/AppearanceProvider";
+import { AppearanceProvider } from "@/PROFILE_COMPONENTS/providers/settings.AppearanceProvider";
 import {
   ACCENTS,
   APPEARANCE_KEY,

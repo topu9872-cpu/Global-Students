@@ -18,8 +18,8 @@ import type {
 } from "@/PROFILE_COMPONENTS/Profile_Types/SettingsPage";
 import {
   GeneralSettingsSection,
-} from "@/PROFILE_COMPONENTS/SettingsSections";
-import { SettingsPreferenceSections } from "@/PROFILE_COMPONENTS/SettingsPreferenceSections";
+} from "@/PROFILE_COMPONENTS/settings.SettingsSections";
+import { SettingsPreferenceSections } from "@/PROFILE_COMPONENTS/settings.SettingsPreferenceSections";
 
 const saveAppearance = (patch: Partial<AppearancePreferences>) => {
   try {

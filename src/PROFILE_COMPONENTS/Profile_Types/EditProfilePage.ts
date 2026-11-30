@@ -1,5 +1,6 @@
 import type { FormEventHandler, ReactNode } from "react";
 import type { LucideIcon } from "lucide-react";
+import type { ProfileSocialLink } from "./ProfilePage";
 
 export type EditProfileTabId =
   | "personal"
@@ -30,10 +31,7 @@ export type ProfileForm = {
   visibility: string;
   language: string;
   emailUpdates: boolean;
-  website: string;
-  linkedin: string;
-  github: string;
-  instagram: string;
+  socialLinks: ProfileSocialLink[];
 };
 
 export type ProfileFieldUpdater = <K extends keyof ProfileForm>(

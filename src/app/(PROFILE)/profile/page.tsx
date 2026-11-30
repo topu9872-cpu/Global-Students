@@ -1,10 +1,10 @@
 import { LazyLoader } from "@/COMPONENTS/LazyLoder";
 
 const ProfileOverview = LazyLoader(
-  () => import("@/PROFILE_COMPONENTS/ProfileOverview"),
+  () => import("@/PROFILE_COMPONENTS/profile.ProfileOverview"),
 );
 const ProfileHighlights = LazyLoader(
-  () => import("@/PROFILE_COMPONENTS/ProfileHighlights"),
+  () => import("@/PROFILE_COMPONENTS/profile.ProfileHighlights"),
 );
 
 export default function Page() {

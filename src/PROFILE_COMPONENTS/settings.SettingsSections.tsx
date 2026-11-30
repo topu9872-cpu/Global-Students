@@ -34,7 +34,7 @@ export const getSettingsFieldClass = (dark: boolean) =>
   }`;
 
 const getSettingsDropdownButtonClass = (dark: boolean) =>
-  `${getSettingsFieldClass(dark)} flex cursor-pointer items-center justify-between gap-3 text-left`;
+  `${getSettingsFieldClass(dark)} flex cursor-pointer items-center justify-between gap-3 text-left dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:border-slate-500 dark:focus-visible:ring-offset-slate-900`;
 
 export const SettingsDropdown = ({
   label,
@@ -91,11 +91,11 @@ export const SettingsDropdown = ({
       </button>
       {open && (
         <div
-          className={`absolute left-0 right-0 top-full z-50 mt-2 overflow-hidden rounded-xl border shadow-xl ${dark ? "border-slate-700 bg-slate-900" : "border-slate-200 bg-white"}`}
+          className={`absolute left-0 right-0 top-full z-50 mt-2 overflow-hidden rounded-xl border shadow-xl dark:border-slate-700 dark:bg-slate-900 ${dark ? "border-slate-700 bg-slate-900" : "border-slate-200 bg-white"}`}
         >
           {searchable && (
             <label
-              className={`flex items-center gap-2 border-b p-2 ${dark ? "border-slate-700 bg-slate-800 text-slate-300" : "border-slate-100 bg-slate-50 text-slate-500"}`}
+              className={`flex items-center gap-2 border-b p-2 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 ${dark ? "border-slate-700 bg-slate-800 text-slate-300" : "border-slate-100 bg-slate-50 text-slate-500"}`}
             >
               <Search aria-hidden="true" className="h-4 w-4 shrink-0" />
               <input
@@ -104,7 +104,7 @@ export const SettingsDropdown = ({
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder={`Search ${label.toLowerCase()}...`}
                 aria-label={`Search ${label}`}
-                className="min-w-0 flex-1 bg-transparent text-sm outline-none"
+                className="min-w-0 flex-1 bg-transparent text-sm outline-none dark:text-slate-100"
               />
             </label>
           )}
@@ -126,11 +126,11 @@ export const SettingsDropdown = ({
                 className={`flex min-h-9 w-full items-center justify-between gap-3 rounded-lg px-2.5 py-2 text-left text-sm ${
                   option.value === value
                     ? dark
-                      ? "bg-slate-800 font-semibold text-white"
-                      : "bg-blue-50 font-semibold text-[#1456F5]"
+                      ? "bg-slate-800 font-semibold text-white dark:bg-slate-800 dark:text-white"
+                      : "bg-blue-50 font-semibold text-[#1456F5] dark:bg-slate-800 dark:text-white"
                     : dark
                       ? "text-slate-200 hover:bg-slate-800"
-                      : "text-slate-700 hover:bg-slate-50"
+                      : "text-slate-700 hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-slate-800"
                 }`}
               >
                 <span className="truncate">{option.label}</span>
@@ -140,7 +140,7 @@ export const SettingsDropdown = ({
               </button>
             ))}
             {!filteredOptions.length && (
-              <p className="p-4 text-center text-sm text-slate-500">
+              <p className="p-4 text-center text-sm text-slate-500 dark:text-slate-400">
                 No matching options
               </p>
             )}
@@ -198,10 +198,7 @@ export const SettingsCard = ({
   </section>
 );
 
-export const SettingsLabel = ({
-  text,
-  dark,
-}: SettingsLabelProps) => (
+export const SettingsLabel = ({ text, dark }: SettingsLabelProps) => (
   <span
     className={`mb-1.5 block text-xs font-semibold ${
       dark ? "text-slate-300" : "text-[#1E2B4D]"
@@ -247,19 +244,14 @@ export const SettingsToggle = ({
   </button>
 );
 
-export const ThemePreview = ({
-  id,
-  accent,
-}: ThemePreviewProps) => (
+export const ThemePreview = ({ id, accent }: ThemePreviewProps) => (
   <div
     className={`mb-3 flex h-12 gap-1.5 rounded-lg p-2 ${
       id === "dark" ? "bg-slate-950" : "bg-slate-200"
     }`}
   >
     <div
-      className={`w-1/4 rounded ${
-        id === "dark" ? "bg-slate-700" : "bg-white"
-      }`}
+      className={`w-1/4 rounded ${id === "dark" ? "bg-slate-700" : "bg-white"}`}
     />
     <div
       className={`flex-1 rounded ${

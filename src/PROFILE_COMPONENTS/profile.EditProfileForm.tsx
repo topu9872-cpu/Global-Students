@@ -10,18 +10,23 @@ import {
   Link2,
   Mail,
   MapPin,
+  Plus,
   RotateCcw,
   Save,
   Settings,
   ShieldCheck,
+  Trash2,
   UserRound,
 } from "lucide-react";
 import Link from "next/link";
+import { LANGUAGE_OPTIONS } from "@/PROFILE_COMPONENTS/General_Settings";
+import { SettingsDropdown } from "@/PROFILE_COMPONENTS/settings.SettingsSections";
 import type {
   EditProfileTab,
   EditProfileFormProps,
   ProfileEditFieldProps,
 } from "@/PROFILE_COMPONENTS/Profile_Types/EditProfilePage";
+import type { ProfileSocialLink } from "@/PROFILE_COMPONENTS/Profile_Types/ProfilePage";
 
 const TABS: EditProfileTab[] = [
   { id: "personal", label: "Personal Info", Icon: UserRound },
@@ -65,6 +70,36 @@ export default function EditProfileForm({
 }: EditProfileFormProps) {
   const selectClassName = `${inputClassName} appearance-none pr-10`;
 
+  const updateSocialLink = (
+    id: string,
+    patch: Partial<ProfileSocialLink>,
+  ) => {
+    onUpdateField(
+      "socialLinks",
+      form.socialLinks.map((link) =>
+        link.id === id ? { ...link, ...patch } : link,
+      ),
+    );
+  };
+
+  const addSocialLink = () => {
+    onUpdateField("socialLinks", [
+      ...form.socialLinks,
+      {
+        id: crypto.randomUUID(),
+        platform: "",
+        url: "",
+      },
+    ]);
+  };
+
+  const removeSocialLink = (id: string) => {
+    onUpdateField(
+      "socialLinks",
+      form.socialLinks.filter((link) => link.id !== id),
+    );
+  };
+
   return (
     <section className="min-w-0 overflow-hidden rounded-2xl border border-white/80 bg-[#F7FAFF]/90 shadow-[0_4px_20px_-4px_rgba(20,56,130,0.06)] transition-colors dark:border-slate-800 dark:bg-slate-900/80 dark:shadow-none">
       <div className="border-b border-slate-200 px-3 pt-3 dark:border-slate-700 sm:px-5 sm:pt-5">
@@ -98,7 +133,7 @@ export default function EditProfileForm({
                     : undefined
                 }
               >
-                <Icon className="size-4 shrink-0 sm:size-[18px]" />
+                <Icon className="size-4 shrink-0 sm:size-4.5" />
                 <span className="truncate">{label}</span>
               </button>
             );
@@ -144,7 +179,7 @@ export default function EditProfileForm({
               </Field>
               <Field label="Email Address" htmlFor="email" required>
                 <div className="relative">
-                  <Mail className="pointer-events-none absolute left-3.5 top-1/2 size-[17px] -translate-y-1/2 text-(--accent-color)" />
+                  <Mail className="pointer-events-none absolute left-3.5 top-1/2 size-4.25 -translate-y-1/2 text-(--accent-color)" />
                   <input
                     id="email"
                     type="email"
@@ -185,7 +220,7 @@ export default function EditProfileForm({
               </Field>
               <Field label="Country" htmlFor="country" required>
                 <div className="relative">
-                  <Globe2 className="pointer-events-none absolute left-3.5 top-1/2 size-[17px] -translate-y-1/2 text-(--accent-color)" />
+                  <Globe2 className="pointer-events-none absolute left-3.5 top-1/2 size-4.25 -translate-y-1/2 text-(--accent-color)" />
                   <select
                     id="country"
                     className={`${selectClassName} pl-10`}
@@ -210,7 +245,7 @@ export default function EditProfileForm({
               </Field>
               <Field label="City" htmlFor="city" required>
                 <div className="relative">
-                  <MapPin className="pointer-events-none absolute left-3.5 top-1/2 size-[17px] -translate-y-1/2 text-(--accent-color)" />
+                  <MapPin className="pointer-events-none absolute left-3.5 top-1/2 size-4.25 -translate-y-1/2 text-(--accent-color)" />
                   <input
                     id="city"
                     className={`${inputClassName} pl-10`}
@@ -252,7 +287,7 @@ export default function EditProfileForm({
                         "color-mix(in srgb, var(--accent-color) 10%, transparent)",
                     }}
                   >
-                    <Eye className="size-[18px]" />
+                    <Eye className="size-4.5" />
                   </span>
                   <div>
                     <label
@@ -289,7 +324,7 @@ export default function EditProfileForm({
             <div className="grid gap-x-5 gap-y-4 sm:grid-cols-2">
               <Field label="University / Institution" htmlFor="university">
                 <div className="relative">
-                  <BookOpen className="pointer-events-none absolute left-3.5 top-1/2 size-[17px] -translate-y-1/2 text-(--accent-color)" />
+                  <BookOpen className="pointer-events-none absolute left-3.5 top-1/2 size-4.25 -translate-y-1/2 text-(--accent-color)" />
                   <input
                     id="university"
                     className={`${inputClassName} pl-10`}
@@ -333,10 +368,7 @@ export default function EditProfileForm({
                   }
                 />
               </Field>
-              <Field
-                label="Expected Graduation Year"
-                htmlFor="graduationYear"
-              >
+              <Field label="Expected Graduation Year" htmlFor="graduationYear">
                 <input
                   id="graduationYear"
                   type="number"
@@ -423,21 +455,16 @@ export default function EditProfileForm({
                       Select your preferred language for learning updates.
                     </p>
                     <div className="relative mt-4 max-w-sm">
-                      <select
-                        aria-label="Preferred language"
-                        className={selectClassName}
+                      <SettingsDropdown
+                        label="Preferred language"
                         value={form.language}
-                        onChange={(event) =>
-                          onUpdateField("language", event.target.value)
-                        }
-                      >
-                        <option>English</option>
-                        <option>Bengali</option>
-                        <option>Arabic</option>
-                        <option>French</option>
-                        <option>Spanish</option>
-                      </select>
-                      <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 size-4 -translate-y-1/2 text-(--text-secondary)" />
+                        options={LANGUAGE_OPTIONS.map(({ label }) => ({
+                          value: label,
+                          label,
+                        }))}
+                        onChange={(value) => onUpdateField("language", value)}
+                        dark={false}
+                      />
                     </div>
                   </div>
                 </div>
@@ -467,30 +494,87 @@ export default function EditProfileForm({
 
           {activeTab === "social" && (
             <div className="space-y-4">
-              {(
-                [
-                  ["website", "Personal website", "https://yourwebsite.com"],
-                  ["linkedin", "LinkedIn", "https://linkedin.com/in/yourname"],
-                  ["github", "GitHub", "https://github.com/yourname"],
-                  ["instagram", "Instagram", "https://instagram.com/yourname"],
-                ] as const
-              ).map(([key, label, placeholder]) => (
-                <Field key={key} label={label} htmlFor={key}>
-                  <div className="relative">
-                    <Link2 className="pointer-events-none absolute left-3.5 top-1/2 size-[17px] -translate-y-1/2 text-(--accent-color)" />
-                    <input
-                      id={key}
-                      type="url"
-                      className={`${inputClassName} pl-10`}
-                      placeholder={placeholder}
-                      value={form[key]}
-                      onChange={(event) =>
-                        onUpdateField(key, event.target.value)
-                      }
-                    />
-                  </div>
-                </Field>
-              ))}
+              <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+                <div>
+                  <h3 className="text-sm font-semibold">Social profiles</h3>
+                  <p className="mt-1 text-xs text-(--text-secondary)">
+                    Add any platform and its profile URL.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={addSocialLink}
+                  className="inline-flex min-h-10 items-center justify-center gap-2 self-start rounded-xl border border-slate-200 bg-white px-3.5 text-sm font-medium text-(--accent-color) shadow-sm transition hover:border-(--accent-color) dark:border-slate-700 dark:bg-slate-800"
+                >
+                  <Plus className="size-4" />
+                  Add social link
+                </button>
+              </div>
+
+              {form.socialLinks.length === 0 ? (
+                <p className="rounded-xl border border-dashed border-slate-300 px-4 py-6 text-center text-sm text-(--text-secondary) dark:border-slate-700">
+                  No social links added yet.
+                </p>
+              ) : (
+                <div className="space-y-3">
+                  {form.socialLinks.map((link, index) => {
+                    const platformId = `social-platform-${link.id}`;
+                    const urlId = `social-url-${link.id}`;
+
+                    return (
+                      <div
+                        key={link.id}
+                        className="rounded-xl border border-slate-200 bg-white/70 p-3 dark:border-slate-700 dark:bg-slate-800/40 sm:p-4"
+                      >
+                        <div className="grid items-end gap-3 sm:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)_auto]">
+                          <Field
+                            label="Platform"
+                            htmlFor={platformId}
+                          >
+                            <input
+                              id={platformId}
+                              type="text"
+                              className={inputClassName}
+                              placeholder="e.g. TikTok"
+                              value={link.platform}
+                              onChange={(event) =>
+                                updateSocialLink(link.id, {
+                                  platform: event.target.value,
+                                })
+                              }
+                            />
+                          </Field>
+                          <Field label="Profile URL" htmlFor={urlId}>
+                            <div className="relative">
+                              <Link2 className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-(--accent-color)" />
+                              <input
+                                id={urlId}
+                                type="url"
+                                className={`${inputClassName} pl-10`}
+                                placeholder="https://..."
+                                value={link.url}
+                                onChange={(event) =>
+                                  updateSocialLink(link.id, {
+                                    url: event.target.value,
+                                  })
+                                }
+                              />
+                            </div>
+                          </Field>
+                          <button
+                            type="button"
+                            onClick={() => removeSocialLink(link.id)}
+                            aria-label={`Remove social link ${index + 1}`}
+                            className="inline-flex size-11 items-center justify-center rounded-xl border border-slate-200 text-slate-500 transition hover:border-rose-300 hover:bg-rose-50 hover:text-rose-600 dark:border-slate-700 dark:hover:border-rose-900 dark:hover:bg-rose-950/30 dark:hover:text-rose-400"
+                          >
+                            <Trash2 className="size-4" />
+                          </button>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
               <p className="rounded-xl bg-slate-50 px-3.5 py-3 text-xs leading-relaxed text-(--text-secondary) dark:bg-slate-800/50">
                 Social links are optional. Only add profiles you want other
                 students to see.

@@ -1,8 +1,8 @@
 "use client";
 
-import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { BadgeCheck, Crown } from "lucide-react";
 import {
   FaBookOpen,
@@ -16,52 +16,57 @@ import { AiFillHome } from "react-icons/ai";
 import { FaPencil, FaShield } from "react-icons/fa6";
 import { IoSettingsSharp } from "react-icons/io5";
 import { MdAccessTimeFilled } from "react-icons/md";
-import type {
-  ProfileHeaderProps,
-  ProfileNavigationTabId,
-} from "@/PROFILE_COMPONENTS/Profile_Types/ProfilePage";
+import type { ProfileHeaderProps } from "@/PROFILE_COMPONENTS/Profile_Types/ProfilePage";
+
+export const heaserStats = [
+  {
+    label: "Enrolled Courses",
+    value: "12",
+    icon: FaBookOpen,
+    iconStyle: "text-[var(--stat-courses)]",
+  },
+  {
+    label: "Learning Hours",
+    value: "48.5h",
+    icon: MdAccessTimeFilled,
+    iconStyle: "text-[var(--stat-learning)]",
+  },
+  {
+    label: "Certificates",
+    value: "03",
+    icon: FaTrophy,
+    iconStyle: "text-[var(--stat-achievements)]",
+  },
+];
 
 const TABS = [
-  { id: "overview", label: "Overview", Icon: AiFillHome },
-  { id: "academic", label: "Academic Info", Icon: FaGraduationCap },
-  { id: "account", label: "Account", Icon: FaLock },
-  { id: "security", label: "Security", Icon: FaShield },
-  { id: "settings", label: "Settings", Icon: IoSettingsSharp },
+  { id: "overview", label: "Overview", Icon: AiFillHome, href: "/profile" },
+  {
+    id: "academic",
+    label: "Academic Info",
+    Icon: FaGraduationCap,
+    href: "/academic",
+  },
+  { id: "account", label: "Account", Icon: FaLock, href: "/account" },
+  { id: "security", label: "Security", Icon: FaShield, href: "/security" },
+  {
+    id: "settings",
+    label: "Settings",
+    Icon: IoSettingsSharp,
+    href: "/settings",
+  },
 ] as const;
 
 const ProfileHeader = ({
   activeTab: controlledTab,
   onTabChange,
 }: ProfileHeaderProps) => {
-  const [internalTab, setInternalTab] =
-    useState<ProfileNavigationTabId>("overview");
+  const pathname = usePathname();
+  const activeTab =
+    controlledTab ??
+    TABS.find((tab) => tab.href === pathname)?.id ??
+    "overview";
 
-  const activeTab = controlledTab ?? internalTab;
-
-  const setTab = (id: ProfileNavigationTabId) => {
-    setInternalTab(id);
-    onTabChange?.(id);
-  };
-  const stats = [
-    {
-      label: "Enrolled Courses",
-      value: "12",
-      icon: FaBookOpen,
-      iconStyle: "text-[var(--stat-courses)]",
-    },
-    {
-      label: "Learning Hours",
-      value: "48.5h",
-      icon: MdAccessTimeFilled,
-      iconStyle: "text-[var(--stat-learning)]",
-    },
-    {
-      label: "Certificates",
-      value: "03",
-      icon: FaTrophy,
-      iconStyle: "text-[var(--stat-achievements)]",
-    },
-  ];
   return (
     <div className="mx-auto w-full max-w-6xl space-y-3 sm:space-y-4">
       {/* Profile Banner */}
@@ -157,33 +162,35 @@ const ProfileHeader = ({
                   <span className="truncate">Dream Big, Study Global</span>
                 </div>
                 <section className="flex flex-wrap items-center gap-6">
-                  {stats.map(({ label, value, icon: Icon, iconStyle }) => (
-                    <div
-                      key={label}
-                      className="flex items-center gap-3 py-1 px-2 rounded-full"
-                      style={{
-                        backgroundColor:
-                          "color-mix(in srgb, var(--accent-color) 10%, transparent)",
-                        borderColor: "var(--accent-color) ",
-                        color: "var(--text-primary)",
-                      }}
-                    >
+                  {heaserStats.map(
+                    ({ label, value, icon: Icon, iconStyle }) => (
                       <div
-                        className={`flex size-11 shrink-0 items-center justify-center rounded-xl ${iconStyle}`}
+                        key={label}
+                        className="flex items-center gap-3 py-1 px-2 rounded-full"
+                        style={{
+                          backgroundColor:
+                            "color-mix(in srgb, var(--accent-color) 10%, transparent)",
+                          borderColor: "var(--accent-color) ",
+                          color: "var(--text-primary)",
+                        }}
                       >
-                        <Icon className="text-xl " />
-                      </div>
+                        <div
+                          className={`flex size-11 shrink-0 items-center justify-center rounded-xl ${iconStyle}`}
+                        >
+                          <Icon className="text-xl " />
+                        </div>
 
-                      <div>
-                        <h3 className="text-xl font-semibold tracking-tight var(--text-primary)">
-                          {value}
-                        </h3>
-                        <p className="text-xs font-medium var(--text-primary)">
-                          {label}
-                        </p>
+                        <div>
+                          <h3 className="text-xl font-semibold tracking-tight var(--text-primary)">
+                            {value}
+                          </h3>
+                          <p className="text-xs font-medium var(--text-primary)">
+                            {label}
+                          </p>
+                        </div>
                       </div>
-                    </div>
-                  ))}
+                    ),
+                  )}
                 </section>
               </div>
             </div>
@@ -248,14 +255,14 @@ const ProfileHeader = ({
         aria-label="Profile navigation"
         className="flex gap-1.5 overflow-x-auto rounded-2xl bg-(--card-bg) p-1.5 shadow-sm sm:gap-2 sm:p-2"
       >
-        {TABS.map(({ id, label, Icon }) => {
+        {TABS.map(({ id, label, Icon, href }) => {
           const active = activeTab === id;
 
           return (
-            <button
+            <Link
               key={id}
-              type="button"
-              onClick={() => setTab(id)}
+              href={href}
+              onClick={() => onTabChange?.(id)}
               aria-current={active ? "page" : undefined}
               style={{
                 backgroundColor: active
@@ -275,7 +282,7 @@ const ProfileHeader = ({
                 }}
               />
               {label}
-            </button>
+            </Link>
           );
         })}
       </nav>
