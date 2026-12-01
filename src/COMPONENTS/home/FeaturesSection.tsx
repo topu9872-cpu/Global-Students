@@ -332,7 +332,7 @@ const features: FeatureItem[] = [
         {/* Continents */}
         <path
           d="M16 12C19 11 22 14 21 17C20 20 17 21 18 24C19 27 22 29 20 33C18 36 14 34 12 30C10 26 11 15 16 12Z"
-          fill="#0F766E"
+          fill="#0B4DA2"
         />
         <path
           d="M28 11C33 13 37 18 36 24C35 29 31 33 27 32C25 31 26 26 28 23C29 21 25 18 26 14C26.5 12 27 11 28 11Z"
@@ -441,7 +441,7 @@ const features: FeatureItem[] = [
 
 export default function FeaturesSection() {
   return (
-    <section className="relative isolate w-full overflow-hidden bg-linear-to-b from-[#eef5fc] via-[#f5f9fe] to-[#e9f2fc] py-14 sm:py-16 lg:py-20 text-[#0B224B]">
+    <section className="relative isolate w-full overflow-hidden bg-[#EEF6FF] py-6 sm:py-8 lg:py-10 text-[#0B224B]">
       {/* Subtle Ambient Blue & Wave Background Accents */}
       <div
         aria-hidden="true"
@@ -449,7 +449,7 @@ export default function FeaturesSection() {
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-34 -right-24 h-96 w-96 rounded-full bg-sky-200/40 blur-3xl"
+        className="pointer-events-none absolute -bottom-34 -right-24 h-96 w-96 rounded-full bg-sky-100/55 blur-3xl"
       />
       <svg
         aria-hidden="true"
@@ -471,9 +471,9 @@ export default function FeaturesSection() {
             y2="350"
             gradientUnits="userSpaceOnUse"
           >
-            <stop stopColor="#DCEBFC" stopOpacity="0.7" />
-            <stop offset="0.5" stopColor="#EDF5FE" stopOpacity="0.4" />
-            <stop offset="1" stopColor="#CFE3FA" stopOpacity="0.65" />
+            <stop stopColor="#BFDBFE" stopOpacity="0.7" />
+            <stop offset="0.5" stopColor="#DBEAFE" stopOpacity="0.45" />
+            <stop offset="1" stopColor="#93C5FD" stopOpacity="0.35" />
           </linearGradient>
         </defs>
       </svg>
@@ -481,7 +481,7 @@ export default function FeaturesSection() {
       <div className="relative z-10 mx-auto w-full max-w-345 px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="mx-auto max-w-2xl text-center">
-          <div className="inline-flex items-center gap-1.5 rounded-full bg-[#1351A8] px-4 py-1.5 text-[11px] sm:text-xs font-bold tracking-wider uppercase text-white shadow-sm">
+          <div className="inline-flex items-center gap-1.5 rounded-full bg-[#0B4DA2] px-4 py-1.5 text-[11px] sm:text-xs font-bold tracking-wider uppercase text-white shadow-sm">
             <Sparkles className="h-3.5 w-3.5 text-amber-300 fill-amber-300" />
             <span>OUR FEATURES</span>
           </div>
@@ -497,16 +497,16 @@ export default function FeaturesSection() {
             <Link
               key={item.id}
               href={item.href}
-              className="group relative flex items-center justify-between gap-3.5 rounded-2xl border border-white/90 bg-linear-to-br from-white/95 via-[#f6faff]/90 to-[#e6f0fc]/90 p-4 sm:p-5 shadow-[0_6px_20px_-6px_rgba(11,34,75,0.08)] backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-200 hover:bg-white hover:shadow-[0_12px_28px_-8px_rgba(19,81,168,0.18)] focus:outline-none focus:ring-2 focus:ring-[#1351A8]/40"
+              className="group relative flex items-center justify-between gap-3.5 rounded-2xl border border-white/90 bg-linear-to-br from-white/95 via-[#F8FAFC]/90 to-[#EAF3FF]/90 p-4 sm:p-5 shadow-[0_6px_20px_-6px_rgba(11,34,75,0.08)] backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-200 hover:bg-white hover:shadow-[0_12px_28px_-8px_rgba(11,77,162,0.18)] focus:outline-none focus:ring-2 focus:ring-[#0B4DA2]/40"
             >
               {/* Left Soft Glow Orb + Icon */}
-              <div className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-linear-to-br from-[#e7f1fd] to-[#cfe2fa] shadow-inner transition-transform duration-200 group-hover:scale-105">
+              <div className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-linear-to-br from-[#EFF6FF] to-[#DBEAFE] shadow-inner transition-transform duration-200 group-hover:scale-105">
                 {item.icon}
               </div>
 
               {/* Middle Title & Description */}
               <div className="min-w-0 flex-1">
-                <h3 className="text-[15px] sm:text-base font-bold leading-snug text-[#0B224B] group-hover:text-[#1351A8] transition-colors">
+                <h3 className="text-[15px] sm:text-base font-bold leading-snug text-[#0B224B] group-hover:text-[#0B4DA2] transition-colors">
                   {item.title}
                 </h3>
                 <p className="mt-0.5 text-xs sm:text-[13px] leading-snug text-[#425C86] line-clamp-2">
@@ -517,7 +517,7 @@ export default function FeaturesSection() {
               {/* Right Circular Arrow Button */}
               <span
                 aria-hidden="true"
-                className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-blue-200/80 bg-white/80 text-[#1351A8] transition-all duration-200 group-hover:translate-x-0.5 group-hover:border-[#1351A8] group-hover:bg-[#1351A8] group-hover:text-white"
+                className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-blue-200/80 bg-white/80 text-[#0B4DA2] transition-all duration-200 group-hover:translate-x-0.5 group-hover:border-[#0B4DA2] group-hover:bg-[#0B4DA2] group-hover:text-white"
               >
                 <ArrowRight className="h-3.5 w-3.5 stroke-[2.2]" />
               </span>

@@ -3,6 +3,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Search, Bell, ChevronDown, Menu, X } from "lucide-react";
 
 interface NavItem {
@@ -32,10 +33,18 @@ const navItems: NavItem[] = [
 ];
 
 export default function Navbar() {
+  const pathname = usePathname();
   const [activeTab, setActiveTab] = useState<string>("Home");
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
+  const [mobileDropdownOpen, setMobileDropdownOpen] = useState<string | null>(null);
+  const currentActiveTab =
+    navItems.find((item) =>
+      item.href === "/"
+        ? pathname === "/"
+        : pathname === item.href || pathname.startsWith(`${item.href}/`),
+    )?.label ?? activeTab;
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -87,82 +96,122 @@ export default function Navbar() {
           </div>
         </Link>
 
-        {/* Center: Desktop Navigation Links */}
-        <nav className="hidden md:flex items-center space-x-8 h-full">
-          {navItems.map((item) => {
-            const isActive = activeTab === item.label;
+        <nav
+          id="primary-navigation"
+          aria-label="Primary navigation"
+          className={`${
+            mobileMenuOpen
+              ? "fixed inset-x-0 top-20 z-50 flex max-h-[calc(100vh-5rem)] flex-col gap-3 overflow-y-auto border-t border-blue-100 bg-white/95 px-4 pt-3 pb-5 shadow-lg backdrop-blur-md"
+              : "hidden"
+          } lg:static lg:z-auto lg:flex lg:max-h-none lg:flex-1 lg:flex-row lg:items-center lg:justify-between lg:gap-0 lg:overflow-visible lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none lg:backdrop-blur-none`}
+        >
+          <div className="flex flex-col space-y-1 lg:h-full lg:flex-row lg:items-center lg:space-x-8 lg:space-y-0">
+            {navItems.map((item) => {
+              const isActive = currentActiveTab === item.label;
+              const isSubmenuOpen = mobileMenuOpen
+                ? mobileDropdownOpen === item.label
+                : openDropdown === item.label;
+              const menuId = `primary-${item.label.toLowerCase()}-menu`;
 
-            return (
-              <div
-                key={item.label}
-                className="relative h-full flex items-center"
-                onMouseEnter={() =>
-                  item.hasDropdown && setOpenDropdown(item.label)
-                }
-                onMouseLeave={() => item.hasDropdown && setOpenDropdown(null)}
-              >
-                <Link
-                  href={item.href}
-                  onClick={() => setActiveTab(item.label)}
-                  className={`relative flex items-center gap-1.5 py-2 text-[15px] transition-colors ${
-                    isActive
-                      ? "font-bold text-[#0B224B]"
-                      : "font-medium text-[#153263] hover:text-[#0B224B]"
-                  }`}
+              return (
+                <div
+                  key={item.label}
+                  className="relative lg:flex lg:h-full lg:items-center"
+                  onMouseEnter={() =>
+                    item.hasDropdown && setOpenDropdown(item.label)
+                  }
+                  onMouseLeave={() => item.hasDropdown && setOpenDropdown(null)}
                 >
-                  <span>{item.label}</span>
-                  {item.hasDropdown && (
-                    <ChevronDown
-                      className={`w-4 h-4 stroke-[2.5] transition-transform duration-200 ${
-                        openDropdown === item.label ? "rotate-180" : ""
-                      }`}
-                    />
-                  )}
-
-                  {/* Active Underline Indicator */}
-                  {isActive && (
-                    <span className="absolute bottom-0 left-0 right-0 h-[2.5px] bg-[#1859B8] rounded-full" />
-                  )}
-                </Link>
-
-                {/* Dropdown Menu */}
-                {item.hasDropdown && openDropdown === item.label && (
-                  <div className="absolute top-[75%] left-0 w-48 bg-white rounded-xl shadow-lg border border-blue-100 py-2 z-50">
-                    {item.dropdownItems?.map((subItem) => (
-                      <Link
-                        key={subItem.label}
-                        href={subItem.href}
-                        onClick={() => {
-                          setActiveTab(item.label);
-                          setOpenDropdown(null);
-                        }}
-                        className="block px-4 py-2 text-sm text-[#153263] hover:bg-blue-50 hover:text-[#0B224B] transition-colors"
+                  <div
+                    className={`flex items-center justify-between rounded-lg px-3 py-2 text-sm lg:rounded-none lg:px-0 lg:text-[15px] ${
+                      isActive
+                        ? "bg-blue-50 font-bold text-[#0B224B] lg:bg-transparent"
+                        : "font-medium text-[#153263] hover:bg-blue-50 lg:hover:bg-transparent lg:hover:text-[#0B224B]"
+                    }`}
+                  >
+                    <Link
+                      href={item.href}
+                      onClick={() => {
+                        setActiveTab(item.label);
+                        setMobileMenuOpen(false);
+                        setMobileDropdownOpen(null);
+                      }}
+                      className="flex min-w-0 flex-1 items-center gap-1.5 lg:relative lg:py-2"
+                    >
+                      <span>{item.label}</span>
+                      {item.hasDropdown && (
+                        <ChevronDown
+                          className={`hidden h-4 w-4 stroke-[2.5] transition-transform duration-200 lg:block ${
+                            openDropdown === item.label ? "rotate-180" : ""
+                          }`}
+                        />
+                      )}
+                      {isActive && (
+                        <span className="absolute bottom-0 left-0 right-0 hidden h-[2.5px] rounded-full bg-[#1859B8] lg:block" />
+                      )}
+                    </Link>
+                    {item.hasDropdown && (
+                      <button
+                        type="button"
+                        aria-label={`${mobileDropdownOpen === item.label ? "Collapse" : "Expand"} ${item.label} menu`}
+                        aria-expanded={mobileDropdownOpen === item.label}
+                        aria-controls={menuId}
+                        onClick={() =>
+                          setMobileDropdownOpen(
+                            mobileDropdownOpen === item.label ? null : item.label,
+                          )
+                        }
+                        className="ml-2 rounded-md p-1 lg:hidden"
                       >
-                        {subItem.label}
-                      </Link>
-                    ))}
+                        <ChevronDown
+                          className={`h-4 w-4 transition-transform ${
+                            mobileDropdownOpen === item.label ? "rotate-180" : ""
+                          }`}
+                        />
+                      </button>
+                    )}
                   </div>
-                )}
-              </div>
-            );
-          })}
-        </nav>
+                  {item.hasDropdown && (
+                    <div
+                      id={menuId}
+                      hidden={!isSubmenuOpen}
+                      className="ml-3 mt-1 space-y-1 border-l border-blue-100 pl-3 lg:absolute lg:left-0 lg:top-[75%] lg:z-50 lg:ml-0 lg:mt-0 lg:w-48 lg:rounded-xl lg:border lg:bg-white lg:py-2 lg:pl-0 lg:shadow-lg"
+                    >
+                      {item.dropdownItems?.map((subItem) => (
+                        <Link
+                          key={subItem.label}
+                          href={subItem.href}
+                          onClick={() => {
+                            setActiveTab(item.label);
+                            setMobileMenuOpen(false);
+                            setMobileDropdownOpen(null);
+                            setOpenDropdown(null);
+                          }}
+                          className="block rounded-lg px-3 py-2 text-sm text-[#153263] transition-colors hover:bg-blue-50 hover:text-[#0B224B] lg:rounded-none lg:px-4"
+                        >
+                          {subItem.label}
+                        </Link>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
 
-        {/* Right: Search Bar, Notification Bell, User Avatar */}
-        <div className="hidden sm:flex items-center gap-4">
-          {/* Pill Search Input */}
-          <form onSubmit={handleSearch} className="relative">
-            <Search className="w-4 h-4 text-[#153263] stroke-[2.2] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <form onSubmit={handleSearch} className="relative lg:ml-6 lg:shrink-0">
+            <Search className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#153263] lg:left-4" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search anything..."
-              className="w-56 lg:w-64 h-10 pl-10 pr-4 rounded-full bg-white text-sm text-[#0B224B] placeholder-[#6B82A6] shadow-sm border border-white/80 focus:outline-none focus:ring-2 focus:ring-[#1859B8]/40 transition-all"
+              className="h-10 w-full rounded-full border border-white/80 bg-blue-50/70 pl-10 pr-4 text-sm text-[#0B224B] shadow-sm placeholder-[#6B82A6] focus:outline-none focus:ring-2 focus:ring-[#1859B8]/40 transition-all lg:w-64 lg:bg-white"
             />
           </form>
+        </nav>
 
-          {/* Notification Bell */}
+        <div className="hidden items-center gap-4 lg:flex">
           <button
             type="button"
             aria-label="Notifications"
@@ -188,9 +237,14 @@ export default function Navbar() {
         {/* Mobile Menu Toggle Button */}
         <button
           type="button"
-          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="md:hidden p-2 rounded-lg text-[#0B224B] hover:bg-white/40"
+          onClick={() => {
+            setMobileMenuOpen(!mobileMenuOpen);
+            if (mobileMenuOpen) setMobileDropdownOpen(null);
+          }}
+          className="lg:hidden p-2 rounded-lg text-[#0B224B] hover:bg-white/40"
           aria-label="Toggle Menu"
+          aria-expanded={mobileMenuOpen}
+          aria-controls="primary-navigation"
         >
           {mobileMenuOpen ? (
             <X className="w-6 h-6" />
@@ -200,42 +254,6 @@ export default function Navbar() {
         </button>
       </div>
 
-      {/* Mobile Navigation Drawer */}
-      {mobileMenuOpen && (
-        <div className="md:hidden bg-white/95 backdrop-blur-md border-t border-blue-100 px-4 pt-3 pb-5 space-y-3">
-          <form onSubmit={handleSearch} className="relative">
-            <Search className="w-4 h-4 text-[#153263] absolute left-3.5 top-1/2 -translate-y-1/2" />
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search anything..."
-              className="w-full h-10 pl-10 pr-4 rounded-full bg-blue-50/70 text-sm text-[#0B224B] placeholder-[#6B82A6] focus:outline-none"
-            />
-          </form>
-
-          <div className="flex flex-col space-y-1">
-            {navItems.map((item) => (
-              <Link
-                key={item.label}
-                href={item.href}
-                onClick={() => {
-                  setActiveTab(item.label);
-                  setMobileMenuOpen(false);
-                }}
-                className={`px-3 py-2 rounded-lg text-sm flex items-center justify-between ${
-                  activeTab === item.label
-                    ? "bg-blue-50 font-bold text-[#0B224B]"
-                    : "font-medium text-[#153263]"
-                }`}
-              >
-                <span>{item.label}</span>
-                {item.hasDropdown && <ChevronDown className="w-4 h-4" />}
-              </Link>
-            ))}
-          </div>
-        </div>
-      )}
     </header>
   );
 }

@@ -136,7 +136,7 @@ const stats: StatItem[] = [
 
 export default function StatsBanner() {
   return (
-    <section className="relative w-full overflow-hidden py-10 sm:py-14 px-4 sm:px-6 lg:px-8">
+    <section className="relative w-full overflow-hidden bg-[#EEF6FF] py-5 sm:py-6 px-4 sm:px-6 lg:px-8">
       {/* Subtle Ambient Background Wave */}
       <svg
         aria-hidden="true"
@@ -147,12 +147,12 @@ export default function StatsBanner() {
       >
         <path
           d="M-50 140C320 40 680 190 1060 95C1260 45 1390 80 1490 60V200H-50V140Z"
-          fill="#DCEBFC"
+          fill="#BFDBFE"
         />
       </svg>
 
       {/* Main Navy Rounded Banner */}
-      <div className="relative z-10 mx-auto max-w-335 rounded-[22px] sm:rounded-[28px] bg-linear-to-r from-[#043673] via-[#064187] to-[#04346E] px-6 py-7 sm:px-10 sm:py-8 lg:px-14 shadow-[0_14px_34px_-10px_rgba(4,54,115,0.45)] border border-blue-400/20">
+      <div className="relative z-10 mx-auto max-w-335 rounded-[22px] sm:rounded-[28px] bg-linear-to-r from-[#082B63] via-[#0B4DA2] to-[#0A3B82] px-6 py-7 sm:px-10 sm:py-8 lg:px-14 shadow-[0_14px_34px_-10px_rgba(11,77,162,0.38)] border border-blue-300/20">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 items-center gap-y-7 sm:gap-y-8">
           {stats.map((stat, index) => (
             <div
