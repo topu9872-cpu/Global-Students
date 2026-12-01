@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight, Play, Sparkles } from "lucide-react";
 import FloatingCallout from "../Shere/FloatingCallout";
 import Background_Image from "../Shere/Background_Image";
@@ -68,10 +69,13 @@ export default function HomePage() {
               <div className="flex items-center justify-center sm:justify-start gap-3.5 pt-2">
                 <div className="flex -space-x-2.5">
                   {studentAvatars.map((src, index) => (
-                    <img
+                    <Image
                       key={index}
                       src={src}
                       alt={`Student ${index + 1}`}
+                      width={36}
+                      height={36}
+                      sizes="36px"
                       className="h-9 w-9 rounded-full border-2 border-white object-cover shadow-sm"
                     />
                   ))}

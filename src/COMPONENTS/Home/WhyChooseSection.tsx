@@ -3,6 +3,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import {
   Check,
   ArrowRight,
@@ -145,10 +146,13 @@ export default function WhyChooseSection() {
                 {!videoPlaying ? (
                   <>
                     {/* ACTUAL YOUTUBE THUMBNAIL */}
-                    <img
+                    <Image
                       src={`https://img.youtube.com/vi/${YOUTUBE_VIDEO_ID}/maxresdefault.jpg`}
                       alt="Global Students video thumbnail"
-                      className="absolute inset-0 h-full w-full object-cover object-center"
+                      fill
+                      unoptimized
+                      sizes="(min-width: 1024px) 33vw, 100vw"
+                      className="object-cover object-center"
                       onError={(e) => {
                         e.currentTarget.src = `https://img.youtube.com/vi/${YOUTUBE_VIDEO_ID}/hqdefault.jpg`;
                       }}
@@ -207,9 +211,12 @@ export default function WhyChooseSection() {
               <div className="relative mt-4 rounded-2xl border border-white bg-white/95 p-4 shadow-[0_6px_18px_-6px_rgba(11,34,75,0.08)]">
                 <div className="flex items-start gap-3.5">
 
-                  <img
+                  <Image
                     src={currentTestimonial.avatar}
                     alt={currentTestimonial.name}
+                    width={48}
+                    height={48}
+                    sizes="48px"
                     className="h-12 w-12 shrink-0 rounded-full object-cover ring-2 ring-blue-100"
                   />
 

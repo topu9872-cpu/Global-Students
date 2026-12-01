@@ -3,6 +3,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Search, Bell, Menu, X } from "lucide-react";
 
@@ -164,9 +165,12 @@ export default function Navbar() {
             aria-label="User Profile"
             className="w-10 h-10 rounded-full overflow-hidden border-2 border-white/80 shadow-sm shrink-0 hover:ring-2 hover:ring-[#1859B8]/50 transition-all"
           >
-            <img
+            <Image
               src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80"
               alt="User avatar"
+              width={40}
+              height={40}
+              sizes="40px"
               className="w-full h-full object-cover"
             />
           </button>

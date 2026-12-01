@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import {
   GraduationCap,
   Star,
@@ -300,10 +301,13 @@ export default function PricingPageContent() {
                 <div className="inline-flex items-center gap-3 lg:gap-2 bg-white/85 backdrop-blur-md border border-white rounded-full py-2 lg:py-1 px-4 lg:px-2 shadow-sm">
                   <div className="flex -space-x-2">
                     {STUDENT_AVATARS.map((src, idx) => (
-                      <img
+                      <Image
                         key={idx}
                         src={src}
                         alt={`Student ${idx + 1}`}
+                        width={32}
+                        height={32}
+                        sizes="32px"
                         className="w-8 h-8 lg:w-7 lg:h-7 rounded-full object-cover border-2 border-white"
                       />
                     ))}
@@ -491,9 +495,12 @@ export default function PricingPageContent() {
                 key={item.id}
                 className="bg-[#E6EFF8]/85 border border-white rounded-2xl p-4 lg:p-1.5 flex items-center gap-3.5 lg:gap-1.5 shadow-2xs"
               >
-                <img
+                <Image
                   src={item.avatar}
                   alt={item.author}
+                  width={56}
+                  height={56}
+                  sizes="(min-width: 1024px) 32px, 56px"
                   className="w-14 h-14 lg:w-8 lg:h-8 rounded-xl object-cover shrink-0 border border-white shadow-2xs"
                 />
                 <div className="min-w-0 flex-1">

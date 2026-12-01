@@ -2,6 +2,7 @@
 
 import React, { useMemo, useSyncExternalStore } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import {
   FiAward,
   FiDownload,
@@ -507,9 +508,12 @@ export default function ProfileHighlights() {
       id: 1,
       title: "Top Learner",
       icon: (
-        <img
+        <Image
           src="https://i.ibb.co.com/WW40dNg7/icons8-trophy-100-1.png"
           alt="Top Learner"
+          width={40}
+          height={40}
+          sizes="40px"
           className="w-10 h-10 object-contain"
         />
       ),
@@ -518,9 +522,12 @@ export default function ProfileHighlights() {
       id: 2,
       title: "Quiz Master",
       icon: (
-        <img
+        <Image
           src="https://i.ibb.co.com/wZw7nz3Y/icons8-quiz-game-contestants-100.png"
           alt="Quiz Master"
+          width={40}
+          height={40}
+          sizes="40px"
           className="w-10 h-10 object-contain bg-none"
         />
       ),
@@ -529,9 +536,12 @@ export default function ProfileHighlights() {
       id: 3,
       title: "7 Day Streak",
       icon: (
-        <img
+        <Image
           src="https://i.ibb.co.com/LDB1R9Dm/icons8-fire-100.png"
           alt="Streak"
+          width={40}
+          height={40}
+          sizes="40px"
           className="w-10 h-10 object-contain"
         />
       ),
@@ -540,9 +550,12 @@ export default function ProfileHighlights() {
       id: 4,
       title: "AI Explorer",
       icon: (
-        <img
+        <Image
           src="https://i.ibb.co.com/9Hv2VQP2/icons8-ai-100.png"
           alt="AI Explorer"
+          width={40}
+          height={40}
+          sizes="40px"
           className="w-10 h-10 object-contain"
         />
       ),
