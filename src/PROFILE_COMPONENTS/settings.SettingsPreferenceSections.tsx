@@ -97,7 +97,7 @@ export function SettingsPreferenceSections({
                     type="button"
                     onClick={() => onAppearanceChange({ themeMode: id })}
                     style={active ? { borderColor: accent } : undefined}
-                    className={`w-full rounded-xl border p-3 text-left transition-all ${
+                    className={`w-full rounded-xl border p-3 text-left transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--accent-color) ${
                       active
                         ? dark
                           ? "bg-slate-800 shadow-sm"
@@ -142,7 +142,7 @@ export function SettingsPreferenceSections({
                     onClick={() => onAppearanceChange({ accentId: color.id })}
                     aria-label={`${color.id} accent color`}
                     aria-pressed={selected}
-                    className={`flex w-full min-w-0 items-center gap-2 rounded-xl border p-2 transition-all sm:gap-2.5 sm:p-2.5 ${
+                    className={`flex w-full min-w-0 items-center gap-2 rounded-xl border p-2 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--accent-color) sm:gap-2.5 sm:p-2.5 ${
                       selected
                         ? dark
                           ? "bg-slate-800"
@@ -346,11 +346,12 @@ export function SettingsPreferenceSections({
             {subjects.map((subject) => (
               <span
                 key={subject}
-                className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-semibold ${
-                  dark
-                    ? "border-slate-700 bg-slate-800 text-slate-200"
-                    : "border-[#C9DAFB] bg-[#E3ECFD] text-[#1447B8]"
-                }`}
+                className="inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-semibold text-(--accent-color)"
+                style={{
+                  borderColor:
+                    "color-mix(in srgb, var(--accent-color) 30%, var(--border-color))",
+                  backgroundColor: "var(--accent-soft)",
+                }}
               >
                 {subject}
                 <button
@@ -376,11 +377,7 @@ export function SettingsPreferenceSections({
                   onChange={(event) => setNewSubject(event.target.value)}
                   placeholder="Subject..."
                   autoFocus
-                  className={`rounded-full border px-3 py-1 text-xs focus:outline-none ${
-                    dark
-                      ? "border-slate-600 bg-slate-800 text-white"
-                      : "border-blue-300 bg-white"
-                  }`}
+                  className="rounded-full border border-(--border-color) bg-(--card-bg) px-3 py-1 text-xs text-(--text-primary) outline-none transition focus:border-(--accent-color) focus:ring-2 focus:ring-(--accent-color)/20"
                 />
                 <button
                   type="submit"
@@ -401,13 +398,13 @@ export function SettingsPreferenceSections({
               <button
                 type="button"
                 onClick={() => setAddingSubject(true)}
-                className={`inline-flex items-center gap-1 rounded-full border px-3.5 py-1.5 text-xs font-semibold ${
+                className={`group inline-flex items-center gap-1 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition hover:border-(--accent-color) hover:text-(--accent-color) ${
                   dark
                     ? "border-slate-700 bg-slate-800 text-slate-200"
                     : "border-slate-200 bg-white text-[#1E2B4D]"
                 }`}
               >
-                <Plus className="h-3.5 w-3.5 text-slate-400" />
+                <Plus className="h-3.5 w-3.5 text-slate-400 transition-colors group-hover:text-(--accent-color)" />
                 Add More
               </button>
             )}

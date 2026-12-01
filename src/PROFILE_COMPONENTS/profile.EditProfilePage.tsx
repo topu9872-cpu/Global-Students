@@ -262,7 +262,7 @@ export default function EditProfilePage() {
   <aside className="rounded-2xl border border-(--border-color) bg-(--card-bg) p-4 shadow-sm transition-colors sm:p-5">
     <div className="flex flex-col items-center rounded-2xl bg-(--background-secondary) px-4 pb-4 pt-5">
       <div className="relative mb-2">
-        <div className="relative size-36 overflow-hidden rounded-full border-[5px] border-yellow-500 bg-(--background-secondary) shadow-md">
+        <div className="relative size-36 overflow-hidden rounded-full border-[5px] border-(--accent-color) bg-(--background-secondary) shadow-md">
           <Image
             src={form.photo || DEFAULT_AVATAR}
             alt={`${form.fullName || "Your"} profile photo`}
@@ -277,7 +277,7 @@ export default function EditProfilePage() {
           type="button"
           onClick={() => photoInputRef.current?.click()}
           aria-label="Choose a profile photo"
-          className="absolute bottom-0 right-0 flex size-11 items-center justify-center rounded-full border-4 border-yellow-500 bg-(--accent-color) text-white shadow-md transition hover:scale-105"
+          className="absolute bottom-0 right-0 flex size-11 items-center justify-center rounded-full border-4 border-(--accent-color) bg-(--accent-color) text-white shadow-md transition hover:scale-105"
         >
           <Camera className="size-5" />
         </button>
@@ -333,22 +333,22 @@ export default function EditProfilePage() {
         aria-valuenow={completion}
       >
         <div
-          className="h-full rounded-full bg-yellow-500 transition-[width]"
+          className="h-full rounded-full bg-(--accent-color) transition-[width]"
           style={{ width: `${completion}%` }}
         />
       </div>
 
       <ul className="mt-3 space-y-2 text-xs text-(--text-secondary)">
         <li className="flex items-center gap-2">
-          <CheckCircle2 className="size-4 shrink-0 text-yellow-500" />
+          <CheckCircle2 className="size-4 shrink-0 text-(--accent-color)" />
           Basic Information
         </li>
         <li className="flex items-center gap-2">
-          <CheckCircle2 className="size-4 shrink-0 text-yellow-500" />
+          <CheckCircle2 className="size-4 shrink-0 text-(--accent-color)" />
           Academic Details
         </li>
         <li className="flex items-center gap-2">
-          <CheckCircle2 className="size-4 shrink-0 text-yellow-500" />
+          <CheckCircle2 className="size-4 shrink-0 text-(--accent-color)" />
           Profile Picture
         </li>
         <li className="flex items-center gap-2">

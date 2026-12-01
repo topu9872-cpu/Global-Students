@@ -127,7 +127,7 @@ const LearningStatsCard: React.FC<LearningStatsCardProps> = ({
       label: "Stack",
       value: 10,
       icon: AiFillFire,
-      iconStyle: "text-yellow-500 ",
+      iconStyle: "text-yellow-500",
     },
     ...heaserStats,
   ].map(({ label, value, icon: Icon, iconStyle }) => (

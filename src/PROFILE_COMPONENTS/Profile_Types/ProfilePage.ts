@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import type { IconType } from "react-icons";
 
 export type ProfileNavigationTabId =
   | "overview"
@@ -83,3 +84,12 @@ export interface SocialLinksCardProps {
 export interface QuickActionsCardProps {
   onAction: (actionName: string) => void;
 }
+
+export interface SocialPlatform  {
+  name: string;
+  aliases: string[];
+  domains: string[];
+  Icon: IconType;
+  bgClass: string;
+  iconClass?: string;
+};

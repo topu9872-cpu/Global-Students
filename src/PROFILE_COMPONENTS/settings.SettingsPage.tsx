@@ -118,9 +118,9 @@ export default function SettingsPage() {
   const dark =
     appearance.themeMode === "dark" ||
     (appearance.themeMode === "system" && systemDark);
-  const accent =
-    ACCENTS.find((item) => item.id === appearance.accentId)?.hex ??
-    ACCENTS[1].hex;
+  const selectedAccent =
+    ACCENTS.find((item) => item.id === appearance.accentId) ?? ACCENTS[1];
+  const accent = dark ? selectedAccent.darkHex : selectedAccent.lightHex;
   const textScale =
     textScaling === "90%"
       ? "text-[92%]"

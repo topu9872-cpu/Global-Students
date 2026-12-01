@@ -1,54 +1,19 @@
 "use client";
 
-import React, { useMemo, useSyncExternalStore } from "react";
+import React, { useMemo, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import {
-  FiAward,
   FiDownload,
   FiEdit,
   FiGlobe,
   FiLock,
   FiLogOut,
   FiShare2,
-  FiStar,
   FiZap,
 } from "react-icons/fi";
-import { FaFire, FaTrophy } from "react-icons/fa";
-import { FaLinkedin } from "react-icons/fa6";
-import type { IconType } from "react-icons";
-import {
-  SiBehance,
-  SiBitbucket,
-  SiBluesky,
-  SiDiscord,
-  SiDevdotto,
-  SiDribbble,
-  SiFacebook,
-  SiGithub,
-  SiGitlab,
-  SiInstagram,
-  SiLinktree,
-  SiMastodon,
-  SiMedium,
-  SiPatreon,
-  SiPinterest,
-  SiReddit,
-  SiSnapchat,
-  SiSoundcloud,
-  SiSpotify,
-  SiStackoverflow,
-  SiSubstack,
-  SiTelegram,
-  SiThreads,
-  SiTiktok,
-  SiTwitch,
-  SiTumblr,
-  SiVimeo,
-  SiWhatsapp,
-  SiX,
-  SiYoutube,
-} from "react-icons/si";
+import { FaTrophy } from "react-icons/fa";
+
 import type {
   AchievementsCardProps,
   BadgeItem,
@@ -62,243 +27,8 @@ import {
   parseStoredProfileSocialLinks,
   subscribeToProfile,
 } from "@/PROFILE_COMPONENTS/ProfileStorage";
-
-type SocialPlatform = {
-  name: string;
-  aliases: string[];
-  domains: string[];
-  Icon: IconType;
-  bgClass: string;
-  iconClass?: string;
-};
-
-const SOCIAL_PLATFORMS: SocialPlatform[] = [
-  {
-    name: "Website",
-    aliases: ["website", "portfolio", "web"],
-    domains: [],
-    Icon: FiGlobe,
-    bgClass: "bg-(--accent-color)",
-  },
-  {
-    name: "GitHub",
-    aliases: ["github"],
-    domains: ["github.com", "github.io"],
-    Icon: SiGithub,
-    bgClass: "bg-slate-950",
-  },
-  {
-    name: "GitLab",
-    aliases: ["gitlab"],
-    domains: ["gitlab.com"],
-    Icon: SiGitlab,
-    bgClass: "bg-orange-600",
-  },
-  {
-    name: "Bitbucket",
-    aliases: ["bitbucket"],
-    domains: ["bitbucket.org"],
-    Icon: SiBitbucket,
-    bgClass: "bg-blue-700",
-  },
-  {
-    name: "Instagram",
-    aliases: ["instagram"],
-    domains: ["instagram.com"],
-    Icon: SiInstagram,
-    bgClass: "bg-linear-to-br from-purple-500 via-pink-500 to-amber-400",
-  },
-  {
-    name: "LinkedIn",
-    aliases: ["linkedin"],
-    domains: ["linkedin.com", "lnkd.in"],
-    Icon: FaLinkedin,
-    bgClass: "bg-sky-700",
-  },
-  {
-    name: "X",
-    aliases: ["x", "xtwitter", "twitter"],
-    domains: ["x.com", "twitter.com"],
-    Icon: SiX,
-    bgClass: "bg-black",
-  },
-  {
-    name: "YouTube",
-    aliases: ["youtube", "yt"],
-    domains: ["youtube.com", "youtu.be"],
-    Icon: SiYoutube,
-    bgClass: "bg-red-600",
-  },
-  {
-    name: "TikTok",
-    aliases: ["tiktok"],
-    domains: ["tiktok.com"],
-    Icon: SiTiktok,
-    bgClass: "bg-slate-950",
-  },
-  {
-    name: "Facebook",
-    aliases: ["facebook", "fb"],
-    domains: ["facebook.com", "fb.com", "fb.me"],
-    Icon: SiFacebook,
-    bgClass: "bg-blue-600",
-  },
-  {
-    name: "Discord",
-    aliases: ["discord"],
-    domains: ["discord.com", "discord.gg"],
-    Icon: SiDiscord,
-    bgClass: "bg-indigo-500",
-  },
-  {
-    name: "Telegram",
-    aliases: ["telegram"],
-    domains: ["telegram.org", "t.me"],
-    Icon: SiTelegram,
-    bgClass: "bg-sky-500",
-  },
-  {
-    name: "WhatsApp",
-    aliases: ["whatsapp"],
-    domains: ["whatsapp.com", "wa.me"],
-    Icon: SiWhatsapp,
-    bgClass: "bg-green-600",
-  },
-  {
-    name: "Reddit",
-    aliases: ["reddit"],
-    domains: ["reddit.com"],
-    Icon: SiReddit,
-    bgClass: "bg-orange-600",
-  },
-  {
-    name: "Twitch",
-    aliases: ["twitch"],
-    domains: ["twitch.tv"],
-    Icon: SiTwitch,
-    bgClass: "bg-violet-600",
-  },
-  {
-    name: "Threads",
-    aliases: ["threads"],
-    domains: ["threads.net"],
-    Icon: SiThreads,
-    bgClass: "bg-slate-950",
-  },
-  {
-    name: "Pinterest",
-    aliases: ["pinterest"],
-    domains: ["pinterest.com", "pin.it"],
-    Icon: SiPinterest,
-    bgClass: "bg-red-700",
-  },
-  {
-    name: "Snapchat",
-    aliases: ["snapchat"],
-    domains: ["snapchat.com"],
-    Icon: SiSnapchat,
-    bgClass: "bg-[#FFFC00]",
-    iconClass: "text-slate-950",
-  },
-  {
-    name: "Mastodon",
-    aliases: ["mastodon"],
-    domains: ["mastodon.social", "mastodon.online"],
-    Icon: SiMastodon,
-    bgClass: "bg-violet-600",
-  },
-  {
-    name: "Medium",
-    aliases: ["medium"],
-    domains: ["medium.com"],
-    Icon: SiMedium,
-    bgClass: "bg-slate-950",
-  },
-  {
-    name: "DEV Community",
-    aliases: ["devto", "devcommunity"],
-    domains: ["dev.to"],
-    Icon: SiDevdotto,
-    bgClass: "bg-slate-950",
-  },
-  {
-    name: "Stack Overflow",
-    aliases: ["stackoverflow"],
-    domains: ["stackoverflow.com"],
-    Icon: SiStackoverflow,
-    bgClass: "bg-orange-500",
-  },
-  {
-    name: "Behance",
-    aliases: ["behance"],
-    domains: ["behance.net"],
-    Icon: SiBehance,
-    bgClass: "bg-blue-700",
-  },
-  {
-    name: "Dribbble",
-    aliases: ["dribbble"],
-    domains: ["dribbble.com"],
-    Icon: SiDribbble,
-    bgClass: "bg-pink-500",
-  },
-  {
-    name: "Bluesky",
-    aliases: ["bluesky"],
-    domains: ["bsky.app"],
-    Icon: SiBluesky,
-    bgClass: "bg-sky-500",
-  },
-  {
-    name: "Spotify",
-    aliases: ["spotify"],
-    domains: ["spotify.com"],
-    Icon: SiSpotify,
-    bgClass: "bg-green-600",
-  },
-  {
-    name: "SoundCloud",
-    aliases: ["soundcloud"],
-    domains: ["soundcloud.com"],
-    Icon: SiSoundcloud,
-    bgClass: "bg-orange-500",
-  },
-  {
-    name: "Vimeo",
-    aliases: ["vimeo"],
-    domains: ["vimeo.com"],
-    Icon: SiVimeo,
-    bgClass: "bg-sky-600",
-  },
-  {
-    name: "Tumblr",
-    aliases: ["tumblr"],
-    domains: ["tumblr.com"],
-    Icon: SiTumblr,
-    bgClass: "bg-blue-900",
-  },
-  {
-    name: "Patreon",
-    aliases: ["patreon"],
-    domains: ["patreon.com"],
-    Icon: SiPatreon,
-    bgClass: "bg-rose-600",
-  },
-  {
-    name: "Substack",
-    aliases: ["substack"],
-    domains: ["substack.com"],
-    Icon: SiSubstack,
-    bgClass: "bg-orange-600",
-  },
-  {
-    name: "Linktree",
-    aliases: ["linktree"],
-    domains: ["linktr.ee"],
-    Icon: SiLinktree,
-    bgClass: "bg-emerald-600",
-  },
-];
+import LogoutModal from "./profile.LogoutModal";
+import { SOCIAL_PLATFORMS } from "./SocialPlatforms";
 
 function normalizePlatform(value: string) {
   return value.toLowerCase().replace(/[^a-z0-9]/g, "");
@@ -446,51 +176,57 @@ const SocialLinksCard: React.FC<SocialLinksCardProps> = ({ links }) => (
   </div>
 );
 
-const QuickActionsCard: React.FC<QuickActionsCardProps> = ({ onAction }) => (
-  <div className="rounded-2xl border border-(--border-color) bg-(--card-bg) p-5 shadow-sm transition-colors">
-    <div className="mb-4 flex items-center gap-2">
-      <FiZap className="h-4 w-4 text-(--accent-color)" />
-      <h3 className="font-semibold text-(--text-primary)">Quick Actions</h3>
+const QuickActionsCard: React.FC<QuickActionsCardProps> = ({ onAction }) => {
+  const [isOpen, setIsOpen] = useState(false);
+
+  return (
+    <div className="rounded-2xl border border-(--border-color) bg-(--card-bg) p-5 shadow-sm transition-colors">
+      <div className="mb-4 flex items-center gap-2">
+        <FiZap className="h-4 w-4 text-(--accent-color)" />
+        <h3 className="font-semibold text-(--text-primary)">Quick Actions</h3>
+      </div>
+
+      <div className="grid grid-cols-2 gap-2.5 text-xs font-medium">
+        <button
+          type="button"
+          onClick={() => onAction("change-password")}
+          className="flex cursor-pointer items-center gap-2 rounded-xl  bg-(--card-bg) px-3 py-2.5 border border-(--accent-color) text-(--accent-color) shadow-sm transition hover:border-(--accent-color) hover:bg-(--page-bg)"
+        >
+          <FiLock className="h-3.5 w-3.5 shrink-0 text-(--accent-color)" />
+          <span className="truncate">Change Password</span>
+        </button>
+
+        <Link
+          href="/profile/edit"
+          className="flex cursor-pointer items-center gap-2 rounded-xl border border-(--accent-color) text-(--accent-color) bg-(--card-bg) px-3 py-2.5  shadow-sm transition hover:border-(--accent-color) hover:bg-(--page-bg)"
+        >
+          <FiEdit className="h-3.5 w-3.5 shrink-0 text-(--accent-color)" />
+          <span className="truncate">Update Profile</span>
+        </Link>
+
+        <button
+          type="button"
+          onClick={() => onAction("download-certificate")}
+          className="flex cursor-pointer items-center gap-2 border border-(--accent-color) text-(--accent-color) rounded-xl  bg-(--card-bg) px-3 py-2.5 shadow-sm transition hover:border-(--accent-color) hover:bg-(--page-bg)"
+        >
+          <FiDownload className="h-3.5 w-3.5 shrink-0 text-(--accent-color)" />
+          <span className="truncate">Download Certificate</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setIsOpen(true)}
+          className="flex w-full cursor-pointer items-center gap-2 rounded-xl border border-(--accent-color) bg-(--card-bg) px-3 py-2.5 text-(--accent-color) shadow-sm transition hover:border-red-500 hover:bg-(--page-bg) hover:text-red-500"
+        >
+          <FiLogOut className="h-3.5 w-3.5 shrink-0" />
+          <span className="truncate">Logout</span>
+        </button>
+
+        <LogoutModal isOpen={isOpen} onClose={() => setIsOpen(false)} />
+      </div>
     </div>
-
-    <div className="grid grid-cols-2 gap-2.5 text-xs font-medium">
-      <button
-        type="button"
-        onClick={() => onAction("change-password")}
-        className="flex cursor-pointer items-center gap-2 rounded-xl border border-(--border-color) bg-(--card-bg) px-3 py-2.5 text-(--text-primary) shadow-sm transition hover:border-(--accent-color) hover:bg-(--page-bg)"
-      >
-        <FiLock className="h-3.5 w-3.5 shrink-0 text-(--accent-color)" />
-        <span className="truncate">Change Password</span>
-      </button>
-
-      <Link
-        href="/profile/edit"
-        className="flex cursor-pointer items-center gap-2 rounded-xl border border-(--border-color) bg-(--card-bg) px-3 py-2.5 text-(--text-primary) shadow-sm transition hover:border-(--accent-color) hover:bg-(--page-bg)"
-      >
-        <FiEdit className="h-3.5 w-3.5 shrink-0 text-(--accent-color)" />
-        <span className="truncate">Update Profile</span>
-      </Link>
-
-      <button
-        type="button"
-        onClick={() => onAction("download-certificate")}
-        className="flex cursor-pointer items-center gap-2 rounded-xl border border-(--border-color) bg-(--card-bg) px-3 py-2.5 text-(--text-primary) shadow-sm transition hover:border-(--accent-color) hover:bg-(--page-bg)"
-      >
-        <FiDownload className="h-3.5 w-3.5 shrink-0 text-(--accent-color)" />
-        <span className="truncate">Download Certificate</span>
-      </button>
-
-      <button
-        type="button"
-        onClick={() => onAction("logout")}
-        className="flex cursor-pointer items-center gap-2 rounded-xl border border-(--border-color) bg-(--card-bg) px-3 py-2.5 text-(--text-primary) shadow-sm transition hover:border-(--accent-color) hover:bg-(--page-bg)"
-      >
-        <FiLogOut className="h-3.5 w-3.5 shrink-0 text-(--accent-color)" />
-        <span className="truncate">Logout</span>
-      </button>
-    </div>
-  </div>
-);
+  );
+};
 
 export default function ProfileHighlights() {
   const profileSnapshot = useSyncExternalStore(
@@ -507,16 +243,8 @@ export default function ProfileHighlights() {
     {
       id: 1,
       title: "Top Learner",
-      icon: (
-        <Image
-          src="https://i.ibb.co.com/WW40dNg7/icons8-trophy-100-1.png"
-          alt="Top Learner"
-          width={40}
-          height={40}
-          sizes="40px"
-          className="w-10 h-10 object-contain"
-        />
-      ),
+      icon: <FaTrophy className="h-8 w-8 text-yellow-500" />
+
     },
     {
       id: 2,

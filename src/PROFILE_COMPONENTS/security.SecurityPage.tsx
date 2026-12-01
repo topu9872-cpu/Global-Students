@@ -187,7 +187,7 @@ const DevicesSessionsCard: React.FC<DevicesSessionsCardProps> = ({
       case "windows":
         return <BsWindows className="w-4 h-4 text-(--accent-color)" />;
       case "android":
-        return <FiSmartphone className="w-4 h-4 text-emerald-600" />;
+        return <FiSmartphone className="w-4 h-4 text-(--accent-color)" />;
       case "mac":
         return <FiMonitor className="w-4 h-4 text-(--accent-color)" />;
       default:

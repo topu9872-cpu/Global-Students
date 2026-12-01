@@ -22,19 +22,19 @@ export const heaserStats = [
     label: "Enrolled Courses",
     value: "12",
     icon: FaBookOpen,
-    iconStyle: "text-[var(--stat-courses)]",
+    iconStyle: "text-(--accent-color)",
   },
   {
     label: "Learning Hours",
     value: "48.5h",
     icon: MdAccessTimeFilled,
-    iconStyle: "text-[var(--stat-learning)]",
+    iconStyle: "text-(--accent-color)",
   },
   {
     label: "Certificates",
     value: "03",
     icon: FaTrophy,
-    iconStyle: "text-[var(--stat-achievements)]",
+    iconStyle: "text-yellow-500",
   },
 ];
 
