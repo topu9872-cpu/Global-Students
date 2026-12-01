@@ -4,41 +4,28 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Search, Bell, ChevronDown, Menu, X } from "lucide-react";
+import { Search, Bell, Menu, X } from "lucide-react";
 
 interface NavItem {
   label: string;
   href: string;
-  hasDropdown?: boolean;
-  dropdownItems?: { label: string; href: string }[];
 }
 
 const navItems: NavItem[] = [
   { label: "Home", href: "/" },
-  {
-    label: "Features",
-    href: "/features",
-  },
+
   { label: "Pricing", href: "/pricing" },
   {
     label: "Resources",
     href: "/resources",
-    hasDropdown: true,
-    dropdownItems: [
-      { label: "Documentation", href: "/resources/docs" },
-      { label: "Study Guides", href: "/resources/guides" },
-      { label: "Help Center", href: "/resources/help" },
-    ],
   },
 ];
 
 export default function Navbar() {
   const pathname = usePathname();
   const [activeTab, setActiveTab] = useState<string>("Home");
-  const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState<string>("");
-  const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
-  const [mobileDropdownOpen, setMobileDropdownOpen] = useState<string | null>(null);
+
   const currentActiveTab =
     navItems.find((item) =>
       item.href === "/"
@@ -96,31 +83,30 @@ export default function Navbar() {
           </div>
         </Link>
 
+        <input
+
+          id="mobile-menu-toggle"
+          type="checkbox"
+          aria-label="Toggle navigation menu"
+          aria-controls="primary-navigation"
+          className="peer sr-only"
+        />
         <nav
           id="primary-navigation"
-          aria-label="Primary navigation"
-          className={`${
-            mobileMenuOpen
-              ? "fixed inset-x-0 top-20 z-50 flex max-h-[calc(100vh-5rem)] flex-col gap-3 overflow-y-auto border-t border-blue-100 bg-white/95 px-4 pt-3 pb-5 shadow-lg backdrop-blur-md"
-              : "hidden"
-          } lg:static lg:z-auto lg:flex lg:max-h-none lg:flex-1 lg:flex-row lg:items-center lg:justify-between lg:gap-0 lg:overflow-visible lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none lg:backdrop-blur-none`}
+          className="fixed inset-x-3 top-22 z-50 hidden max-h-[calc(100vh-6.5rem)]
+          flex-col gap-2 overflow-y-auto rounded-2xl border border-blue-100 bg-white/95
+           p-3 shadow-[0_20px_45px_-15px_rgba(11,34,75,0.28)] backdrop-blur-md peer-checked:flex sm:inset-x-auto
+            sm:w-80 lg:static lg:z-auto lg:flex lg:max-h-none lg:flex-1 lg:flex-row lg:items-center lg:justify-between
+             lg:gap-0 lg:overflow-visible lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none lg:backdrop-blur-none"
         >
-          <div className="flex flex-col space-y-1 lg:h-full lg:flex-row lg:items-center lg:space-x-8 lg:space-y-0">
+          <div className="flex flex-col space-y-1 mx-0 lg:mx-auto lg:h-full lg:flex-row lg:items-center lg:space-x-8 lg:space-y-0">
             {navItems.map((item) => {
               const isActive = currentActiveTab === item.label;
-              const isSubmenuOpen = mobileMenuOpen
-                ? mobileDropdownOpen === item.label
-                : openDropdown === item.label;
-              const menuId = `primary-${item.label.toLowerCase()}-menu`;
 
               return (
                 <div
                   key={item.label}
                   className="relative lg:flex lg:h-full lg:items-center"
-                  onMouseEnter={() =>
-                    item.hasDropdown && setOpenDropdown(item.label)
-                  }
-                  onMouseLeave={() => item.hasDropdown && setOpenDropdown(null)}
                 >
                   <div
                     className={`flex items-center justify-between rounded-lg px-3 py-2 text-sm lg:rounded-none lg:px-0 lg:text-[15px] ${
@@ -133,73 +119,25 @@ export default function Navbar() {
                       href={item.href}
                       onClick={() => {
                         setActiveTab(item.label);
-                        setMobileMenuOpen(false);
-                        setMobileDropdownOpen(null);
                       }}
                       className="flex min-w-0 flex-1 items-center gap-1.5 lg:relative lg:py-2"
                     >
                       <span>{item.label}</span>
-                      {item.hasDropdown && (
-                        <ChevronDown
-                          className={`hidden h-4 w-4 stroke-[2.5] transition-transform duration-200 lg:block ${
-                            openDropdown === item.label ? "rotate-180" : ""
-                          }`}
-                        />
-                      )}
+
                       {isActive && (
                         <span className="absolute bottom-0 left-0 right-0 hidden h-[2.5px] rounded-full bg-[#1859B8] lg:block" />
                       )}
                     </Link>
-                    {item.hasDropdown && (
-                      <button
-                        type="button"
-                        aria-label={`${mobileDropdownOpen === item.label ? "Collapse" : "Expand"} ${item.label} menu`}
-                        aria-expanded={mobileDropdownOpen === item.label}
-                        aria-controls={menuId}
-                        onClick={() =>
-                          setMobileDropdownOpen(
-                            mobileDropdownOpen === item.label ? null : item.label,
-                          )
-                        }
-                        className="ml-2 rounded-md p-1 lg:hidden"
-                      >
-                        <ChevronDown
-                          className={`h-4 w-4 transition-transform ${
-                            mobileDropdownOpen === item.label ? "rotate-180" : ""
-                          }`}
-                        />
-                      </button>
-                    )}
                   </div>
-                  {item.hasDropdown && (
-                    <div
-                      id={menuId}
-                      hidden={!isSubmenuOpen}
-                      className="ml-3 mt-1 space-y-1 border-l border-blue-100 pl-3 lg:absolute lg:left-0 lg:top-[75%] lg:z-50 lg:ml-0 lg:mt-0 lg:w-48 lg:rounded-xl lg:border lg:bg-white lg:py-2 lg:pl-0 lg:shadow-lg"
-                    >
-                      {item.dropdownItems?.map((subItem) => (
-                        <Link
-                          key={subItem.label}
-                          href={subItem.href}
-                          onClick={() => {
-                            setActiveTab(item.label);
-                            setMobileMenuOpen(false);
-                            setMobileDropdownOpen(null);
-                            setOpenDropdown(null);
-                          }}
-                          className="block rounded-lg px-3 py-2 text-sm text-[#153263] transition-colors hover:bg-blue-50 hover:text-[#0B224B] lg:rounded-none lg:px-4"
-                        >
-                          {subItem.label}
-                        </Link>
-                      ))}
-                    </div>
-                  )}
                 </div>
               );
             })}
           </div>
 
-          <form onSubmit={handleSearch} className="relative lg:ml-6 lg:shrink-0">
+          <form
+            onSubmit={handleSearch}
+            className="relative lg:ml-6 lg:shrink-0"
+          >
             <Search className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#153263] lg:left-4" />
             <input
               type="text"
@@ -234,26 +172,15 @@ export default function Navbar() {
           </button>
         </div>
 
-        {/* Mobile Menu Toggle Button */}
-        <button
-          type="button"
-          onClick={() => {
-            setMobileMenuOpen(!mobileMenuOpen);
-            if (mobileMenuOpen) setMobileDropdownOpen(null);
-          }}
-          className="lg:hidden p-2 rounded-lg text-[#0B224B] hover:bg-white/40"
-          aria-label="Toggle Menu"
-          aria-expanded={mobileMenuOpen}
-          aria-controls="primary-navigation"
+        <label
+          htmlFor="mobile-menu-toggle"
+          className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg text-[#0B224B] hover:bg-white/40 peer-focus-visible:ring-2 peer-focus-visible:ring-[#1859B8]/50 lg:hidden"
         >
-          {mobileMenuOpen ? (
-            <X className="w-6 h-6" />
-          ) : (
-            <Menu className="w-6 h-6" />
-          )}
-        </button>
+          <Menu className="h-6 w-6 peer-checked:hidden" />
+          <X className="hidden h-6 w-6 peer-checked:block" />
+          <span className="sr-only">Toggle navigation menu</span>
+        </label>
       </div>
-
     </header>
   );
 }

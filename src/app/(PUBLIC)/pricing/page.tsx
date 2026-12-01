@@ -3,7 +3,6 @@
 import React, { useState } from "react";
 import {
   GraduationCap,
-
   Star,
   Rocket,
   Check,
@@ -18,6 +17,7 @@ import {
   ChevronRight,
 } from "lucide-react";
 import FloatingCallout from "@/COMPONENTS/Shere/FloatingCallout";
+import Background_Image from "@/COMPONENTS/Shere/Background_Image";
 
 interface PricingPlan {
   id: string;
@@ -50,7 +50,9 @@ const PRICING_PLANS: PricingPlan[] = [
     description: "Start your learning journey with essential features.",
     price: "$0",
     period: "/ month",
-    icon: <GraduationCap className="w-8 h-8 text-[#13334C]" strokeWidth={1.75} />,
+    icon: (
+      <GraduationCap className="w-8 h-8 text-[#13334C]" strokeWidth={1.75} />
+    ),
     features: [
       "Access to basic courses",
       "Study resources",
@@ -101,7 +103,9 @@ const PRICING_PLANS: PricingPlan[] = [
     description: "Start your learning journey with essential features.",
     price: "$0",
     period: "/ year",
-    icon: <GraduationCap className="w-8 h-8 text-[#13334C]" strokeWidth={1.75} />,
+    icon: (
+      <GraduationCap className="w-8 h-8 text-[#13334C]" strokeWidth={1.75} />
+    ),
     features: [
       "Access to basic courses",
       "Study resources",
@@ -152,21 +156,24 @@ const TESTIMONIALS: Testimonial[] = [
     quote: "“Global Students helped me prepare for my dream university!”",
     author: "Ayesha Rahman",
     role: "Student",
-    avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=120&h=120&fit=crop&crop=face",
+    avatar:
+      "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=120&h=120&fit=crop&crop=face",
   },
   {
     id: 2,
     quote: "“Amazing platform! Premium features are totally worth it.”",
     author: "Minhaj Islam",
     role: "Student",
-    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=120&h=120&fit=crop&crop=face",
+    avatar:
+      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=120&h=120&fit=crop&crop=face",
   },
   {
     id: 3,
     quote: "“Finally, a learning platform that understands students.”",
     author: "Nusrat Jahan",
     role: "Student",
-    avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=120&h=120&fit=crop&crop=face",
+    avatar:
+      "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=120&h=120&fit=crop&crop=face",
   },
 ];
 
@@ -178,7 +185,9 @@ const STUDENT_AVATARS = [
 ];
 
 export default function GlobalStudentsPricingPage() {
-  const [billingCycle, setBillingCycle] = useState<"monthly" | "yearly">("monthly");
+  const [billingCycle, setBillingCycle] = useState<"monthly" | "yearly">(
+    "monthly",
+  );
   const cycleSaveTag = PRICING_PLANS.find(
     (plan) => plan.billingCycle === billingCycle && plan.saveTag,
   )?.saveTag;
@@ -186,10 +195,10 @@ export default function GlobalStudentsPricingPage() {
   const renderPlanCard = (plan: PricingPlan, cycle: string) => (
     <div
       key={`${cycle}-${plan.id}`}
-      className={`relative bg-white rounded-[26px] p-5 lg:p-2 flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1 ${
+      className={`relative rounded-[26px] p-5 lg:p-2 flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1 ${
         plan.isPopular
-          ? "border-2 border-[#13334C] shadow-xl"
-          : "border border-slate-200/80 shadow-md"
+          ? "bg-[#C6DCE6] border-2 border-[#13334C] shadow-xl"
+          : "bg-[#D7E7EE] border border-[#C3D9E2] shadow-md"
       }`}
     >
       {plan.badge && (
@@ -200,7 +209,7 @@ export default function GlobalStudentsPricingPage() {
 
       <div>
         <div className="flex items-start gap-3">
-          <div className="w-12 h-12 lg:w-9 lg:h-9 rounded-2xl bg-[#DCE8F6] flex items-center justify-center shrink-0">
+          <div className="w-12 h-12 lg:w-9 lg:h-9 rounded-2xl bg-[#DCEFF4] flex items-center justify-center shrink-0">
             {plan.icon}
           </div>
           <div>
@@ -213,7 +222,7 @@ export default function GlobalStudentsPricingPage() {
           </div>
         </div>
 
-        <div className="mt-4 lg:mt-1 pb-4 lg:pb-1 border-b border-slate-100 flex items-baseline gap-1.5 flex-wrap">
+        <div className="mt-4 lg:mt-1 pb-4 lg:pb-1  flex items-baseline gap-1.5 flex-wrap">
           <span className="text-3xl lg:text-xl font-extrabold text-[#112A3E] tracking-tight">
             {plan.price}
           </span>
@@ -256,33 +265,29 @@ export default function GlobalStudentsPricingPage() {
   );
 
   return (
-    <div className="min-h-screen relative pt-20 lg:min-h-0 -top-20 bg-[#F7FAFC] text-[#112A3E] flex flex-col justify-between selection:bg-[#E2C275]/30">
+    <div className="min-h-screen relative bg-[#D7E7EE] text-[#112A3E] flex flex-col justify-between selection:bg-[#E2C275]/30">
       {/* ==================== HERO SECTION WITH BACKGROUND IMAGE ==================== */}
-      <section className=" w-full  overflow-hidden">
-        <div
-          className="absolute inset-0 bg-cover mb-60 bg-center bg-no-repeat pointer-events-none"
-          style={{
-            backgroundImage: "url('/Gemini_Generated_Image_e2dn9ke2dn9ke2dn.jpg')",
-          }}
-        />
+      <section className="relative isolate pt-24  -top-20 w-full overflow-hidden">
+       <Background_Image url='/Gemini_Generated_Image_e2dn9ke2dn9ke2dn.jpg'/>
+
+
         {/* Subtle bottom linear blend into the main page body */}
-        <div className="absolute inset-x-0 bottom-0 h-16 bg-linear-to-t from-[#F7FAFC] to-transparent pointer-events-none" />
+        <div className="absolute inset-x-0 bottom-0 h-16 bg-linear-to-t from-[#D7E7EE] to-transparent pointer-events-none" />
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-1 pb-6 lg:pb-3">
-
           {/* -------------------- HERO CONTENT GRID -------------------- */}
           <div className="mt-3 lg:mt-0 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-3 items-center">
             {/* Left Copy Column */}
             <div className="lg:col-span-6 space-y-3 lg:space-y-2">
               {/* Pill Badge */}
-              <div className="inline-flex items-center gap-1.5 bg-[#DCE9F8]/90 backdrop-blur-xs text-[#13334C] text-xs font-bold px-3.5 py-1.5 rounded-full shadow-2xs">
+              <div className="inline-flex items-center gap-1.5 bg-[#DCEFF4]/90 backdrop-blur-xs text-[#13334C] text-xs font-bold px-3.5 py-1.5 rounded-full shadow-2xs">
                 <Star className="w-3.5 h-3.5 fill-[#13334C]" />
                 <span>Student Plans</span>
               </div>
 
               {/* Headline with Hand-Drawn Gold Underline */}
               <h1 className="text-4xl sm:text-5xl lg:text-[34px] font-extrabold text-[#112A3E] leading-[1.08] tracking-tight">
-                Invest in Your{" "}
+                Invest in Your
                 <span className="relative inline-block">
                   Education Journey
                   {/* Decorative gold brush stroke */}
@@ -304,8 +309,8 @@ export default function GlobalStudentsPricingPage() {
 
               {/* Subheadline */}
               <p className="text-[#2B4356] text-base sm:text-lg lg:text-base font-medium max-w-lg leading-relaxed">
-                Unlock premium features, get better learning tools, and achieve more —
-                at the best value for students.{" "}
+                Unlock premium features, get better learning tools, and achieve
+                more — at the best value for students.{" "}
                 <Rocket className="inline-block w-4 h-4 text-[#E06D53] -mt-0.5" />
               </p>
 
@@ -353,11 +358,9 @@ export default function GlobalStudentsPricingPage() {
 
             {/* Right Overlay Callouts (Positioned over the background students & globe) */}
             <div className="lg:col-span-6 relative min-h-50 sm:min-h-60 lg:min-h-30 flex flex-col justify-center">
-
               <div className="self-end lg:ml-6 mt-2 -rotate-6 ">
-                <FloatingCallout dream='Dream Big...' focus="Learn More!"/>
+                <FloatingCallout dream="Dream Big..." focus="Learn More!" />
               </div>
-
             </div>
           </div>
         </div>
@@ -392,7 +395,7 @@ export default function GlobalStudentsPricingPage() {
               Yearly
             </button>
           </div>
-         <div className="relative flex items-center">
+          <div className="relative flex items-center">
             <svg
               width="24"
               height="20"
@@ -414,10 +417,12 @@ export default function GlobalStudentsPricingPage() {
               </span>
             )}
           </div>
-
         </div>
 
-        <section aria-live="polite" aria-label={`${billingCycle} pricing plans`}>
+        <section
+          aria-live="polite"
+          aria-label={`${billingCycle} pricing plans`}
+        >
           <h2 className="sr-only">
             {billingCycle === "monthly" ? "Monthly Plans" : "Yearly Plans"}
           </h2>
@@ -429,7 +434,7 @@ export default function GlobalStudentsPricingPage() {
         </section>
 
         {/* ==================== TRUST & VALUE STRIP ==================== */}
-        <div className="mt-10 lg:mt-2 bg-[#E6EFF8]/85 border border-white rounded-2xl px-6 lg:px-2 py-5 lg:py-1 shadow-xs">
+        <div className="mt-10 lg:mt-2 bg-[#E2F0F4]/85 border border-white rounded-2xl px-6 lg:px-2 py-5 lg:py-1 shadow-xs">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-1 divide-y sm:divide-y-0 lg:divide-x divide-slate-300/70">
             <div className="flex items-center gap-3.5 lg:gap-1 pt-2 sm:pt-0">
               <div className="w-10 h-10 lg:w-7 lg:h-7 rounded-xl bg-[#D8C17D]/30 flex items-center justify-center text-[#C59B36] shrink-0">
