@@ -1,8 +1,8 @@
-import HomePage from "@/COMPONENTS/home/Banner";
-import FeaturesSection from "@/COMPONENTS/home/FeaturesSection";
-import RoadmapAndCtaSection from "@/COMPONENTS/home/RoadmapAndCtaSection";
-import StatsBanner from "@/COMPONENTS/home/StatsBanner";
-import WhyChooseSection from "@/COMPONENTS/home/WhyChooseSection";
+import HomePage from "@/COMPONENTS/Home/Banner";
+import FeaturesSection from "@/COMPONENTS/Home/FeaturesSection";
+import RoadmapAndCtaSection from "@/COMPONENTS/Home/RoadmapAndCtaSection";
+import StatsBanner from "@/COMPONENTS/Home/StatsBanner";
+import WhyChooseSection from "@/COMPONENTS/Home/WhyChooseSection";
 
 
 export default function Home() {

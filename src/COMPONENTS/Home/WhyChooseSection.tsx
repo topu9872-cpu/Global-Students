@@ -1,7 +1,7 @@
 
 "use client";
 
-import React, { useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import {
   Check,
@@ -10,15 +10,7 @@ import {
   ArrowLeft,
   Star,
 } from "lucide-react";
-
-interface TestimonialItem {
-  id: string;
-  quote: string;
-  rating: number;
-  name: string;
-  role: string;
-  avatar: string;
-}
+import type { TestimonialItem } from "@/COMPONENTS/Public_Types/Home";
 
 // Replace this with your actual YouTube video ID.
 const YOUTUBE_VIDEO_ID = "dQw4w9WgXcQ";

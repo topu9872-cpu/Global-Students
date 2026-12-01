@@ -1,14 +1,7 @@
 // components/StatsBanner.tsx
 "use client";
 
-import React from "react";
-
-interface StatItem {
-  id: string;
-  value: string;
-  label: string;
-  icon: React.ReactNode;
-}
+import type { StatItem } from "@/COMPONENTS/Public_Types/Home";
 
 const stats: StatItem[] = [
   {

@@ -1,16 +1,9 @@
 // components/RoadmapAndCtaSection.tsx
 "use client";
 
-import React from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-
-interface RoadmapItem {
-  id: string;
-  title: string;
-  description: string;
-  icon: React.ReactNode;
-}
+import type { RoadmapItem } from "@/COMPONENTS/Public_Types/Home";
 
 const roadmapItems: RoadmapItem[] = [
   {

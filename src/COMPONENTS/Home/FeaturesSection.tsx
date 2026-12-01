@@ -1,17 +1,9 @@
 // components/FeaturesSection.tsx
 "use client";
 
-import React from "react";
 import Link from "next/link";
 import { Sparkles, ArrowRight } from "lucide-react";
-
-interface FeatureItem {
-  id: string;
-  title: string;
-  description: string;
-  href: string;
-  icon: React.ReactNode;
-}
+import type { FeatureItem } from "@/COMPONENTS/Public_Types/Home";
 
 const features: FeatureItem[] = [
   {
