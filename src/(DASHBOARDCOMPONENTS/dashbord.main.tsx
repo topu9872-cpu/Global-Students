@@ -8,6 +8,7 @@ import TopBar from './dashboard.TopBar';
 import AIStudyAssistant from './dashbord.AIStudyAssistant';
 import StatsColumn from './dashboard.StatsColumn';
 import BottomWidgets from './dashboard.BottomWidgets';
+import StudyTimer from './dashboard.StudyTimer';
 
 
 const initialSessions: ChatSession[] = [
@@ -139,7 +140,7 @@ const DashboardMain = () => {
       <div className="flex-1 flex flex-col min-w-0">
         <TopBar onOpenMobileSidebar={() => setIsMobileSidebarOpen(true)} />
 
-        <main className="flex-1 p-4 sm:p-6 w-full mx-auto space-y-5">
+        <main className="mx-auto w-full min-w-0 flex-1 space-y-5 p-3 sm:p-4 lg:p-6">
           {/* Hero Welcome Banner (Without Header Student Image) */}
           <section className="relative overflow-hidden px-6  sm:px-8  ">
            
@@ -148,15 +149,16 @@ const DashboardMain = () => {
           </section>
 
           {/* Middle Section: AI Study Assistant + Right Stats Column */}
-          <section className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-            <div className="lg:col-span-8">
+          <section className="grid min-w-0 grid-cols-1 items-stretch gap-5 xl:grid-cols-12">
+            <div className="w-full min-w-0 xl:col-span-8">
               <AIStudyAssistant
                 messages={messages}
                 onSendMessage={handleSendMessage}
               />
             </div>
 
-            <div className="lg:col-span-4">
+            <div className="flex min-w-0 flex-col gap-3 xl:col-span-4">
+              <StudyTimer />
               <StatsColumn />
             </div>
           </section>

@@ -1,38 +1,23 @@
 "use client";
 
-import React, { useState } from "react";
 import {
   ArrowRight,
   Clock,
-  Calendar as CalendarIcon,
-  ChevronLeft,
-  ChevronRight,
   Briefcase,
   Crown,
   Check,
   Globe,
 } from "lucide-react";
+import DashboardCalendar from "./dashboard.Calendar";
 
 export default function BottomWidgets() {
-  const [selectedDay, setSelectedDay] = useState(20);
-
-  const days = [
-    { day: "Sun", date: 16, dot: "bg-(--accent-soft)" },
-    { day: "Mon", date: 17, dot: "bg-(--accent-soft)" },
-    { day: "Tue", date: 18, dot: "bg-(--accent-color)" },
-    { day: "Wed", date: 19, dot: "bg-(--accent-color)" },
-    { day: "Thu", date: 20, dot: "bg-(--accent-color)" },
-    { day: "Fri", date: 21, dot: "bg-(--accent-soft)" },
-    { day: "Sat", date: 22, dot: null },
-  ];
-
   const scrollBars = [15, 25, 40, 55, 72, 88, 100];
   const progressBars = [25, 42, 60, 78, 95];
 
   return (
     <div className="space-y-5">
       {/* 4-Card Analytics & Opportunity Row */}
-      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 2xl:grid-cols-4">
         {/* 1. Learning Progress */}
         <div className="bg-(--card-bg) rounded-2xl p-4 border border-(--border-color) shadow-2xs flex flex-col justify-between">
           <div className="flex items-center justify-between mb-3">
@@ -145,59 +130,7 @@ export default function BottomWidgets() {
         </div>
 
         {/* 3. Calendar Widget */}
-        <div className="bg-(--card-bg) rounded-2xl p-4 border border-(--border-color) shadow-2xs flex flex-col justify-between">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <CalendarIcon className="w-4 h-4 text-(--accent-color)" />
-              <h3 className="font-bold text-(--text-primary) text-sm">
-                Calendar
-              </h3>
-            </div>
-            <div className="flex items-center gap-1">
-              <button className="p-1 rounded-full border border-(--border-color) text-(--text-secondary) hover:bg-(--accent-soft)">
-                <ChevronLeft className="w-3.5 h-3.5" />
-              </button>
-              <button className="p-1 rounded-full border border-(--border-color) text-(--text-secondary) hover:bg-(--accent-soft)">
-                <ChevronRight className="w-3.5 h-3.5" />
-              </button>
-            </div>
-          </div>
-
-          <p className="text-xs font-bold text-center text-(--text-primary) my-2">
-            December 2026
-          </p>
-
-          <div className="grid grid-cols-7 gap-1 text-center">
-            {days.map((item) => {
-              const isSelected = selectedDay === item.date;
-              return (
-                <button
-                  key={item.date}
-                  onClick={() => setSelectedDay(item.date)}
-                  className="flex flex-col items-center py-1 rounded-xl hover:bg-(--accent-soft) transition-colors"
-                >
-                  <span className="text-[10px] text-(--text-secondary) font-medium mb-1">
-                    {item.day}
-                  </span>
-                  <span
-                    className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold ${
-                      isSelected
-                        ? "bg-(--accent-color) text-white"
-                        : "text-(--text-primary)"
-                    }`}
-                  >
-                    {item.date}
-                  </span>
-                  <span
-                    className={`w-1.5 h-1.5 rounded-full mt-1 ${
-                      item.dot ? item.dot : "bg-transparent"
-                    }`}
-                  />
-                </button>
-              );
-            })}
-          </div>
-        </div>
+        <DashboardCalendar />
 
         {/* 4. Opportunity Card */}
         <div className="relative overflow-hidden rounded-2xl bg-(--accent-soft) border border-(--border-color) p-4 flex flex-col justify-between">
@@ -251,10 +184,11 @@ export default function BottomWidgets() {
           </div>
         </div>
 
-        <button className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-yellow-500 hover:opacity-90 text-white font-bold text-xs sm:text-sm transition-colors shrink-0 cursor-pointer">
+        <button className="inline-flex w-full shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full bg-yellow-500 px-5 py-2.5 text-xs font-bold text-white transition-colors hover:opacity-90 sm:w-auto sm:text-sm">
           Go Premium <ArrowRight className="w-4 h-4" />
         </button>
       </div>
+
     </div>
   );
 }

@@ -1,7 +1,6 @@
+"use client";
 
-'use client';
-
-import { user } from '@/COMPONENTS/Shere/Navbar';
+import { user } from "@/COMPONENTS/Shere/Navbar";
 import {
   Search,
   Bell,
@@ -10,13 +9,10 @@ import {
   UserRound,
   Settings,
   LogOut,
-} from 'lucide-react';
-import Image from 'next/image';
-import { useEffect, useRef, useState } from 'react';
-
-interface TopBarProps {
-  onOpenMobileSidebar: () => void;
-}
+} from "lucide-react";
+import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
+import type { TopBarProps } from "./Dashboard_Types.ts/MainDashbord";
 
 export default function TopBar({ onOpenMobileSidebar }: TopBarProps) {
   const [isProfileOpen, setIsProfileOpen] = useState(false);
@@ -33,35 +29,35 @@ export default function TopBar({ onOpenMobileSidebar }: TopBarProps) {
     };
 
     const handleEscape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setIsProfileOpen(false);
+      if (event.key === "Escape") setIsProfileOpen(false);
     };
 
-    document.addEventListener('mousedown', handleClickOutside);
-    document.addEventListener('keydown', handleEscape);
+    document.addEventListener("mousedown", handleClickOutside);
+    document.addEventListener("keydown", handleEscape);
 
     return () => {
-      document.removeEventListener('mousedown', handleClickOutside);
-      document.removeEventListener('keydown', handleEscape);
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleEscape);
     };
   }, []);
 
   const profileOptions = [
     {
-      label: 'My Profile',
+      label: "My Profile",
       icon: UserRound,
-      href: '/profile',
+      href: "/profile",
     },
     {
-      label: 'Settings',
+      label: "Settings",
       icon: Settings,
-      href: '/settings',
+      href: "/settings",
     },
   ];
 
   return (
     <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-4 border-b border-(--border-color) bg-(--page-bg)/95 px-4 backdrop-blur-md sm:px-6">
       {/* Left Actions */}
-      <div className="flex w-full max-w-md flex-1 items-center gap-3">
+      <div className="flex w-full min-w-0 max-w-md flex-1 items-center gap-2 sm:gap-3">
         <button
           type="button"
           onClick={onOpenMobileSidebar}
@@ -71,7 +67,7 @@ export default function TopBar({ onOpenMobileSidebar }: TopBarProps) {
           <Menu className="h-5 w-5" />
         </button>
 
-        <div className="relative w-full">
+        <div className="relative w-full min-w-0">
           <Search className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-(--text-secondary)" />
           <input
             type="text"
@@ -82,11 +78,11 @@ export default function TopBar({ onOpenMobileSidebar }: TopBarProps) {
       </div>
 
       {/* Right Actions */}
-      <div className="flex items-center gap-3">
+      <div className="flex shrink-0 items-center gap-2 sm:gap-3">
         <button
           type="button"
           aria-label="Notifications"
-          className="relative rounded-full border border-(--border-color) bg-(--card-bg) p-2.5 text-(--text-primary) transition-colors hover:bg-(--accent-soft)"
+          className="relative shrink-0 rounded-full border border-(--border-color) bg-(--card-bg) p-2.5 text-(--text-primary) transition-colors hover:bg-(--accent-soft)"
         >
           <Bell className="h-4 w-4" />
           <span className="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full bg-(--accent-color) text-[10px] font-bold text-white">
@@ -101,29 +97,29 @@ export default function TopBar({ onOpenMobileSidebar }: TopBarProps) {
             onClick={() => setIsProfileOpen((prev) => !prev)}
             aria-expanded={isProfileOpen}
             aria-haspopup="menu"
-            className="flex items-center gap-2 rounded-full border border-(--border-color) bg-(--card-bg) py-1 pl-1.5 pr-3 transition-colors hover:bg-(--accent-soft)"
+            className="flex shrink-0 items-center gap-2 rounded-full border border-(--border-color) bg-(--card-bg) py-1 pl-1.5 pr-3 transition-colors hover:bg-(--accent-soft)"
           >
             <div className="relative flex h-8 w-8 items-center justify-center overflow-hidden rounded-full bg-(--accent-color) text-xs font-semibold text-white">
               {user?.image ? (
                 <Image
                   src={user.image}
-                  alt={user?.name || 'Profile'}
+                  alt={user?.name || "Profile"}
                   fill
                   sizes="32px"
                   className="object-cover"
                 />
               ) : (
-                'MH'
+                "MH"
               )}
             </div>
 
             <span className="hidden text-sm font-medium text-(--text-primary) sm:inline">
-              {user?.name || 'Mehedi'}
+              {user?.name || "Mehedi"}
             </span>
 
             <ChevronDown
               className={`h-4 w-4 text-(--text-secondary) transition-transform ${
-                isProfileOpen ? 'rotate-180' : ''
+                isProfileOpen ? "rotate-180" : ""
               }`}
             />
           </button>
@@ -135,10 +131,10 @@ export default function TopBar({ onOpenMobileSidebar }: TopBarProps) {
             >
               <div className="border-b border-(--border-color) px-3 py-3">
                 <p className="truncate text-sm font-semibold text-(--text-primary)">
-                  {user?.name || 'Mehedi'}
+                  {user?.name || "Mehedi"}
                 </p>
                 <p className="truncate text-xs text-(--text-secondary)">
-                  {user?.email || 'Welcome back'}
+                  {user?.email || "Welcome back"}
                 </p>
               </div>
 
@@ -155,18 +151,6 @@ export default function TopBar({ onOpenMobileSidebar }: TopBarProps) {
                     {label}
                   </a>
                 ))}
-              </div>
-
-              <div className="border-t border-(--border-color) pt-2">
-                <button
-                  type="button"
-                  role="menuitem"
-                  onClick={() => setIsProfileOpen(false)}
-                  className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-red-500 transition-colors hover:bg-red-500/10"
-                >
-                  <LogOut className="h-4 w-4" />
-                  Logout
-                </button>
               </div>
             </div>
           )}

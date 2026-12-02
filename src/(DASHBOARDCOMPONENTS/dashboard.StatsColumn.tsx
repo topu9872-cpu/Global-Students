@@ -78,15 +78,15 @@ export default function StatsColumn() {
       {stats.map((stat) => (
         <div
           key={stat.id}
-          className="group bg-(--card-bg) hover:bg-(--accent-soft) rounded-2xl p-3.5 border border-(--border-color) shadow-2xs flex items-center justify-between transition-all cursor-pointer"
+          className="group flex min-w-0 cursor-pointer items-center justify-between gap-2 rounded-2xl border border-(--border-color) bg-(--card-bg) p-3.5 shadow-2xs transition-all hover:bg-(--accent-soft)"
         >
-          <div className="flex items-center gap-3.5">
+          <div className="flex min-w-0 items-center gap-3.5">
             <div
               className={`w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 ${stat.accentColor}`}
             >
               {renderIcon(stat.iconName)}
             </div>
-            <div>
+            <div className="min-w-0">
               <p className="text-xs font-semibold text-(--text-secondary)">
                 {stat.label}
               </p>

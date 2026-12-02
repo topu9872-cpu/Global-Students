@@ -13,12 +13,10 @@ import {
   HelpCircle,
   Bot,
 } from 'lucide-react';
-import type { ChatMessage } from './Dashboard_Types.ts/MainDashbord';
-
-interface AIStudyAssistantProps {
-  messages: ChatMessage[];
-  onSendMessage: (text: string) => void;
-}
+import type {
+  AIStudyAssistantProps,
+  ChatMessage,
+} from './Dashboard_Types.ts/MainDashbord';
 
 export default function AIStudyAssistant({
   messages,
@@ -42,9 +40,9 @@ export default function AIStudyAssistant({
   };
 
   return (
-    <div className="h-full min-h-110 sm:min-h-120 rounded-3xl bg-(--accent-soft) border border-(--border-color) p-5 sm:p-6 shadow-xs flex flex-col justify-between">
+    <div className="flex h-full min-h-110 w-full min-w-0 flex-col justify-between rounded-3xl border border-(--border-color) bg-(--accent-soft)  shadow-xs sm:min-h-120 md:p-4 xl:w-auto">
       {isVoiceMode ? (
-        <section className="flex min-h-110 flex-1 flex-col rounded-2xl border border-(--border-color) bg-(--card-bg) p-6 backdrop-blur-xs">
+        <section className="flex min-h-110 min-w-0 flex-1 flex-col rounded-2xl border border-(--border-color) bg-(--card-bg)  backdrop-blur-xs ">
           <div className="flex items-start justify-between gap-4">
             <div>
               <div className="flex items-center gap-2">
@@ -115,8 +113,8 @@ export default function AIStudyAssistant({
 
 
       {/* Message Feed Box */}
-      <div className="flex flex-1 border-2 flex-col rounded-2xl bg-(--card-bg) backdrop-blur-xs border-(--border-color) p-4 space-y-3">
-        <div className="min-h-72 max-h-96 flex-1 overflow-y-auto space-y-3 pr-1">
+      <div className="flex w-full  min-h-0 flex-1 flex-col space-y-3 rounded-2xl border-2 border-(--border-color) bg-(--card-bg) p-4 backdrop-blur-xs">
+        <div className="min-h-[max(18rem,calc(100dvh-20rem))] min-w-0 flex-1 space-y-3 overflow-y-auto pr-1 2xl:min-h-72">
           {messages.map((msg) => (
             <div
               key={msg.id}
@@ -131,7 +129,7 @@ export default function AIStudyAssistant({
               )}
 
               <div
-                className={`rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed max-w-[85%] ${
+                className={`max-w-[85%] min-w-0 wrap-break-word rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed ${
                   msg.role === 'user'
                     ? 'bg-(--accent-color) text-white'
                     : 'bg-(--accent-soft) text-(--text-primary) border border-(--border-color)'
@@ -146,7 +144,7 @@ export default function AIStudyAssistant({
       {/* Input Bar */}
       <form
         onSubmit={handleSubmit}
-        className="flex min-h-16 items-center gap-2 bg-(--card-bg) rounded-2xl p-1.5 pl-3.5 border border-(--border-color) shadow-xs"
+        className="flex min-h-16 min-w-0 items-center gap-1.5 rounded-2xl border border-(--border-color) bg-(--card-bg) p-1.5 pl-2.5 shadow-xs sm:gap-2 sm:pl-3.5"
       >
         <label
           title="Attach files or images"
@@ -176,7 +174,7 @@ export default function AIStudyAssistant({
           value={input}
           onChange={(e) => setInput(e.target.value)}
           placeholder="Ask a question... (e.g. Explain photosynthesis)"
-          className="flex-1 bg-transparent text-sm text-(--text-primary) placeholder:text-(--text-secondary) focus:outline-none py-3"
+          className="min-w-0 flex-1 bg-transparent py-3 text-sm text-(--text-primary) placeholder:text-(--text-secondary) focus:outline-none"
         />
 
         <button

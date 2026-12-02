@@ -18,28 +18,10 @@ import {
   MessageCircle,
 } from "lucide-react";
 
-import type { ChatSession } from "./Dashboard_Types.ts/MainDashbord";
-
-interface SidebarProps {
-  isCollapsed: boolean;
-  setIsCollapsed: (value: boolean) => void;
-
-  isMobileOpen: boolean;
-  setIsMobileOpen: (value: boolean) => void;
-
-  sessions: ChatSession[];
-  activeSessionId: string;
-
-  pinnedSessionIds: string[];
-
-  onSelectSession: (id: string) => void;
-  onNewChat: () => void;
-  onTogglePinSession: (id: string) => void;
-  onRenameSession: (id: string, title: string) => void;
-  onDeleteSession: (id: string) => void;
-
-  onSettings?: () => void;
-}
+import type {
+  ChatSession,
+  SidebarProps,
+} from "./Dashboard_Types.ts/MainDashbord";
 
 const Sidebar = ({
   isCollapsed,
