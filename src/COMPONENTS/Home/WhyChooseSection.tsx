@@ -76,7 +76,7 @@ const WhyChooseSection = () => {
   return (
     <section
       id="why-choose"
-      className="relative w-full overflow-hidden bg-[#EEF6FF] py-6 sm:py-8 lg:py-10 text-[#0B224B]"
+      className="relative w-full overflow-hidden bg-slate-50/60 py-6 sm:py-8 lg:py-10 text-[#0B224B]"
     >
       {/* Background Waves */}
       <svg
@@ -88,11 +88,11 @@ const WhyChooseSection = () => {
       >
         <path
           d="M-80 120C220 35 480 250 820 140C1120 45 1290 190 1520 110V460H-80V120Z"
-          fill="#BFDBFE"
+          fill="#F8FAFC"
         />
         <path
           d="M-60 290C280 210 620 360 980 250C1220 180 1370 270 1500 220V460H-60V290Z"
-          fill="#DBEAFE"
+          fill="#F1F5F9"
         />
       </svg>
 
@@ -114,7 +114,7 @@ const WhyChooseSection = () => {
             <ul className="space-y-3 pt-1 w-full max-w-md text-left">
               {benefits.map((benefit) => (
                 <li key={benefit} className="flex items-center gap-3">
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#0B4DA2] text-white shadow-xs">
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-sky-600 text-white shadow-xs">
                     <Check className="h-3.5 w-3.5 stroke-3" />
                   </span>
 
@@ -129,7 +129,7 @@ const WhyChooseSection = () => {
             <div className="pt-2">
               <Link
                 href="/about"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#0B4DA2] px-7 py-3 text-sm sm:text-[15px] font-bold text-white shadow-[0_8px_20px_-6px_rgba(11,77,162,0.35)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#083B7A] active:translate-y-0"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-sky-600 px-7 py-3 text-sm sm:text-[15px] font-bold text-white shadow-[0_8px_20px_-6px_rgba(11,77,162,0.35)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-sky-700 active:translate-y-0"
               >
                 <span>Explore More</span>
                 <ArrowRight className="h-4 w-4 stroke-[2.4]" />
@@ -168,7 +168,7 @@ const WhyChooseSection = () => {
                       aria-label="Play Global Students video"
                       className="absolute inset-0 flex flex-col items-center justify-center gap-2.5 text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white"
                     >
-                      <span className="flex h-14 w-14 sm:h-16 sm:w-16 items-center justify-center rounded-full border-2 border-white/85 bg-[#0B4DA2]/90 shadow-lg backdrop-blur-xs transition-all duration-200 group-hover:scale-110 group-hover:bg-[#083B7A]">
+                      <span className="flex h-14 w-14 sm:h-16 sm:w-16 items-center justify-center rounded-full border-2 border-white/85 bg-sky-600/90 shadow-lg backdrop-blur-xs transition-all duration-200 group-hover:scale-110 group-hover:bg-sky-700">
                         <Play className="ml-0.5 h-6 w-6 sm:h-7 sm:w-7 fill-white text-white" />
                       </span>
 
@@ -194,7 +194,7 @@ const WhyChooseSection = () => {
 
           {/* RIGHT COLUMN: TESTIMONIAL */}
           <div className="lg:col-span-4 flex justify-center">
-            <div className="w-full max-w-105 rounded-3xl border border-white/90 bg-linear-to-br from-white/90 via-[#F8FAFC]/85 to-[#EAF3FF]/85 p-5 sm:p-6 shadow-[0_12px_30px_-10px_rgba(11,34,75,0.12)] backdrop-blur-md">
+            <div className="w-full max-w-105 rounded-3xl border border-white/90 bg-linear-to-br from-white/90 via-slate-50/85 to-slate-100/85 p-5 sm:p-6 shadow-[0_12px_30px_-10px_rgba(11,34,75,0.12)] backdrop-blur-md">
 
               {/* Header */}
               <div className="text-center sm:text-left">
@@ -267,7 +267,7 @@ const WhyChooseSection = () => {
                   type="button"
                   onClick={handlePrev}
                   aria-label="Previous testimonial"
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-blue-200/80 bg-white/85 text-[#0B224B] shadow-2xs transition hover:border-[#0B4DA2] hover:bg-[#0B4DA2] hover:text-white"
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-blue-200/80 bg-white/85 text-[#0B224B] shadow-2xs transition hover:border-[#0B4DA2] hover:bg-sky-600 hover:text-white"
                 >
                   <ArrowLeft className="h-4 w-4 stroke-[2.2]" />
                 </button>
@@ -281,8 +281,8 @@ const WhyChooseSection = () => {
                       aria-label={`Go to testimonial ${idx + 1}`}
                       className={`h-2 rounded-full transition-all ${
                         idx === activeIndex
-                          ? "w-2.5 bg-[#0B4DA2]"
-                          : "w-2 bg-blue-200 hover:bg-blue-400"
+                          ? "w-2.5 bg-sky-600"
+                          : "w-2 bg-slate-200 hover:bg-slate-300"
                       }`}
                     />
                   ))}
@@ -292,7 +292,7 @@ const WhyChooseSection = () => {
                   type="button"
                   onClick={handleNext}
                   aria-label="Next testimonial"
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-blue-200/80 bg-white/85 text-[#0B224B] shadow-2xs transition hover:border-[#0B4DA2] hover:bg-[#0B4DA2] hover:text-white"
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-blue-200/80 bg-white/85 text-[#0B224B] shadow-2xs transition hover:border-[#0B4DA2] hover:bg-sky-600 hover:text-white"
                 >
                   <ArrowRight className="h-4 w-4 stroke-[2.2]" />
                 </button>

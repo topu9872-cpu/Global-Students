@@ -15,8 +15,8 @@ const studentAvatars = [
 
 const HomePage = () => {
   return (
-    <main className="relative -top-20 -mb-20 bg-[#EEF6FF] text-[#0B224B] selection:bg-blue-200">
-      <section className="relative isolate w-full overflow-hidden bg-[#EEF6FF]">
+    <main className="relative -top-20 -mb-20 bg-white text-[#0B224B] selection:bg-blue-200">
+      <section className="relative isolate w-full overflow-hidden bg-white">
         {/* FULL-BLEED BACKGROUND IMAGE (Mobile & Desktop) */}
 
         <Background_Image url="/Gemini_Generated_Image_r8jijjr8jijjr8ji.jpg" />
@@ -26,7 +26,7 @@ const HomePage = () => {
             {/* LEFT CONTENT */}
             <div className="min-w-0 space-y-5 sm:space-y-6 text-center sm:text-left flex flex-col items-center sm:items-start lg:col-span-6">
               {/* Pill Badge */}
-              <div className="inline-flex items-center gap-2 rounded-full bg-[#26416E] px-4 py-1.5 text-xs font-medium text-white shadow-sm sm:text-sm">
+              <div className="inline-flex items-center gap-2 rounded-full bg-sky-600 px-4 py-1.5 text-xs font-medium text-white shadow-sm sm:text-sm">
                 <Sparkles className="h-3.5 w-3.5 shrink-0 text-amber-300 fill-amber-300" />
                 <span>AI-Powered Learning Platform</span>
               </div>
@@ -55,7 +55,7 @@ const HomePage = () => {
               <div className="flex w-full sm:w-auto flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
                 <Link
                   href="#get-started"
-                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#26416E] px-7 py-3 text-sm font-semibold text-white shadow-md transition hover:bg-[#115E59] sm:text-base"
+                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-sky-600 px-7 py-3 text-sm font-semibold text-white shadow-md transition hover:bg-sky-700 sm:text-base"
                 >
                   <span>Get Started Free</span>
                   <ArrowRight className="h-4 w-4" />
@@ -63,9 +63,9 @@ const HomePage = () => {
 
                 <button
                   type="button"
-                  className="inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-white/80 sm:bg-transparent px-4 py-2 text-sm font-semibold text-[#0B224B] hover:bg-[#F0F7F5] sm:hover:bg-white/60 transition sm:text-base"
+                  className="inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-white/80 sm:bg-transparent px-4 py-2 text-sm font-semibold text-[#0B224B] hover:bg-slate-50 sm:hover:bg-white/60 transition sm:text-base"
                 >
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#26416E] text-white shadow-sm">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-sky-600 text-white shadow-sm">
                     <Play className="ml-0.5 h-3.5 w-3.5 fill-white" />
                   </span>
                   <span>Watch Demo</span>

@@ -179,19 +179,19 @@ const PricingPageContent = () => {
       key={`${cycle}-${plan.id}`}
       className={`relative rounded-[26px] p-5 lg:p-2 flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1 ${
         plan.isPopular
-          ? "bg-[#C6DCE6] border-2 border-[#13334C] shadow-xl"
-          : "bg-[#D7E7EE] border border-[#C3D9E2] shadow-md"
+          ? "bg-sky-50/70 border-2 border-[#13334C] shadow-xl"
+          : "bg-white border border-[#C3D9E2] shadow-md"
       }`}
     >
       {plan.badge && (
-        <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-[#13334C] text-white text-xs font-bold px-4 py-1 rounded-full shadow-sm whitespace-nowrap">
+        <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-sky-600 text-white text-xs font-bold px-4 py-1 rounded-full shadow-sm whitespace-nowrap">
           {plan.badge}
         </div>
       )}
 
       <div>
         <div className="flex items-start gap-3">
-          <div className="w-12 h-12 lg:w-9 lg:h-9 rounded-2xl bg-[#DCEFF4] flex items-center justify-center shrink-0">
+          <div className="w-12 h-12 lg:w-9 lg:h-9 rounded-2xl bg-sky-50 flex items-center justify-center shrink-0">
             {plan.icon}
           </div>
           <div>
@@ -212,7 +212,7 @@ const PricingPageContent = () => {
             {plan.period}
           </span>
           {plan.saveTag && (
-            <span className="ml-auto bg-[#13334C] text-white text-[11px] font-bold px-3 py-1 rounded-full">
+            <span className="ml-auto bg-sky-600 text-white text-[11px] font-bold px-3 py-1 rounded-full">
               {plan.saveTag}
             </span>
           )}
@@ -224,7 +224,7 @@ const PricingPageContent = () => {
               key={index}
               className="flex items-center gap-2 text-xs lg:text-[10px] leading-tight font-medium text-[#2B4356]"
             >
-              <span className="w-4 h-4 rounded-full bg-[#E5C97B]/35 text-[#B48A28] flex items-center justify-center shrink-0">
+              <span className="w-4 h-4 rounded-full bg-sky-100 text-[#B48A28] flex items-center justify-center shrink-0">
                 <Check className="w-3 h-3 stroke-3" />
               </span>
               <span>{feature}</span>
@@ -236,8 +236,8 @@ const PricingPageContent = () => {
       <button
         className={`mt-6 lg:mt-2 w-full py-3 lg:py-1.5 px-5 lg:px-2 rounded-full font-bold text-sm lg:text-[11px] flex items-center justify-center gap-2 transition-all cursor-pointer ${
           plan.isPopular
-            ? "bg-[#13334C] hover:bg-[#0D2538] text-white shadow-md"
-            : "bg-[#183852] hover:bg-[#112A3E] text-white"
+            ? "bg-sky-600 hover:bg-sky-700 text-white shadow-md"
+            : "bg-sky-700 hover:bg-sky-800 text-white"
         }`}
       >
         <span>{plan.buttonText}</span>
@@ -247,14 +247,14 @@ const PricingPageContent = () => {
   );
 
   return (
-    <div className="min-h-screen relative bg-[#D7E7EE] text-[#112A3E] flex flex-col justify-between selection:bg-[#E2C275]/30">
+    <div className="min-h-screen relative bg-white text-[#112A3E] flex flex-col justify-between selection:bg-[#E2C275]/30">
       {/* ==================== HERO SECTION WITH BACKGROUND IMAGE ==================== */}
       <section className="relative isolate pt-24  -top-20 w-full overflow-hidden">
        <Background_Image url='/Gemini_Generated_Image_e2dn9ke2dn9ke2dn.jpg'/>
 
 
         {/* Subtle bottom linear blend into the main page body */}
-        <div className="absolute inset-x-0 bottom-0 h-16 bg-linear-to-t from-[#D7E7EE] to-transparent pointer-events-none" />
+        <div className="absolute inset-x-0 bottom-0 h-16 bg-linear-to-t from-white to-transparent pointer-events-none" />
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-1 pb-6 lg:pb-3">
           {/* -------------------- HERO CONTENT GRID -------------------- */}
@@ -262,7 +262,7 @@ const PricingPageContent = () => {
             {/* Left Copy Column */}
             <div className="lg:col-span-6 space-y-3 lg:space-y-2">
               {/* Pill Badge */}
-              <div className="inline-flex items-center gap-1.5 bg-[#DCEFF4]/90 backdrop-blur-xs text-[#13334C] text-xs font-bold px-3.5 py-1.5 rounded-full shadow-2xs">
+              <div className="inline-flex items-center gap-1.5 bg-sky-50/90 backdrop-blur-xs text-[#13334C] text-xs font-bold px-3.5 py-1.5 rounded-full shadow-2xs">
                 <Star className="w-3.5 h-3.5 fill-[#13334C]" />
                 <span>Student Plans</span>
               </div>
@@ -361,7 +361,7 @@ const PricingPageContent = () => {
               aria-pressed={billingCycle === "monthly"}
               className={`px-6 lg:px-4 py-2 lg:py-1 rounded-full text-sm font-bold transition-all cursor-pointer ${
                 billingCycle === "monthly"
-                  ? "bg-[#13334C] text-white shadow-xs"
+                  ? "bg-sky-600 text-white shadow-xs"
                   : "text-[#13334C] hover:bg-slate-100"
               }`}
             >
@@ -373,8 +373,8 @@ const PricingPageContent = () => {
               aria-pressed={billingCycle === "yearly"}
               className={`px-6 lg:px-4 py-2 lg:py-1 rounded-full text-sm font-bold transition-all cursor-pointer ${
                 billingCycle === "yearly"
-                  ? "bg-linear-to-r from-[#E6C77A] to-[#D4AF5A] text-[#112A3E] shadow-xs"
-                  : "bg-[#E6C77A]/80 text-[#112A3E] hover:bg-[#E6C77A]"
+                  ? "bg-sky-100 text-[#112A3E] shadow-xs"
+                  : "bg-sky-50 text-[#112A3E] hover:bg-sky-100"
               }`}
             >
               Yearly
@@ -397,7 +397,7 @@ const PricingPageContent = () => {
               />
             </svg>
             {cycleSaveTag && (
-              <span className="bg-[#13334C] text-[#E6C77A] text-xs font-bold px-3.5 py-1.5 rounded-full shadow-sm">
+              <span className="bg-sky-600 text-[#E6C77A] text-xs font-bold px-3.5 py-1.5 rounded-full shadow-sm">
                 {cycleSaveTag}
               </span>
             )}
@@ -419,10 +419,10 @@ const PricingPageContent = () => {
         </section>
 
         {/* ==================== TRUST & VALUE STRIP ==================== */}
-        <div className="mt-10 lg:mt-2 bg-[#E2F0F4]/85 border border-white rounded-2xl px-6 lg:px-2 py-5 lg:py-1 shadow-xs">
+        <div className="mt-10 lg:mt-2 bg-slate-50/60 border border-white rounded-2xl px-6 lg:px-2 py-5 lg:py-1 shadow-xs">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-1 divide-y sm:divide-y-0 lg:divide-x divide-slate-300/70">
             <div className="flex items-center gap-3.5 lg:gap-1 pt-2 sm:pt-0">
-              <div className="w-10 h-10 lg:w-7 lg:h-7 rounded-xl bg-[#D8C17D]/30 flex items-center justify-center text-[#C59B36] shrink-0">
+              <div className="w-10 h-10 lg:w-7 lg:h-7 rounded-xl bg-sky-50 flex items-center justify-center text-[#C59B36] shrink-0">
                 <ShieldCheck className="w-6 h-6 fill-[#D8C17D] text-white" />
               </div>
               <div>
@@ -436,7 +436,7 @@ const PricingPageContent = () => {
             </div>
 
             <div className="flex items-center gap-3.5 lg:gap-1 pt-4 sm:pt-0 lg:pt-0 lg:pl-2">
-              <div className="w-10 h-10 lg:w-7 lg:h-7 rounded-xl bg-[#D8C17D]/30 flex items-center justify-center text-[#C59B36] shrink-0">
+              <div className="w-10 h-10 lg:w-7 lg:h-7 rounded-xl bg-sky-50 flex items-center justify-center text-[#C59B36] shrink-0">
                 <Zap className="w-6 h-6 fill-[#D8C17D] text-[#D8C17D]" />
               </div>
               <div>
@@ -450,7 +450,7 @@ const PricingPageContent = () => {
             </div>
 
             <div className="flex items-center gap-3.5 lg:gap-1 pt-4 lg:pt-0 lg:pl-2">
-              <div className="w-10 h-10 lg:w-7 lg:h-7 rounded-xl bg-[#D8C17D]/30 flex items-center justify-center text-[#C59B36] shrink-0">
+              <div className="w-10 h-10 lg:w-7 lg:h-7 rounded-xl bg-sky-50 flex items-center justify-center text-[#C59B36] shrink-0">
                 <Globe className="w-6 h-6 text-[#C59B36]" />
               </div>
               <div>
@@ -464,7 +464,7 @@ const PricingPageContent = () => {
             </div>
 
             <div className="flex items-center gap-3.5 lg:gap-1 pt-4 lg:pt-0 lg:pl-2">
-              <div className="w-10 h-10 lg:w-7 lg:h-7 rounded-xl bg-[#D8C17D]/30 flex items-center justify-center text-[#C59B36] shrink-0">
+              <div className="w-10 h-10 lg:w-7 lg:h-7 rounded-xl bg-sky-50 flex items-center justify-center text-[#C59B36] shrink-0">
                 <Heart className="w-6 h-6 fill-[#D8C17D] text-[#D8C17D]" />
               </div>
               <div>
@@ -484,7 +484,7 @@ const PricingPageContent = () => {
           {/* Left Carousel Arrow */}
           <button
             aria-label="Previous testimonial"
-            className="hidden md:flex -ml-4 mr-3 w-8 h-8 rounded-full bg-[#E6C77A] hover:bg-[#D8B467] text-[#112A3E] items-center justify-center shadow-sm shrink-0 cursor-pointer transition-colors"
+            className="hidden md:flex -ml-4 mr-3 w-8 h-8 rounded-full bg-sky-100 hover:bg-sky-200 text-[#112A3E] items-center justify-center shadow-sm shrink-0 cursor-pointer transition-colors"
           >
             <ChevronLeft className="w-4 h-4 stroke-[2.5]" />
           </button>
@@ -493,7 +493,7 @@ const PricingPageContent = () => {
             {TESTIMONIALS.map((item) => (
               <div
                 key={item.id}
-                className="bg-[#E6EFF8]/85 border border-white rounded-2xl p-4 lg:p-1.5 flex items-center gap-3.5 lg:gap-1.5 shadow-2xs"
+                className="bg-white border border-slate-100 rounded-2xl p-4 lg:p-1.5 flex items-center gap-3.5 lg:gap-1.5 shadow-2xs"
               >
                 <Image
                   src={item.avatar}
@@ -528,7 +528,7 @@ const PricingPageContent = () => {
           {/* Right Carousel Arrow */}
           <button
             aria-label="Next testimonial"
-            className="hidden md:flex -mr-4 ml-3 w-8 h-8 rounded-full bg-[#E6C77A] hover:bg-[#D8B467] text-[#112A3E] items-center justify-center shadow-sm shrink-0 cursor-pointer transition-colors"
+            className="hidden md:flex -mr-4 ml-3 w-8 h-8 rounded-full bg-sky-100 hover:bg-sky-200 text-[#112A3E] items-center justify-center shadow-sm shrink-0 cursor-pointer transition-colors"
           >
             <ChevronRight className="w-4 h-4 stroke-[2.5]" />
           </button>

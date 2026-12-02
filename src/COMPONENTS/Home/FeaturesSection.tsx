@@ -433,11 +433,11 @@ const features: FeatureItem[] = [
 
 const FeaturesSection = () => {
   return (
-    <section className="relative isolate w-full overflow-hidden bg-[#EEF6FF] py-6 sm:py-8 lg:py-10 text-[#0B224B]">
+    <section className="relative isolate w-full overflow-hidden bg-white py-6 sm:py-8 lg:py-10 text-[#0B224B]">
       {/* Subtle Ambient Blue & Wave Background Accents */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-24 -left-24 h-80 w-80 rounded-full bg-blue-200/35 blur-3xl"
+        className="pointer-events-none absolute -top-24 -left-24 h-80 w-80 rounded-full bg-sky-100/35 blur-3xl"
       />
       <div
         aria-hidden="true"
@@ -463,9 +463,9 @@ const FeaturesSection = () => {
             y2="350"
             gradientUnits="userSpaceOnUse"
           >
-            <stop stopColor="#BFDBFE" stopOpacity="0.7" />
-            <stop offset="0.5" stopColor="#DBEAFE" stopOpacity="0.45" />
-            <stop offset="1" stopColor="#93C5FD" stopOpacity="0.35" />
+            <stop stopColor="#F8FAFC" stopOpacity="0.7" />
+            <stop offset="0.5" stopColor="#F1F5F9" stopOpacity="0.45" />
+            <stop offset="1" stopColor="#E2E8F0" stopOpacity="0.35" />
           </linearGradient>
         </defs>
       </svg>
@@ -473,7 +473,7 @@ const FeaturesSection = () => {
       <div className="relative z-10 mx-auto w-full max-w-345 px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="mx-auto max-w-2xl text-center">
-          <div className="inline-flex items-center gap-1.5 rounded-full bg-[#0B4DA2] px-4 py-1.5 text-[11px] sm:text-xs font-bold tracking-wider uppercase text-white shadow-sm">
+          <div className="inline-flex items-center gap-1.5 rounded-full bg-sky-600 px-4 py-1.5 text-[11px] sm:text-xs font-bold tracking-wider uppercase text-white shadow-sm">
             <Sparkles className="h-3.5 w-3.5 text-amber-300 fill-amber-300" />
             <span>OUR FEATURES</span>
           </div>
@@ -489,10 +489,10 @@ const FeaturesSection = () => {
             <Link
               key={item.id}
               href={item.href}
-              className="group relative flex items-center justify-between gap-3.5 rounded-2xl border border-white/90 bg-linear-to-br from-white/95 via-[#F8FAFC]/90 to-[#EAF3FF]/90 p-4 sm:p-5 shadow-[0_6px_20px_-6px_rgba(11,34,75,0.08)] backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-200 hover:bg-white hover:shadow-[0_12px_28px_-8px_rgba(11,77,162,0.18)] focus:outline-none focus:ring-2 focus:ring-[#0B4DA2]/40"
+              className="group relative flex items-center justify-between gap-3.5 rounded-2xl border border-white/90 bg-linear-to-br from-white/95 via-slate-50/90 to-slate-100/70 p-4 sm:p-5 shadow-[0_6px_20px_-6px_rgba(11,34,75,0.08)] backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-200 hover:bg-white hover:shadow-[0_12px_28px_-8px_rgba(11,77,162,0.18)] focus:outline-none focus:ring-2 focus:ring-[#0B4DA2]/40"
             >
               {/* Left Soft Glow Orb + Icon */}
-              <div className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-linear-to-br from-[#EFF6FF] to-[#DBEAFE] shadow-inner transition-transform duration-200 group-hover:scale-105">
+              <div className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-linear-to-br from-sky-50 to-sky-100 shadow-inner transition-transform duration-200 group-hover:scale-105">
                 {item.icon}
               </div>
 
@@ -509,7 +509,7 @@ const FeaturesSection = () => {
               {/* Right Circular Arrow Button */}
               <span
                 aria-hidden="true"
-                className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-blue-200/80 bg-white/80 text-[#0B4DA2] transition-all duration-200 group-hover:translate-x-0.5 group-hover:border-[#0B4DA2] group-hover:bg-[#0B4DA2] group-hover:text-white"
+                className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-blue-200/80 bg-white/80 text-[#0B4DA2] transition-all duration-200 group-hover:translate-x-0.5 group-hover:border-[#0B4DA2] group-hover:bg-sky-600 group-hover:text-white"
               >
                 <ArrowRight className="h-3.5 w-3.5 stroke-[2.2]" />
               </span>

@@ -213,7 +213,7 @@ const RoadmapAndCtaSection = () => {
   return (
     <section
       id="roadmap"
-      className="relative w-full overflow-hidden bg-[#EEF6FF] py-6 sm:py-8 lg:py-10 text-[#0B224B]"
+      className="relative w-full overflow-hidden bg-white py-6 sm:py-8 lg:py-10 text-[#0B224B]"
     >
       {/* Ambient Flowing Wave Background */}
       <svg
@@ -225,12 +225,12 @@ const RoadmapAndCtaSection = () => {
       >
         <path
           d="M-60 110C260 20 560 210 920 115C1190 45 1350 130 1500 70V500H-60V110Z"
-          fill="#BFDBFE"
+          fill="#F8FAFC"
           fillOpacity="0.55"
         />
         <path
           d="M-40 270C310 180 650 340 1040 210C1260 135 1390 190 1500 150V500H-40V270Z"
-          fill="#93C5FD"
+          fill="#F1F5F9"
           fillOpacity="0.22"
         />
       </svg>
@@ -238,7 +238,7 @@ const RoadmapAndCtaSection = () => {
       <div className="relative z-10 mx-auto w-full max-w-340 px-4 sm:px-6 lg:px-8">
         {/* ================= ROADMAP HEADER ================= */}
         <div className="mx-auto max-w-2xl text-center">
-          <div className="inline-flex items-center gap-1.5 rounded-full bg-[#DBEAFE] px-4 py-1 text-xs font-bold text-[#0B224B] shadow-2xs border border-blue-200/70">
+          <div className="inline-flex items-center gap-1.5 rounded-full bg-sky-50 px-4 py-1 text-xs font-bold text-[#0B224B] shadow-2xs border border-blue-200/70">
             <span className="text-[#0B4DA2] text-[10px]">✦</span>
             <span>Our Roadmap</span>
           </div>
@@ -253,7 +253,7 @@ const RoadmapAndCtaSection = () => {
           {roadmapItems.map((item) => (
             <div
               key={item.id}
-              className="group flex flex-col items-center justify-center rounded-2xl border border-white/95 bg-linear-to-b from-white/90 to-[#EAF3FF]/85 px-5 py-7 text-center shadow-[0_8px_24px_-8px_rgba(11,34,75,0.08)] backdrop-blur-sm transition-all duration-200 hover:-translate-y-1 hover:bg-white hover:shadow-[0_14px_30px_-8px_rgba(11,77,162,0.16)]"
+              className="group flex flex-col items-center justify-center rounded-2xl border border-white/95 bg-linear-to-b from-white/90 to-slate-50/85 px-5 py-7 text-center shadow-[0_8px_24px_-8px_rgba(11,34,75,0.08)] backdrop-blur-sm transition-all duration-200 hover:-translate-y-1 hover:bg-white hover:shadow-[0_14px_30px_-8px_rgba(11,77,162,0.16)]"
             >
               <div className="mb-3 flex h-12 w-12 items-center justify-center transition-transform duration-200 group-hover:scale-110">
                 {item.icon}
@@ -268,8 +268,8 @@ const RoadmapAndCtaSection = () => {
           ))}
         </div>
 
-        {/* ================= BOTTOM DARK NAVY CTA BANNER ================= */}
-        <div className="relative mt-10 sm:mt-12 rounded-[22px] sm:rounded-[26px] bg-linear-to-r from-[#082B63] via-[#0B4DA2] to-[#0A3B82] px-6 py-7 sm:px-10 sm:py-8 lg:px-14 shadow-[0_18px_40px_-12px_rgba(11,77,162,0.38)] border border-blue-300/20 overflow-visible">
+        {/* ================= BOTTOM CTA BANNER ================= */}
+        <div className="relative mt-10 sm:mt-12 rounded-[22px] sm:rounded-[26px] bg-sky-600 px-6 py-7 sm:px-10 sm:py-8 lg:px-14 shadow-[0_18px_40px_-12px_rgba(11,77,162,0.38)] border border-blue-300/20 overflow-visible">
           <div className="flex flex-col lg:flex-row items-center justify-between gap-6 lg:gap-8">
             {/* Left: 3D Globe with Gold Orbital Ring */}
             <div className="relative flex items-center justify-center shrink-0 lg:-my-6">

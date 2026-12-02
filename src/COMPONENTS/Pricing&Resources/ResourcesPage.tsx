@@ -24,7 +24,7 @@ const CATEGORIES: ResourceCategory[] = [
     title: "Study Guides",
     description: "Comprehensive guides for every subject.",
     actionText: "Explore Guides",
-    iconBg: "bg-[#E2EBF4] text-[#527899]",
+    iconBg: "bg-sky-50 text-[#527899]",
     icon: <BookOpen className="w-7 h-7 stroke-3" />,
   },
   {
@@ -32,7 +32,7 @@ const CATEGORIES: ResourceCategory[] = [
     title: "Video Tutorials",
     description: "Learn with expert-led video lessons.",
     actionText: "Watch Videos",
-    iconBg: "bg-[#EBE8F4] text-[#746A99]",
+    iconBg: "bg-sky-50 text-[#746A99]",
     icon: (
       <div className="w-9 h-7 rounded-lg bg-[#7774A8] flex items-center justify-center text-white shadow-xs">
         <Play className="w-4 h-4 fill-white ml-0.5" />
@@ -44,7 +44,7 @@ const CATEGORIES: ResourceCategory[] = [
     title: "Downloadable Materials",
     description: "Get notes, templates & more resources.",
     actionText: "Download Now",
-    iconBg: "bg-[#E1EFEB] text-[#4D877A]",
+    iconBg: "bg-sky-50 text-[#4D877A]",
     icon: <FileText className="w-7 h-7 stroke-3" />,
   },
   {
@@ -52,7 +52,7 @@ const CATEGORIES: ResourceCategory[] = [
     title: "Useful Tools",
     description: "Boost your productivity with smart tools.",
     actionText: "Explore Tools",
-    iconBg: "bg-[#F4EBE3] text-[#A67556]",
+    iconBg: "bg-sky-50 text-[#A67556]",
     icon: <Wrench className="w-7 h-7 stroke-3" />,
   },
 ];
@@ -102,19 +102,19 @@ const ResourcesPageContent = () => {
   };
 
   return (
-    <div className=" bg-[#D5E4E9] text-[#0F2544] selection:bg-[#62879A]/15">
+    <div className="bg-white text-[#0F2544] selection:bg-[#62879A]/15">
       {/* ==================== HERO SECTION WITH BACKGROUND IMAGE ==================== */}
       <section className="relative isolate -mt-20 mb-0 h-104 max-h-104 overflow-hidden bg-no-repeat pt-20 sm:pt-24">
         <Background_Image url="/1796110695054.jpg" />
 
-        <div className="pointer-events-none absolute inset-0 z-0 bg-linear-to-r from-[#D5E4E9]/65 via-[#D5E4E9]/20 to-transparent sm:hidden" />
+        <div className="pointer-events-none absolute inset-0 z-0 bg-linear-to-r from-slate-50/70 via-white/20 to-transparent sm:hidden" />
 
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 items-center gap-4 sm:gap-6 lg:grid-cols-12 lg:gap-6">
             {/* Left Content */}
             <div className="space-y-1.5 lg:col-span-6 sm:space-y-3">
-              <div className="inline-flex items-center gap-2 rounded-full bg-[#E5F0F3]/95 px-3.5 py-1.5 text-[11px] font-extrabold tracking-wider text-[#355C72] uppercase">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#5F8DA3]" />
+              <div className="inline-flex items-center gap-2 rounded-full bg-sky-50/95 px-3.5 py-1.5 text-[11px] font-extrabold tracking-wider text-[#355C72] uppercase">
+                <span className="h-1.5 w-1.5 rounded-full bg-sky-600" />
                 OUR RESOURCES
               </div>
 
@@ -132,7 +132,7 @@ const ResourcesPageContent = () => {
               {/* Search Input Pill */}
               <form
                 onSubmit={handleSearch}
-                className="mt-2 flex h-10 max-w-95 items-center rounded-full border border-white/80 bg-[#E5F0F3]/90 pr-1.5 pl-4 shadow-[0_6px_20px_rgba(75,112,132,0.08)] backdrop-blur-md transition-all focus-within:ring-2 focus-within:ring-[#52758B]/30 sm:mt-3 sm:h-10"
+                className="mt-2 flex h-10 max-w-95 items-center rounded-full border border-white/80 bg-white/90 pr-1.5 pl-4 shadow-[0_6px_20px_rgba(75,112,132,0.08)] backdrop-blur-md transition-all focus-within:ring-2 focus-within:ring-[#52758B]/30 sm:mt-3 sm:h-10"
               >
                 <Search
                   className="mr-2.5 h-4 w-4 shrink-0 text-[#486581]"
@@ -150,7 +150,7 @@ const ResourcesPageContent = () => {
                 <button
                   type="submit"
                   aria-label="Search resources"
-                  className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#496C82] text-white transition-colors hover:bg-[#3E5F74]"
+                  className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full bg-sky-600 text-white transition-colors hover:bg-sky-700"
                 >
                   <ArrowRight className="h-3.5 w-3.5" strokeWidth={2.4} />
                 </button>
@@ -163,8 +163,8 @@ const ResourcesPageContent = () => {
       <main className="mx-auto max-w-7xl space-y-5 px-4 py-3 sm:space-y-8 sm:px-6 lg:space-y-10 lg:px-8">
         {/* -------------------- RESOURCE CATEGORIES -------------------- */}
         <section>
-          <div className="mb-2 inline-flex items-center gap-2 rounded-full bg-[#E5F0F3] px-3 py-1 text-[11px] font-extrabold tracking-wider text-[#446A7F] uppercase sm:mb-3">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#6F96A9]" />
+          <div className="mb-2 inline-flex items-center gap-2 rounded-full bg-sky-50 px-3 py-1 text-[11px] font-extrabold tracking-wider text-[#446A7F] uppercase sm:mb-3">
+            <span className="w-1.5 h-1.5 rounded-full bg-sky-600" />
             RESOURCE CATEGORIES
           </div>
 
@@ -176,7 +176,7 @@ const ResourcesPageContent = () => {
             {CATEGORIES.map((category) => (
               <div
                 key={category.id}
-                className="group flex cursor-pointer items-start gap-3 rounded-2xl border border-[#C2D5DC] bg-[#D5E4E9] p-3 shadow-xs transition-all hover:bg-[#CADDE3] hover:shadow-md sm:gap-3 sm:p-4"
+                className="group flex cursor-pointer items-start gap-3 rounded-2xl border border-[#C2D5DC] bg-white p-3 shadow-xs transition-all hover:bg-slate-50 hover:shadow-md sm:gap-3 sm:p-4"
               >
                 <div
                   className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl transition-transform group-hover:scale-105 sm:h-12 sm:w-12 ${category.iconBg}`}
@@ -208,8 +208,8 @@ const ResourcesPageContent = () => {
         <section className="grid grid-cols-1 items-start gap-4 sm:gap-4 lg:grid-cols-12 lg:gap-6">
           {/* Left Intro Column */}
           <div className="space-y-2 sm:space-y-3 lg:col-span-3">
-            <div className="inline-flex items-center gap-2 bg-[#E5F0F3] text-[#446A7F] text-[11px] font-extrabold tracking-wider uppercase px-3 py-1 rounded-full">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#6F96A9]" />
+            <div className="inline-flex items-center gap-2 bg-sky-50 text-[#446A7F] text-[11px] font-extrabold tracking-wider uppercase px-3 py-1 rounded-full">
+              <span className="w-1.5 h-1.5 rounded-full bg-sky-600" />
               FEATURED RESOURCES
             </div>
 
@@ -222,7 +222,7 @@ const ResourcesPageContent = () => {
             </p>
 
             <div className="pt-1">
-              <button className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#496C82] px-5 py-2.5 text-xs font-bold text-white shadow-sm transition-colors hover:bg-[#3E5F74]">
+              <button className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-sky-600 px-5 py-2.5 text-xs font-bold text-white shadow-sm transition-colors hover:bg-sky-700">
                 <span>View All Resources</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </button>
@@ -234,7 +234,7 @@ const ResourcesPageContent = () => {
             {FEATURED_RESOURCES.map((item) => (
               <article
                 key={item.id}
-                className="group bg-[#D5E4E9] rounded-2xl overflow-hidden border border-[#C2D5DC] shadow-xs hover:shadow-lg transition-all flex flex-col justify-between cursor-pointer"
+                className="group bg-white rounded-2xl overflow-hidden border border-[#C2D5DC] shadow-xs hover:shadow-lg transition-all flex flex-col justify-between cursor-pointer"
               >
                 <div>
                   {/* Thumbnail + Badge */}
@@ -277,8 +277,8 @@ const ResourcesPageContent = () => {
       </main>
 
       {/* ==================== NEWSLETTER CTA BANNER ==================== */}
-      <section className="relative overflow-hidden bg-linear-to-r from-[#D4E5EA] via-[#C5DCE4] to-[#D5E8ED] py-5 sm:py-7">
-        <div className="pointer-events-none absolute -left-16 -bottom-16 w-72 h-72 rounded-full bg-[#A8CEDA]/35 blur-2xl" />
+      <section className="relative overflow-hidden bg-slate-50/70 py-5 sm:py-7">
+        <div className="pointer-events-none absolute -left-16 -bottom-16 w-72 h-72 rounded-full bg-sky-100/35 blur-2xl" />
 
         <div className="relative z-10 mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 sm:px-6 md:flex-row lg:px-8">
           <div className="text-center md:text-left">
@@ -306,7 +306,7 @@ const ResourcesPageContent = () => {
             <button
               type="submit"
               aria-label="Subscribe"
-              className="w-10 h-10 rounded-full bg-[#52758B] hover:bg-[#456B82] text-white flex items-center justify-center shrink-0 transition-colors cursor-pointer"
+              className="w-10 h-10 rounded-full bg-sky-600 hover:bg-sky-700 text-white flex items-center justify-center shrink-0 transition-colors cursor-pointer"
             >
               <ArrowRight className="w-4 h-4" />
             </button>
