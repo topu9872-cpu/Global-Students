@@ -19,11 +19,9 @@ import {
   Star,
   UsersRound,
 } from "lucide-react";
-import Background_Image from "@/COMPONENTS/Shere/Background_Image";
 import { IoLogoFacebook } from "react-icons/io5";
 import { FcGoogle } from "react-icons/fc";
-import FloatingCallout from "@/COMPONENTS/Shere/FloatingCallout";
-import Global_Cap from "@/COMPONENTS/Shere/Global_Cap";
+import FormLeftSide from "@/COMPONENTS/UI/FormLeftSide";
 import { COUNTRIES, getCountryNames } from "@/COMPONENTS/UI/CountryCodeSelect";
 import { FaApple } from "react-icons/fa";
 
@@ -71,113 +69,76 @@ export default function SignUpPage() {
     <main className="min-h-screen w-full bg-[#F2F7FC] flex items-center justify-center p-3 sm:p-6">
       {/* Compact Split Container (Max 960px wide) */}
       <div className="w-full bg-white rounded-2xl shadow-[0_12px_40px_rgba(11,53,88,0.08)] border border-[#E2ECF5] overflow-hidden grid grid-cols-1 md:grid-cols-12">
-        <div className="relative isolate hidden md:block md:col-span-6 bg-cover">
-          <Background_Image
-            url="/Gemini_Generated_Image_uq9bgtuq9bgtuq9b.jpg"
-            cover
-            showOverlay={false}
-            imagePosition="left center"
-          />
-          <div className="relative z-10 flex h-full min-h-150 flex-col justify-between p-5 text-[#0B224B] md:p-5 lg:p-8">
-            <div>
-              <div className="flex">
-                <Global_Cap />
-
-                <span className=" font-bold leading-tight text-[#0B3558]">
-                  Global
-                  <br />
-                  Students
-                </span>
-              </div>
-
-              <div className="mt-4 space-y-1.5 lg:mt-7">
-                <h2 className="text-xl font-extrabold leading-tight tracking-tight sm:text-2xl lg:text-3xl">
-                  Join Global Students
-                </h2>
-
-                <p className="max-w-full text-sm font-medium leading-snug text-[#183C63] sm:text-base">
-                  Start your learning journey
-                  <br /> and build a brighter future.
-                </p>
-
-                <svg
-                  className="mt-1 w-28 sm:w-32 md:w-36 lg:w-40 h-auto"
-                  viewBox="0 0 160 35"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    d="M3 5 Q80 55 157 5"
-                    stroke="#FBBF24"
-                    strokeWidth="3"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                  <path
-                    d="M3 5 Q15 13 28 17 M132 17 Q145 13 157 5"
-                    stroke="#FBBF24"
-                    strokeWidth="1"
-                    strokeLinecap="round"
-                  />
-                </svg>
-
-                <div className="relative -top-12 md:left-30 -rotate-10 md:-top-36 lg:left-70">
-                  <FloatingCallout dream="Dream Big..." focus="Learn More!" />
-                </div>
-              </div>
-
-              <ul className=" -mt-20 gap-y-3 text-[11px] font-semibold text-[#456585] sm:text-xs lg:text-sm">
-                {[
-                  "Access Premium Features",
-                  "Track Your Progress",
-                  "Get AI Learning Support",
-                  "Join a Global Community",
-                ].map((feature) => (
-                  <li key={feature} className="flex items-start gap-1.5">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 fill-[#aab510] text-white" />
-                    <span>{feature}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="grid grid-cols-3 divide-x divide-[#B8CDE2] rounded-2xl border border-white/80 bg-white/85 px-2 py-3 shadow-sm backdrop-blur-sm">
-              <div className="flex flex-col items-center gap-1 px-1 text-center">
-                <div className="flex items-center gap-1 text-[#0B3558]">
-                  <UsersRound className="h-4 w-4 shrink-0" />
-                  <span className="text-sm font-extrabold sm:text-base">
-                    1M+
+        <FormLeftSide
+          imageUrl="/Gemini_Generated_Image_uq9bgtuq9bgtuq9b.jpg"
+          title="Join Global Students"
+          description={
+            <>
+              Start your learning journey
+              <br /> and build a brighter future.
+            </>
+          }
+          calloutClassName="relative -top-12 md:left-30 -rotate-10 md:-top-36 lg:left-70"
+          footerItemClassName="flex flex-col items-center gap-1 px-1 text-center"
+          footerItems={[
+            {
+              key: "students",
+              content: (
+                <>
+                  <div className="flex items-center gap-1 text-[#0B3558]">
+                    <UsersRound className="h-4 w-4 shrink-0" />
+                    <span className="text-sm font-extrabold sm:text-base">1M+</span>
+                  </div>
+                  <span className="text-[10px] font-medium leading-tight text-[#35516D] sm:text-xs">
+                    Students
                   </span>
-                </div>
-                <span className="text-[10px] font-medium leading-tight text-[#35516D] sm:text-xs">
-                  Students
-                </span>
-              </div>
-              <div className="flex flex-col items-center gap-1 px-1 text-center">
-                <div className="flex items-center gap-1 text-[#0B3558]">
-                  <Globe2 className="h-4 w-4 shrink-0" />
-                  <span className="text-sm font-extrabold sm:text-base">
-                    120+
+                </>
+              ),
+            },
+            {
+              key: "countries",
+              content: (
+                <>
+                  <div className="flex items-center gap-1 text-[#0B3558]">
+                    <Globe2 className="h-4 w-4 shrink-0" />
+                    <span className="text-sm font-extrabold sm:text-base">120+</span>
+                  </div>
+                  <span className="text-[10px] font-medium leading-tight text-[#35516D] sm:text-xs">
+                    Countries
                   </span>
-                </div>
-                <span className="text-[10px] font-medium leading-tight text-[#35516D] sm:text-xs">
-                  Countries
-                </span>
-              </div>
-              <div className="flex flex-col items-center gap-1 px-1 text-center">
-                <div className="flex items-center gap-1 text-[#0B3558]">
-                  <Star className="h-4 w-4 shrink-0 fill-[#E6B538] text-[#E6B538]" />
-                  <span className="text-sm font-extrabold sm:text-base">
-                    4.8/5
+                </>
+              ),
+            },
+            {
+              key: "rating",
+              content: (
+                <>
+                  <div className="flex items-center gap-1 text-[#0B3558]">
+                    <Star className="h-4 w-4 shrink-0 fill-[#E6B538] text-[#E6B538]" />
+                    <span className="text-sm font-extrabold sm:text-base">4.8/5</span>
+                  </div>
+                  <span className="text-[10px] font-medium leading-tight text-[#35516D] sm:text-xs">
+                    User Rating
                   </span>
-                </div>
-                <span className="text-[10px] font-medium leading-tight text-[#35516D] sm:text-xs">
-                  User Rating
-                </span>
-              </div>
-            </div>
-          </div>
-        </div>
+                </>
+              ),
+            },
+          ]}
+        >
+          <ul className=" -mt-20 gap-y-3 text-[11px] font-semibold text-[#456585] sm:text-xs lg:text-sm">
+            {[
+              "Access Premium Features",
+              "Track Your Progress",
+              "Get AI Learning Support",
+              "Join a Global Community",
+            ].map((feature) => (
+              <li key={feature} className="flex items-start gap-1.5">
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 fill-[#aab510] text-white" />
+                <span>{feature}</span>
+              </li>
+            ))}
+          </ul>
+        </FormLeftSide>
 
         {/* Right Side: Compact Responsive Form (Full width on mobile, 7 cols on desktop) */}
         <div className="col-span-1 flex items-center justify-center p-5 sm:p-8 md:col-span-6 lg:col-span-6">

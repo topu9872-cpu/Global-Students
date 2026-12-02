@@ -14,9 +14,7 @@ import {
 } from "lucide-react";
 import { FcGoogle } from "react-icons/fc";
 import { IoLogoFacebook } from "react-icons/io5";
-import FloatingCallout from "@/COMPONENTS/Shere/FloatingCallout";
-import Global_Cap from "@/COMPONENTS/Shere/Global_Cap";
-import Background_Image from "@/COMPONENTS/Shere/Background_Image";
+import FormLeftSide from "@/COMPONENTS/UI/FormLeftSide";
 import { MdTrackChanges } from "react-icons/md";
 import { FaApple, FaRegPaperPlane } from "react-icons/fa";
 
@@ -38,131 +36,73 @@ export default function LoginPage() {
   return (
     <main className="min-h-screen w-full bg-[#F2F7FC] flex items-center justify-center p-3 sm:p-6">
       {/* Compact Split Container */}
-      <div className="w-full bg-white rounded-2xl shadow-[0_12px_40px_rgba(11,53,88,0.08)] border border-[#E2ECF5] overflow-hidden grid grid-cols-1 md:grid-cols-12">
-        <div className="relative isolate hidden md:block md:col-span-6 bg-cover">
-          <Background_Image
-            url="\Gemini_Generated_Image_q5aixeq5aixeq5ai.jpg"
-            cover
-            showOverlay={false}
-            imagePosition="left center"
-          />
-          <div className="relative z-10 flex h-full min-h-150 flex-col justify-between p-5 text-[#0B224B] md:p-5 lg:p-8">
-            <div>
-              <div className="flex">
-                <Global_Cap />
-
-                <span className=" font-bold leading-tight text-[#0B3558]">
-                  Global
-                  <br />
-                  Students
-                </span>
-              </div>
-              <div className="flex justify-center max-h-6 mx-w-6 mb-10">
-                <svg
-                  width="220"
-                  height="100"
-                  viewBox="0 0 220 100"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  {/* Sweeping Dotted Flight Path with Loop */}
-                  <path
-                    d="M8 28C48 66 96 76 116 58C128 47 114 33 102 43C90 53 114 78 164 40"
-                    stroke="#7BA7D9"
-                    strokeWidth="2.2"
-                    strokeLinecap="round"
-                    strokeDasharray="1.5 6.5"
-                  />
-
-                  {/* Paper Plane */}
-                  <g transform="translate(152, 8) ">
-                    <path d="M44 8L4 23L19 28L44 8Z" fill="#0B3B60" />
-                    <path d="M44 8L24 31L36 39L44 8Z" fill="#082D4A" />
-                    <path d="M44 8L19 28L24 31L44 8Z" fill="#165382" />
-                    <path d="M19 28L20 37L24 31L19 28Z" fill="#062138" />
-                  </g>
-                </svg>
-              </div>
-              <div className="mt-4 space-y-1.5 lg:mt-7">
-                <h2 className="text-xl font-extrabold leading-tight tracking-tight sm:text-2xl lg:text-3xl">
-                  Welcome Back!
-                </h2>
-
-                <p className="max-w-full text-sm font-medium leading-snug text-[#183C63] sm:text-base">
-                  Continue your learning journey
-                  <br /> and achieve more together
-                </p>
-
-                <svg
-                  className="mt-1 w-28 sm:w-32 md:w-36 lg:w-40 h-auto"
-                  viewBox="0 0 160 35"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    d="M3 5 Q80 55 157 5"
-                    stroke="#FBBF24"
-                    strokeWidth="3"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                  <path
-                    d="M3 5 Q15 13 28 17 M132 17 Q145 13 157 5"
-                    stroke="#FBBF24"
-                    strokeWidth="1"
-                    strokeLinecap="round"
-                  />
-                </svg>
-
-                <div className="relative -top-12 md:left-30 -rotate-10 md:-top-36 lg:left-70">
-                  <FloatingCallout dream="Dream Big..." focus="Learn More!" />
-                </div>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-3 divide-x divide-[#B8CDE2] rounded-2xl border border-white/80 bg-white/85 px-2 py-3 shadow-sm backdrop-blur-sm">
-              <div className="flex items-center gap-1 px-1">
-                <MdTrackChanges className="h-7 w-7 shrink-0 text-yellow-400 " />
-
-                <div className="flex flex-col text-[#0B3558]">
-                  <span className="text-sm font-extrabold sm:text-base">
-                    Track
-                  </span>
-
-                  <span className="text-[10px] font-medium leading-tight text-[#35516D] sm:text-xs">
-                    Your Progress
-                  </span>
-                </div>
-              </div>
-              <div className="flex items-center gap-1 px-1">
-                <FaRegPaperPlane className="h-7 w-7 shrink-0 text-yellow-400 " />
-
-                <div className="flex flex-col text-[#0B3558]">
-                  <span className="text-sm font-extrabold sm:text-base">
-                    Learn
-                  </span>
-
-                  <span className="text-[10px] font-medium leading-tight text-[#35516D] sm:text-xs">
-                    Globally
-                  </span>
-                </div>
-              </div>
-              <div className="flex items-center gap-1 px-1">
-                <Star className="h-7 w-7 shrink-0 fill-yellow-400 text-yellow-500" />
-
-                <div className="flex flex-col text-[#0B3558]">
-                  <span className="text-sm font-extrabold sm:text-base">
-                    Unlock
-                  </span>
-
-                  <span className="text-[10px] font-medium leading-tight text-[#35516D] sm:text-xs">
-                    Your Potential
-                  </span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+      <div className="w-full  bg-white rounded-2xl shadow-[0_12px_40px_rgba(11,53,88,0.08)] border border-[#E2ECF5] overflow-hidden grid grid-cols-1 md:grid-cols-12">
+        <FormLeftSide
+          imageUrl="\Gemini_Generated_Image_q5aixeq5aixeq5ai.jpg"
+          title="Welcome Back!"
+          description={
+            <>
+              Continue your learning journey
+              <br /> and achieve more together
+            </>
+          }
+          flightPath={{
+            containerClassName: "flex justify-center max-h-6 mx-w-6 ",
+            width: 220,
+            height: 100,
+          }}
+          calloutClassName="relative -top-12 md:left-30 -rotate-10 md:-top-36 lg:left-70"
+          footerItems={[
+            {
+              key: "track",
+              content: (
+                <>
+                  <MdTrackChanges className="h-7 w-7 shrink-0 text-yellow-400" />
+                  <div className="flex flex-col text-[#0B3558]">
+                    <span className="text-sm font-extrabold sm:text-base">
+                      Track
+                    </span>
+                    <span className="text-[10px] font-medium leading-tight text-[#35516D] sm:text-xs">
+                      Your Progress
+                    </span>
+                  </div>
+                </>
+              ),
+            },
+            {
+              key: "learn",
+              content: (
+                <>
+                  <FaRegPaperPlane className="h-7 w-7 shrink-0 text-yellow-400" />
+                  <div className="flex flex-col text-[#0B3558]">
+                    <span className="text-sm font-extrabold sm:text-base">
+                      Learn
+                    </span>
+                    <span className="text-[10px] font-medium leading-tight text-[#35516D] sm:text-xs">
+                      Globally
+                    </span>
+                  </div>
+                </>
+              ),
+            },
+            {
+              key: "unlock",
+              content: (
+                <>
+                  <Star className="h-7 w-7 shrink-0 fill-yellow-400 text-yellow-500" />
+                  <div className="flex flex-col text-[#0B3558]">
+                    <span className="text-sm font-extrabold sm:text-base">
+                      Unlock
+                    </span>
+                    <span className="text-[10px] font-medium leading-tight text-[#35516D] sm:text-xs">
+                      Your Potential
+                    </span>
+                  </div>
+                </>
+              ),
+            },
+          ]}
+        />
 
         {/* Right Side: Compact Responsive Login Form (Full width on mobile, 6 cols on desktop) */}
         <div className="col-span-1 md:col-span-6 flex flex-col justify-between p-5 sm:p-8">
