@@ -20,7 +20,6 @@ const HomePage = () => {
         {/* FULL-BLEED BACKGROUND IMAGE (Mobile & Desktop) */}
 
         <Background_Image url="/Gemini_Generated_Image_r8jijjr8jijjr8ji.jpg" />
-
         {/* HERO CONTENT */}
         <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 pt-20 lg:pt-24 ">
           <div className="relative grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
@@ -96,10 +95,7 @@ const HomePage = () => {
               </div>
             </div>
             <div className="pointer-events-none absolute -top-5 left-[42%] hidden w-104 -rotate-15 xl:block">
-              <FloatingCallout
-                dream="Dream Big.."
-                focus="Study Global..!"
-              />
+              <FloatingCallout dream="Dream Big.." focus="Study Global..!" />
             </div>
           </div>
         </div>

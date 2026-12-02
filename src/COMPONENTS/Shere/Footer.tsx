@@ -14,8 +14,8 @@ const quickLinks = [
 ];
 
 const supportLinks = [
+  { label: "About us", href: "/about" },
   { label: "Help Center", href: "/help" },
-  { label: "Community", href: "/community" },
   { label: "FAQs", href: "/faqs" },
   { label: "Privacy", href: "/privacy" },
 ];
@@ -58,10 +58,7 @@ const Footer = () => {
           fill="#0C4DA2"
         />
         {/* Deepest Bottom-Right Navy Wave */}
-        <path
-          d="M620 360C860 285 1140 255 1440 195V360H620Z"
-          fill="#042E68"
-        />
+        <path d="M620 360C860 285 1140 255 1440 195V360H620Z" fill="#042E68" />
       </svg>
 
       <div className="relative z-10 mx-auto w-full max-w-340 px-4 sm:px-6 lg:px-8 pb-8 sm:pb-10">
@@ -70,7 +67,7 @@ const Footer = () => {
           {/* Column 1: Brand Logo, Tagline & Social Icons */}
           <div className="lg:col-span-4 space-y-4">
             <Link href="/" className="inline-flex items-center gap-3 group">
-           <Global_Cap/>
+              <Global_Cap />
               <div className="flex flex-col leading-[1.08] font-bold text-[#0B224B] text-[21px] tracking-tight">
                 <span>Global</span>
                 <span>Students</span>
@@ -91,7 +88,11 @@ const Footer = () => {
                 aria-label="YouTube"
                 className="flex h-8 w-8 items-center justify-center rounded-full bg-[#072C61] text-white shadow-xs transition hover:-translate-y-0.5 hover:bg-[#1351A8]"
               >
-                <svg viewBox="0 0 24 24" fill="currentColor" className="h-4 w-4">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  className="h-4 w-4"
+                >
                   <path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46A2.75 2.75 0 0 0 2.42 7.19 28.8 28.8 0 0 0 1.96 12a28.8 28.8 0 0 0 .46 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22.04 12a28.8 28.8 0 0 0-.46-4.81ZM10.2 15.02V8.98L15.4 12l-5.2 3.02Z" />
                 </svg>
               </a>
@@ -104,7 +105,11 @@ const Footer = () => {
                 aria-label="Telegram"
                 className="flex h-8 w-8 items-center justify-center rounded-full bg-[#072C61] text-white shadow-xs transition hover:-translate-y-0.5 hover:bg-[#1351A8]"
               >
-                <svg viewBox="0 0 24 24" fill="currentColor" className="h-3.5 w-3.5">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  className="h-3.5 w-3.5"
+                >
                   <path d="M20.66 3.7 3.06 10.48c-1.2.48-1.19 1.15-.22 1.45l4.52 1.41 10.45-6.6c.49-.3.95-.14.58.19l-8.46 7.64-.31 4.65c.46 0 .66-.21.92-.46l2.21-2.15 4.6 3.4c.85.47 1.46.23 1.67-.78l3.02-14.23c.31-1.24-.47-1.8-1.36-1.47Z" />
                 </svg>
               </a>
@@ -117,7 +122,11 @@ const Footer = () => {
                 aria-label="Twitter"
                 className="flex h-8 w-8 items-center justify-center rounded-full bg-[#072C61] text-white shadow-xs transition hover:-translate-y-0.5 hover:bg-[#1351A8]"
               >
-                <svg viewBox="0 0 24 24" fill="currentColor" className="h-3.5 w-3.5">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  className="h-3.5 w-3.5"
+                >
                   <path d="M21.5 6.6c-.7.3-1.4.5-2.2.6.8-.5 1.4-1.2 1.7-2.1-.7.4-1.6.8-2.4.9-.7-.7-1.7-1.2-2.8-1.2-2.1 0-3.9 1.7-3.9 3.9 0 .3 0 .6.1.9-3.2-.2-6.1-1.7-8-4-.3.6-.5 1.2-.5 1.9 0 1.3.7 2.5 1.7 3.2-.6 0-1.2-.2-1.8-.5v.1c0 1.9 1.3 3.4 3.1 3.8-.3.1-.7.1-1 .1-.2 0-.5 0-.7-.1.5 1.5 1.9 2.6 3.6 2.7-1.3 1-3 1.7-4.8 1.7-.3 0-.6 0-.9-.1 1.7 1.1 3.7 1.7 5.9 1.7 7.1 0 11-5.9 11-11v-.5c.7-.5 1.4-1.2 1.9-2Z" />
                 </svg>
               </a>
@@ -130,7 +139,11 @@ const Footer = () => {
                 aria-label="LinkedIn"
                 className="flex h-8 w-8 items-center justify-center rounded-full bg-[#072C61] text-white shadow-xs transition hover:-translate-y-0.5 hover:bg-[#1351A8]"
               >
-                <svg viewBox="0 0 24 24" fill="currentColor" className="h-3.5 w-3.5">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  className="h-3.5 w-3.5"
+                >
                   <path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5C4.14 3.5 3.25 4.39 3.25 5.5C3.25 6.6 4.14 7.5 5.25 7.5C6.35 7.5 7.25 6.6 7.25 5.5C7.25 4.39 6.35 3.5 5.25 3.5ZM20.44 13.02C20.44 9.88 18.76 8.22 16.16 8.22C14.37 8.22 13.48 9.2 13.02 9.93V8.5H9.65C9.7 9.48 9.65 19.5 9.65 19.5H13.02V13.36C13.02 13.02 13.05 12.69 13.15 12.45C13.42 11.78 14.03 11.09 15.07 11.09C16.41 11.09 17.06 12.11 17.06 13.6V19.5H20.44V13.02Z" />
                 </svg>
               </a>
@@ -139,7 +152,9 @@ const Footer = () => {
 
           {/* Column 2: Quick Links */}
           <div className="lg:col-span-2">
-            <h3 className="text-[15px] font-bold text-[#0B224B]">Quick Links</h3>
+            <h3 className="text-[15px] font-bold text-[#0B224B]">
+              Quick Links
+            </h3>
             <ul className="mt-3 space-y-2 text-sm text-[#173566]">
               {quickLinks.map((link) => (
                 <li key={link.label}>
@@ -173,7 +188,9 @@ const Footer = () => {
 
           {/* Column 4: Stay Updated Newsletter */}
           <div className="lg:col-span-4">
-            <h3 className="text-[15px] font-bold text-[#0B224B]">Stay Updated</h3>
+            <h3 className="text-[15px] font-bold text-[#0B224B]">
+              Stay Updated
+            </h3>
             <p className="mt-1.5 text-sm text-[#2B4775]">
               Get the latest updates and opportunities.
             </p>
