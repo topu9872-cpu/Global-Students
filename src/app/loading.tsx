@@ -1,6 +1,6 @@
 import { GraduationCap } from "lucide-react";
 
-export default function Loading() {
+const Loading = () => {
   return (
     <div
       className="flex min-h-[75vh]  w-full items-center justify-center p-8"
@@ -47,4 +47,6 @@ export default function Loading() {
       </div>
     </div>
   );
-}
+};
+
+export default Loading;

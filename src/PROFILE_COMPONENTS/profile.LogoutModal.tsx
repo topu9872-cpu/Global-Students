@@ -7,7 +7,7 @@ interface LogoutModalProps {
   onClose: () => void;
 }
 
-export default function LogoutModal({ isOpen, onClose }: LogoutModalProps) {
+const LogoutModal = ({ isOpen, onClose }: LogoutModalProps) => {
   if (!isOpen) return null;
 
   return (
@@ -63,4 +63,6 @@ export default function LogoutModal({ isOpen, onClose }: LogoutModalProps) {
       </div>
     </div>
   );
-}
+};
+
+export default LogoutModal;

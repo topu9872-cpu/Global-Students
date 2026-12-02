@@ -38,12 +38,12 @@ const TABS: EditProfileTab[] = [
 const inputClassName =
   "h-11 w-full rounded-xl border border-(--border-color) bg-(--card-bg) px-3.5 text-sm font-medium text-(--text-primary) shadow-sm outline-none transition placeholder:text-(--text-secondary) hover:border-(--accent-color) focus-visible:border-(--accent-color) focus-visible:ring-2 focus-visible:ring-(--accent-color) focus-visible:ring-offset-2 dark:[color-scheme:dark]";
 
-function Field({
+const Field = ({
   label,
   htmlFor,
   required = false,
   children,
-}: ProfileEditFieldProps) {
+}: ProfileEditFieldProps) => {
   return (
     <div className="min-w-0 space-y-2">
       <label
@@ -56,9 +56,9 @@ function Field({
       {children}
     </div>
   );
-}
+};
 
-export default function EditProfileForm({
+const EditProfileForm = ({
   form,
   activeTab,
   onTabChange,
@@ -67,7 +67,7 @@ export default function EditProfileForm({
   onReset,
   saved,
   saveError,
-}: EditProfileFormProps) {
+}: EditProfileFormProps) => {
   const selectClassName = `${inputClassName} appearance-none pr-10`;
 
   const updateSocialLink = (id: string, patch: Partial<ProfileSocialLink>) => {
@@ -664,4 +664,6 @@ export default function EditProfileForm({
       </form>
     </section>
   );
-}
+};
+
+export default EditProfileForm;

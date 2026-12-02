@@ -13,6 +13,8 @@ interface NavItem {
   href: string;
 }
 
+const user='name'
+
 const navItems: NavItem[] = [
   { label: "Home", href: "/" },
 
@@ -21,9 +23,17 @@ const navItems: NavItem[] = [
     label: "Resources",
     href: "/resources",
   },
+  ...(user
+    ? [
+        {
+          label: "Dashboard",
+          href: "/dashboard",
+        },
+      ]
+    : []),
 ];
 
-export default function Navbar() {
+const Navbar = () => {
   const pathname = usePathname();
   const [activeTab, setActiveTab] = useState<string>("Home");
   const [searchQuery, setSearchQuery] = useState<string>("");
@@ -162,4 +172,6 @@ export default function Navbar() {
       </div>
     </header>
   );
-}
+};
+
+export default Navbar;

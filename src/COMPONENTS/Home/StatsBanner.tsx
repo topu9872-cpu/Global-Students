@@ -127,7 +127,7 @@ const stats: StatItem[] = [
   },
 ];
 
-export default function StatsBanner() {
+const StatsBanner = () => {
   return (
     <section className="relative w-full overflow-hidden bg-[#EEF6FF] py-5 sm:py-6 px-4 sm:px-6 lg:px-8">
       {/* Subtle Ambient Background Wave */}
@@ -176,4 +176,6 @@ export default function StatsBanner() {
       </div>
     </section>
   );
-}
+};
+
+export default StatsBanner;

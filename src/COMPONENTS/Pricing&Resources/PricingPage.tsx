@@ -166,7 +166,7 @@ const STUDENT_AVATARS = [
   "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&h=80&fit=crop&crop=face",
 ];
 
-export default function PricingPageContent() {
+const PricingPageContent = () => {
   const [billingCycle, setBillingCycle] = useState<"monthly" | "yearly">(
     "monthly",
   );
@@ -541,4 +541,6 @@ export default function PricingPageContent() {
       </footer>
     </div>
   );
-}
+};
+
+export default PricingPageContent;

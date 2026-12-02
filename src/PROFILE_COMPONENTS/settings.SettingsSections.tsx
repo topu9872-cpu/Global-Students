@@ -270,12 +270,12 @@ export const ThemePreview = ({ id, accent }: ThemePreviewProps) => (
   </div>
 );
 
-export function GeneralSettingsSection({
+export const GeneralSettingsSection = ({
   settings,
   dark,
   accent,
   onUpdate,
-}: GeneralSettingsSectionProps) {
+}: GeneralSettingsSectionProps) => {
   const fields: GeneralSettingsField[] = [
     {
       key: "language",
@@ -331,4 +331,4 @@ export function GeneralSettingsSection({
       </div>
     </SettingsCard>
   );
-}
+};

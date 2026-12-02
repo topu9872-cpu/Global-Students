@@ -4,6 +4,8 @@ const PricingPage = LazyLoader(
   () => import("@/COMPONENTS/Pricing&Resources/PricingPage"),
 );
 
-export default function Page() {
+const Page = () => {
   return <PricingPage />;
-}
+};
+
+export default Page;

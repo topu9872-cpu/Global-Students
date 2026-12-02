@@ -13,7 +13,7 @@ const studentAvatars = [
   "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=100&q=80",
 ];
 
-export default function HomePage() {
+const HomePage = () => {
   return (
     <main className="relative -top-20 -mb-20 bg-[#EEF6FF] text-[#0B224B] selection:bg-blue-200">
       <section className="relative isolate w-full overflow-hidden bg-[#EEF6FF]">
@@ -106,4 +106,6 @@ export default function HomePage() {
       </section>
     </main>
   );
-}
+};
+
+export default HomePage;

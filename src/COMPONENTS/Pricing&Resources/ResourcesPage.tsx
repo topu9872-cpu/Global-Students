@@ -88,7 +88,7 @@ const FEATURED_RESOURCES: FeaturedResource[] = [
   },
 ];
 
-export default function ResourcesPageContent() {
+const ResourcesPageContent = () => {
   const [resourceQuery, setResourceQuery] = useState("");
   const [email, setEmail] = useState("");
 
@@ -316,4 +316,6 @@ export default function ResourcesPageContent() {
       </section>
     </div>
   );
-}
+};
+
+export default ResourcesPageContent;

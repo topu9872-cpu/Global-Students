@@ -4,6 +4,8 @@ const SecurityPageContent = LazyLoader(
   () => import("@/PROFILE_COMPONENTS/security.SecurityPage"),
 );
 
-export default function Page() {
+const Page = () => {
   return <SecurityPageContent />;
-}
+};
+
+export default Page;

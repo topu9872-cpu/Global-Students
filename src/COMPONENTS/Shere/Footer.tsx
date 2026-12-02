@@ -20,7 +20,7 @@ const supportLinks = [
   { label: "Privacy", href: "/privacy" },
 ];
 
-export default function Footer() {
+const Footer = () => {
   const [email, setEmail] = useState<string>("");
   const [submitted, setSubmitted] = useState<boolean>(false);
 
@@ -247,4 +247,6 @@ export default function Footer() {
       </div>
     </footer>
   );
-}
+};
+
+export default Footer;

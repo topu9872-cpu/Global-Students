@@ -12,7 +12,7 @@ const QUICK_LINKS = [
   { label: "Student Plans", href: "/pricing", icon: Sparkles },
 ];
 
-export default function NotFound() {
+const NotFound = () => {
   return (
     <main className="relative flex min-h-[82vh] w-full items-center justify-center overflow-hidden bg-linear-to-b from-[#EAF2FB] via-[#F5F9FE] to-[#FFFFFF] px-5 py-16 dark:from-[#0B1726] dark:via-[#0F2035] dark:to-[#0B1726]">
       {/* Soft Watercolor Ambient Glows */}
@@ -87,4 +87,6 @@ export default function NotFound() {
       </div>
     </main>
   );
-}
+};
+
+export default NotFound;

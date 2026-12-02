@@ -23,14 +23,14 @@ import {
   getSettingsFieldClass,
 } from "@/PROFILE_COMPONENTS/settings.SettingsSections";
 
-export function SettingsPreferenceSections({
+export const SettingsPreferenceSections = ({
   appearance,
   dark,
   accent,
   onAppearanceChange,
   textScaling,
   onTextScalingChange,
-}: SettingsPreferenceSectionsProps) {
+}: SettingsPreferenceSectionsProps) => {
   const [notifications, setNotifications] = useState({
     push: true,
     email: true,
@@ -467,4 +467,4 @@ export function SettingsPreferenceSections({
       </Card>
     </>
   );
-}
+};

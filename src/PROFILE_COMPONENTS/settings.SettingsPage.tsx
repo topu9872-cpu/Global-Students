@@ -38,7 +38,7 @@ const saveAppearance = (patch: Partial<AppearancePreferences>) => {
   }
 };
 
-export default function SettingsPage() {
+const SettingsPage = () => {
   const [generalSettings, setGeneralSettings] = useState(readGeneralSettings);
   const [appearance, setAppearance] = useState<AppearancePreferences>({
     ...DEFAULT_APPEARANCE,
@@ -218,4 +218,6 @@ export default function SettingsPage() {
       </div>
     </main>
   );
-}
+};
+
+export default SettingsPage;

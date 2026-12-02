@@ -30,11 +30,11 @@ import {
 import LogoutModal from "./profile.LogoutModal";
 import { SOCIAL_PLATFORMS } from "./SocialPlatforms";
 
-function normalizePlatform(value: string) {
+const normalizePlatform = (value: string) => {
   return value.toLowerCase().replace(/[^a-z0-9]/g, "");
-}
+};
 
-function getSocialPlatform(platform: string, url: string) {
+const getSocialPlatform = (platform: string, url: string) => {
   const normalizedPlatform = normalizePlatform(platform);
   const hostname = new URL(url).hostname.toLowerCase().replace(/^www\./, "");
 
@@ -55,9 +55,9 @@ function getSocialPlatform(platform: string, url: string) {
       );
     }),
   );
-}
+};
 
-function getSafeSocialUrl(value: string) {
+const getSafeSocialUrl = (value: string) => {
   if (!value.trim()) return null;
 
   try {
@@ -70,9 +70,9 @@ function getSafeSocialUrl(value: string) {
     console.error("Ignoring an invalid saved social link URL:", error);
   }
   return null;
-}
+};
 
-function createSocialLinkItems(links: ProfileSocialLink[]): SocialLinkItem[] {
+const createSocialLinkItems = (links: ProfileSocialLink[]): SocialLinkItem[] => {
   return links.flatMap((link) => {
     const url = getSafeSocialUrl(link.url);
     if (!url) return [];
@@ -102,7 +102,7 @@ function createSocialLinkItems(links: ProfileSocialLink[]): SocialLinkItem[] {
       },
     ];
   });
-}
+};
 
 const AchievementsCard: React.FC<AchievementsCardProps> = ({
   badges,
@@ -228,7 +228,7 @@ const QuickActionsCard: React.FC<QuickActionsCardProps> = ({ onAction }) => {
   );
 };
 
-export default function ProfileHighlights() {
+const ProfileHighlights = () => {
   const profileSnapshot = useSyncExternalStore(
     subscribeToProfile,
     getProfileSnapshot,
@@ -304,4 +304,6 @@ export default function ProfileHighlights() {
       <QuickActionsCard onAction={handleAction} />
     </div>
   );
-}
+};
+
+export default ProfileHighlights;

@@ -225,7 +225,7 @@ const LearningStatsCard: React.FC<LearningStatsCardProps> = ({
   </div>
 );
 
-export default function ProfileOverview() {
+const ProfileOverview = () => {
   const [selectedMonth, setSelectedMonth] = useState("Aug");
 
   const profile: Profile = {
@@ -271,4 +271,6 @@ export default function ProfileOverview() {
       </div>
     </div>
   );
-}
+};
+
+export default ProfileOverview;

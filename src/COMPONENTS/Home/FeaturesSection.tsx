@@ -431,7 +431,7 @@ const features: FeatureItem[] = [
   },
 ];
 
-export default function FeaturesSection() {
+const FeaturesSection = () => {
   return (
     <section className="relative isolate w-full overflow-hidden bg-[#EEF6FF] py-6 sm:py-8 lg:py-10 text-[#0B224B]">
       {/* Subtle Ambient Blue & Wave Background Accents */}
@@ -519,4 +519,6 @@ export default function FeaturesSection() {
       </div>
     </section>
   );
-}
+};
+
+export default FeaturesSection;

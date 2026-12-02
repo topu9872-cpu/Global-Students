@@ -4,6 +4,8 @@ const SettingsPageContent = LazyLoader(
   () => import("@/PROFILE_COMPONENTS/settings.SettingsPage"),
 );
 
-export default function Page() {
+const Page = () => {
   return <SettingsPageContent />;
-}
+};
+
+export default Page;

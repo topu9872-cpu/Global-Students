@@ -4,6 +4,8 @@ const EditProfilePage = LazyLoader(
   () => import("@/PROFILE_COMPONENTS/profile.EditProfilePage"),
 );
 
-export default function Page() {
+const Page = () => {
   return <EditProfilePage />;
-}
+};
+
+export default Page;

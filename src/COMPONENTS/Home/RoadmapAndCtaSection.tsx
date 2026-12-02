@@ -209,7 +209,7 @@ const roadmapItems: RoadmapItem[] = [
   },
 ];
 
-export default function RoadmapAndCtaSection() {
+const RoadmapAndCtaSection = () => {
   return (
     <section
       id="roadmap"
@@ -397,4 +397,6 @@ export default function RoadmapAndCtaSection() {
       </div>
     </section>
   );
-}
+};
+
+export default RoadmapAndCtaSection;

@@ -4,6 +4,8 @@ const AcademicPageContent = LazyLoader(
   () => import("@/PROFILE_COMPONENTS/academic.AcademicPage"),
 );
 
-export default function Page() {
+const Page = () => {
   return <AcademicPageContent />;
-}
+};
+
+export default Page;

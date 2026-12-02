@@ -16,9 +16,9 @@ const DEFAULTS: AppearanceProviderPreferences = {
   ...DEFAULT_APPEARANCE,
 };
 
-export function AppearanceProvider({
+export const AppearanceProvider = ({
   children,
-}: AppearanceProviderProps) {
+}: AppearanceProviderProps) => {
   const [preferences, setPreferences] =
     useState<AppearanceProviderPreferences>(DEFAULTS);
 
@@ -262,4 +262,4 @@ export function AppearanceProvider({
       />
     </>
   );
-}
+};

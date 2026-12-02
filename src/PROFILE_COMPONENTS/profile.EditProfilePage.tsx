@@ -60,11 +60,11 @@ const DEFAULT_PROFILE: ProfileForm = {
   socialLinks: [],
 };
 
-function isRecord(value: unknown): value is Record<string, unknown> {
+const isRecord = (value: unknown): value is Record<string, unknown> => {
   return typeof value === "object" && value !== null;
-}
+};
 
-function parseProfile(value: string): ProfileForm {
+const parseProfile = (value: string): ProfileForm => {
   if (!value) return DEFAULT_PROFILE;
 
   try {
@@ -110,9 +110,9 @@ function parseProfile(value: string): ProfileForm {
     console.error("Failed to load profile details:", error);
     return DEFAULT_PROFILE;
   }
-}
+};
 
-export default function EditProfilePage() {
+const EditProfilePage = () => {
   const router = useRouter();
   const profileSnapshot = useSyncExternalStore(
     subscribeToProfile,
@@ -125,8 +125,7 @@ export default function EditProfilePage() {
   );
   const [formOverride, setFormOverride] = useState<ProfileForm | null>(null);
   const form = formOverride ?? storedProfile;
-  const [activeTab, setActiveTab] =
-    useState<EditProfileTabId>("personal");
+  const [activeTab, setActiveTab] = useState<EditProfileTabId>("personal");
   const [saved, setSaved] = useState(false);
   const [saveError, setSaveError] = useState("");
   const [photoError, setPhotoError] = useState("");
@@ -257,138 +256,145 @@ export default function EditProfilePage() {
           </div>
         </header>
 
-      
-<div className="grid items-start gap-4 lg:grid-cols-[270px_minmax(0,1fr)] xl:gap-5">
-  <aside className="rounded-2xl border border-(--border-color) bg-(--card-bg) p-4 shadow-sm transition-colors sm:p-5">
-    <div className="flex flex-col items-center rounded-2xl bg-(--background-secondary) px-4 pb-4 pt-5">
-      <div className="relative mb-2">
-        <div className="relative size-36 overflow-hidden rounded-full border-[5px] border-(--accent-color) bg-(--background-secondary) shadow-md">
-          <Image
-            src={form.photo || DEFAULT_AVATAR}
-            alt={`${form.fullName || "Your"} profile photo`}
-            width={144}
-            height={144}
-            unoptimized
-            className="size-full object-cover"
+        <div className="grid items-start gap-4 lg:grid-cols-[270px_minmax(0,1fr)] xl:gap-5">
+          <aside className="rounded-2xl border border-(--border-color) bg-(--card-bg) p-4 shadow-sm transition-colors sm:p-5">
+            <div className="flex flex-col items-center rounded-2xl bg-(--background-secondary) px-4 pb-4 pt-5">
+              <div className="relative mb-2">
+                <div className="relative size-36 overflow-hidden rounded-full border-[5px] border-(--accent-color) bg-(--background-secondary) shadow-md">
+                  <Image
+                    src={form.photo || DEFAULT_AVATAR}
+                    alt={`${form.fullName || "Your"} profile photo`}
+                    width={144}
+                    height={144}
+                    unoptimized
+                    className="size-full object-cover"
+                  />
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => photoInputRef.current?.click()}
+                  aria-label="Choose a profile photo"
+                  className="absolute bottom-0 right-0 flex size-11 items-center justify-center rounded-full border-4 border-(--accent-color) bg-(--accent-color) text-white shadow-md transition hover:scale-105"
+                >
+                  <Camera className="size-5" />
+                </button>
+
+                <input
+                  ref={photoInputRef}
+                  type="file"
+                  accept="image/*"
+                  onChange={handlePhotoChange}
+                  className="sr-only"
+                  aria-label="Upload profile photo"
+                />
+              </div>
+
+              <button
+                type="button"
+                onClick={() => photoInputRef.current?.click()}
+                className="mt-1 text-sm font-semibold text-(--text-primary) underline-offset-4 hover:underline"
+              >
+                Change Photo
+              </button>
+
+              <p className="mt-1 text-xs text-(--text-secondary)">
+                JPG, PNG or WebP (max 2 MB)
+              </p>
+
+              {photoError && (
+                <p
+                  role="alert"
+                  className="mt-2 text-center text-xs text-rose-600"
+                >
+                  {photoError}
+                </p>
+              )}
+            </div>
+
+            <section
+              aria-labelledby="completion-title"
+              className="mt-4 rounded-2xl border border-(--border-color) bg-(--background-secondary) p-3.5"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <h2
+                  id="completion-title"
+                  className="text-sm font-bold text-(--text-primary)"
+                >
+                  Profile Completion
+                </h2>
+                <span className="text-sm font-bold text-(--text-secondary)">
+                  {completion}%
+                </span>
+              </div>
+
+              <div
+                className="mt-2.5 h-2.5 overflow-hidden rounded-full bg-(--border-color)"
+                role="progressbar"
+                aria-label="Profile completion"
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-valuenow={completion}
+              >
+                <div
+                  className="h-full rounded-full bg-(--accent-color) transition-[width]"
+                  style={{ width: `${completion}%` }}
+                />
+              </div>
+
+              <ul className="mt-3 space-y-2 text-xs text-(--text-secondary)">
+                <li className="flex items-center gap-2">
+                  <CheckCircle2 className="size-4 shrink-0 text-(--accent-color)" />
+                  Basic Information
+                </li>
+                <li className="flex items-center gap-2">
+                  <CheckCircle2 className="size-4 shrink-0 text-(--accent-color)" />
+                  Academic Details
+                </li>
+                <li className="flex items-center gap-2">
+                  <CheckCircle2 className="size-4 shrink-0 text-(--accent-color)" />
+                  Profile Picture
+                </li>
+                <li className="flex items-center gap-2">
+                  <MdOutlineCancel className="size-4 shrink-0 text-red-400" />
+                  Social Links
+                </li>
+                <li className="flex items-center gap-2">
+                  <MdOutlineCancel className="size-4 shrink-0 text-red-400" />
+                  About Me
+                </li>
+              </ul>
+            </section>
+
+            <div className="mt-4 flex gap-3 rounded-2xl border border-(--border-color) bg-(--background-secondary) p-3.5">
+              <span className="flex size-9 shrink-0 items-center justify-center rounded-full border border-(--border-color) bg-(--card-bg) text-(--accent-color) shadow-sm">
+                <Lightbulb className="size-5 text-yellow-400" />
+              </span>
+
+              <div>
+                <h2 className="text-sm font-bold text-(--text-primary)">Tip</h2>
+                <p className="mt-1 text-xs leading-relaxed text-(--text-secondary)">
+                  A complete profile helps you get better recommendations and
+                  opportunities.
+                </p>
+              </div>
+            </div>
+          </aside>
+
+          <EditProfileForm
+            form={form}
+            activeTab={activeTab}
+            onTabChange={setActiveTab}
+            onUpdateField={updateField}
+            onSubmit={handleSubmit}
+            onReset={resetChanges}
+            saved={saved}
+            saveError={saveError}
           />
         </div>
-
-        <button
-          type="button"
-          onClick={() => photoInputRef.current?.click()}
-          aria-label="Choose a profile photo"
-          className="absolute bottom-0 right-0 flex size-11 items-center justify-center rounded-full border-4 border-(--accent-color) bg-(--accent-color) text-white shadow-md transition hover:scale-105"
-        >
-          <Camera className="size-5" />
-        </button>
-
-        <input
-          ref={photoInputRef}
-          type="file"
-          accept="image/*"
-          onChange={handlePhotoChange}
-          className="sr-only"
-          aria-label="Upload profile photo"
-        />
-      </div>
-
-      <button
-        type="button"
-        onClick={() => photoInputRef.current?.click()}
-        className="mt-1 text-sm font-semibold text-(--text-primary) underline-offset-4 hover:underline"
-      >
-        Change Photo
-      </button>
-
-      <p className="mt-1 text-xs text-(--text-secondary)">
-        JPG, PNG or WebP (max 2 MB)
-      </p>
-
-      {photoError && (
-        <p role="alert" className="mt-2 text-center text-xs text-rose-600">
-          {photoError}
-        </p>
-      )}
-    </div>
-
-    <section
-      aria-labelledby="completion-title"
-      className="mt-4 rounded-2xl border border-(--border-color) bg-(--background-secondary) p-3.5"
-    >
-      <div className="flex items-center justify-between gap-2">
-        <h2 id="completion-title" className="text-sm font-bold text-(--text-primary)">
-          Profile Completion
-        </h2>
-        <span className="text-sm font-bold text-(--text-secondary)">
-          {completion}%
-        </span>
-      </div>
-
-      <div
-        className="mt-2.5 h-2.5 overflow-hidden rounded-full bg-(--border-color)"
-        role="progressbar"
-        aria-label="Profile completion"
-        aria-valuemin={0}
-        aria-valuemax={100}
-        aria-valuenow={completion}
-      >
-        <div
-          className="h-full rounded-full bg-(--accent-color) transition-[width]"
-          style={{ width: `${completion}%` }}
-        />
-      </div>
-
-      <ul className="mt-3 space-y-2 text-xs text-(--text-secondary)">
-        <li className="flex items-center gap-2">
-          <CheckCircle2 className="size-4 shrink-0 text-(--accent-color)" />
-          Basic Information
-        </li>
-        <li className="flex items-center gap-2">
-          <CheckCircle2 className="size-4 shrink-0 text-(--accent-color)" />
-          Academic Details
-        </li>
-        <li className="flex items-center gap-2">
-          <CheckCircle2 className="size-4 shrink-0 text-(--accent-color)" />
-          Profile Picture
-        </li>
-        <li className="flex items-center gap-2">
-          <MdOutlineCancel className="size-4 shrink-0 text-red-400" />
-          Social Links
-        </li>
-        <li className="flex items-center gap-2">
-          <MdOutlineCancel  className="size-4 shrink-0 text-red-400" />
-          About Me
-        </li>
-      </ul>
-    </section>
-
-    <div className="mt-4 flex gap-3 rounded-2xl border border-(--border-color) bg-(--background-secondary) p-3.5">
-      <span className="flex size-9 shrink-0 items-center justify-center rounded-full border border-(--border-color) bg-(--card-bg) text-(--accent-color) shadow-sm">
-        <Lightbulb className="size-5 text-yellow-400" />
-      </span>
-
-      <div>
-        <h2 className="text-sm font-bold text-(--text-primary)">Tip</h2>
-        <p className="mt-1 text-xs leading-relaxed text-(--text-secondary)">
-          A complete profile helps you get better recommendations and opportunities.
-        </p>
-      </div>
-    </div>
-  </aside>
-
-  <EditProfileForm
-    form={form}
-    activeTab={activeTab}
-    onTabChange={setActiveTab}
-    onUpdateField={updateField}
-    onSubmit={handleSubmit}
-    onReset={resetChanges}
-    saved={saved}
-    saveError={saveError}
-  />
-</div>
-
       </div>
     </main>
   );
-}
+};
+
+export default EditProfilePage;

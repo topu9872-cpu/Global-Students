@@ -5,7 +5,7 @@ import StatsBanner from "@/COMPONENTS/Home/StatsBanner";
 import WhyChooseSection from "@/COMPONENTS/Home/WhyChooseSection";
 
 
-export default function Home() {
+const Home = () => {
   return (
   <>
   <HomePage/>
@@ -15,4 +15,6 @@ export default function Home() {
   <RoadmapAndCtaSection/>
   </>
   );
-}
+};
+
+export default Home;

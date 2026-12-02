@@ -55,7 +55,7 @@ const testimonials: TestimonialItem[] = [
   },
 ];
 
-export default function WhyChooseSection() {
+const WhyChooseSection = () => {
   const [activeIndex, setActiveIndex] = useState<number>(0);
   const [videoPlaying, setVideoPlaying] = useState<boolean>(false);
 
@@ -305,4 +305,6 @@ export default function WhyChooseSection() {
       </div>
     </section>
   );
-}
+};
+
+export default WhyChooseSection;

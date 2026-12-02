@@ -3,26 +3,26 @@ import type { ProfileSocialLink } from "@/PROFILE_COMPONENTS/Profile_Types/Profi
 export const PROFILE_STORAGE_KEY = "global-students:profile:v1";
 export const PROFILE_UPDATED_EVENT = "global-students:profile-change";
 
-export function getProfileSnapshot() {
+export const getProfileSnapshot = () => {
   return localStorage.getItem(PROFILE_STORAGE_KEY) ?? "";
-}
+};
 
-export function subscribeToProfile(onStoreChange: () => void) {
+export const subscribeToProfile = (onStoreChange: () => void) => {
   window.addEventListener("storage", onStoreChange);
   window.addEventListener(PROFILE_UPDATED_EVENT, onStoreChange);
   return () => {
     window.removeEventListener("storage", onStoreChange);
     window.removeEventListener(PROFILE_UPDATED_EVENT, onStoreChange);
   };
-}
+};
 
-function isRecord(value: unknown): value is Record<string, unknown> {
+const isRecord = (value: unknown): value is Record<string, unknown> => {
   return typeof value === "object" && value !== null;
-}
+};
 
-export function parseProfileSocialLinks(
+export const parseProfileSocialLinks = (
   profile: Record<string, unknown>,
-): ProfileSocialLink[] {
+): ProfileSocialLink[] => {
   if (!Array.isArray(profile.socialLinks)) {
     const legacyLinks = [
       ["website", "Website"],
@@ -60,11 +60,11 @@ export function parseProfileSocialLinks(
       },
     ];
   });
-}
+};
 
-export function parseStoredProfileSocialLinks(
+export const parseStoredProfileSocialLinks = (
   snapshot: string,
-): ProfileSocialLink[] {
+): ProfileSocialLink[] => {
   if (!snapshot) return [];
 
   try {
@@ -78,4 +78,4 @@ export function parseStoredProfileSocialLinks(
     console.error("Failed to load profile social links:", error);
     return [];
   }
-}
+};
