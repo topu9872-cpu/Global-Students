@@ -124,7 +124,7 @@ const ResetPasswordPage = () => {
 
         {/* Right Side: Reset Password UI (Full width on mobile, 6 cols on desktop) */}
         <div className="col-span-1 md:col-span-6 flex items-center justify-center p-5 sm:p-8">
-          <div className="w-full max-w-[390px]">
+          <div className="w-full max-w-98">
             {/* Mobile-only Header */}
             <div className="flex md:hidden flex-col items-center text-center mb-4">
               <div className="flex items-center gap-2 text-[#0B3558] mb-1">
