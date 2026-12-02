@@ -5,7 +5,8 @@ import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { Search, Bell, Menu, X } from "lucide-react";
+import { Search, Menu, X } from "lucide-react";
+import NotificationsDropdown from "./NotificationsDropdown";
 import Global_Cap from "./Global_Cap";
 
 interface NavItem {
@@ -14,7 +15,7 @@ interface NavItem {
 }
 
 export const user = {
-  name: "name",
+  name: "Mehedi hasan",
   image:
     "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80",
     email:'exaple@gmail.com'
@@ -138,13 +139,10 @@ const Navbar = () => {
             </form>
 
             <div className="hidden items-center gap-4 xl:flex">
-              <button
-                type="button"
-                aria-label="Notifications"
-                className="relative p-2 text-[#0B224B] hover:bg-white/40 rounded-full transition-colors"
-              >
-                <Bell className="w-5 h-5 fill-[#0B224B] text-[#0B224B]" />
-              </button>
+              <NotificationsDropdown
+                triggerClassName="relative p-2 text-[#0B224B] transition-colors hover:bg-white/40"
+                iconClassName="h-5 w-5 fill-[#0B224B] text-[#0B224B]"
+              />
 
               {/* User Profile Avatar */}
               <button

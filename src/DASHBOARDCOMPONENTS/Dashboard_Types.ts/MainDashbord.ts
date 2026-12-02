@@ -43,7 +43,7 @@ export interface AIStudyAssistantProps {
 }
 
 export interface TopBarProps {
-  onOpenMobileSidebar: () => void;
+  onOpenMobileSidebar?: () => void;
 }
 
 export type StoredStudyTimer = {

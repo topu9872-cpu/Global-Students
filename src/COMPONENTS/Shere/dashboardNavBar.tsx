@@ -3,18 +3,17 @@
 import { user } from "@/COMPONENTS/Shere/Navbar";
 import {
   Search,
-  Bell,
   ChevronDown,
   Menu,
   UserRound,
   Settings,
-  LogOut,
 } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import type { TopBarProps } from "./Dashboard_Types.ts/MainDashbord";
+import NotificationsDropdown from "@/COMPONENTS/Shere/NotificationsDropdown";
+import type { TopBarProps } from "@/DASHBOARDCOMPONENTS/Dashboard_Types.ts/MainDashbord";
 
-export default function TopBar({ onOpenMobileSidebar }: TopBarProps) {
+export default function dashboardNavBar({ onOpenMobileSidebar }: TopBarProps) {
   const [isProfileOpen, setIsProfileOpen] = useState(false);
   const profileRef = useRef<HTMLDivElement>(null);
 
@@ -58,14 +57,16 @@ export default function TopBar({ onOpenMobileSidebar }: TopBarProps) {
     <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-4 border-b border-(--border-color) bg-(--page-bg)/95 px-4 backdrop-blur-md sm:px-6">
       {/* Left Actions */}
       <div className="flex w-full min-w-0 max-w-md flex-1 items-center gap-2 sm:gap-3">
-        <button
-          type="button"
-          onClick={onOpenMobileSidebar}
-          className="rounded-xl border border-(--border-color) bg-(--card-bg) p-2 text-(--text-primary) hover:bg-(--accent-soft) lg:hidden"
-          aria-label="Open menu"
-        >
-          <Menu className="h-5 w-5" />
-        </button>
+        {onOpenMobileSidebar && (
+          <button
+            type="button"
+            onClick={onOpenMobileSidebar}
+            className="rounded-xl border border-(--border-color) bg-(--card-bg) p-2 text-(--text-primary) hover:bg-(--accent-soft) lg:hidden"
+            aria-label="Open menu"
+          >
+            <Menu className="h-5 w-5" />
+          </button>
+        )}
 
         <div className="relative w-full min-w-0">
           <Search className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-(--text-secondary)" />
@@ -79,16 +80,7 @@ export default function TopBar({ onOpenMobileSidebar }: TopBarProps) {
 
       {/* Right Actions */}
       <div className="flex shrink-0 items-center gap-2 sm:gap-3">
-        <button
-          type="button"
-          aria-label="Notifications"
-          className="relative shrink-0 rounded-full border border-(--border-color) bg-(--card-bg) p-2.5 text-(--text-primary) transition-colors hover:bg-(--accent-soft)"
-        >
-          <Bell className="h-4 w-4" />
-          <span className="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full bg-(--accent-color) text-[10px] font-bold text-white">
-            3
-          </span>
-        </button>
+        <NotificationsDropdown />
 
         {/* Profile Dropdown */}
         <div className="relative" ref={profileRef}>
