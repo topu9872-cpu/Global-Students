@@ -13,10 +13,11 @@ interface NavItem {
   href: string;
 }
 
-const user = {
+export const user = {
   name: "name",
   image:
     "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80",
+    email:'exaple@gmail.com'
 };
 
 const navItems: NavItem[] = [

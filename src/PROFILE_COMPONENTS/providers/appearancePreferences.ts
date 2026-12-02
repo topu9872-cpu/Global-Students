@@ -6,14 +6,14 @@ export const APPEARANCE_KEY = "global-students-appearance";
 
 
 export const ACCENTS = [
-  {
-    id: "teal",
-    hex: "#0F766E",
-    lightHex: "#0F766E",
-    darkHex: "#57958C",
-    lightSoft: "#CCFBF1",
-    darkSoft: "#172B29",
-  },
+{
+  id: "sky",
+  hex: "#0284C7",
+  lightHex: "#0284C7",
+  darkHex: "#38BDF8",
+  lightSoft: "#E0F2FE",
+  darkSoft: "#082F49",
+},
   {
     id: "blue",
     hex: "#1456F5",

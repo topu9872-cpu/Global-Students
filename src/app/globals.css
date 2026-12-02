@@ -6,7 +6,7 @@
 
 :root {
   --stat-courses: #2563eb;
-  --stat-learning: #0d9488;
+  --stat-learning: var(--accent-color);
   --stat-achievements: #ca8a04;
 
   --cover-brightness: 0.8;
@@ -17,14 +17,14 @@
   --text-secondary: #546488;
   --border-color: #e2e8f0;
 
-  /* Default Teal Accent */
-  --accent-color: #0F766E;
-  --accent-soft: #CCFBF1;
+  /* Default Sky Accent */
+  --accent-color: #0284C7;
+  --accent-soft: #E0F2FE;
 }
 
 .dark {
   --stat-courses: #93c5fd;
-  --stat-learning: #5eead4;
+  --stat-learning: var(--accent-color);
   --stat-achievements: #fcd34d;
 
   --cover-brightness: 0.45;
@@ -35,8 +35,7 @@
   --text-secondary: #94A3B8;
   --border-color: #263449;
 
-  /* Dark Teal Accent */
-  --accent-color: #2DD4BF;
-  --accent-soft: #134E4A;
+  /* Dark Sky Accent */
+  --accent-color: #38BDF8;
+  --accent-soft: #082F49;
 }
-

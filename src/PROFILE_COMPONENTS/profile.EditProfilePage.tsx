@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import { useRouter } from "next/navigation";
 import {
   useMemo,
   useRef,
@@ -11,7 +10,6 @@ import {
   type FormEvent,
 } from "react";
 import {
-  ArrowLeft,
   Camera,
   CheckCircle2,
   Lightbulb,
@@ -31,6 +29,7 @@ import {
   subscribeToProfile,
 } from "@/PROFILE_COMPONENTS/ProfileStorage";
 import { MdOutlineCancel } from "react-icons/md";
+import OneByOneBack from "./profile.One_by_one_back";
 
 const DEFAULT_AVATAR =
   "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=300&auto=format&fit=crop&q=80";
@@ -112,7 +111,7 @@ const parseProfile = (value: string): ProfileForm => {
 };
 
 const EditProfilePage = () => {
-  const router = useRouter();
+  
   const profileSnapshot = useSyncExternalStore(
     subscribeToProfile,
     getProfileSnapshot,
@@ -225,13 +224,7 @@ const EditProfilePage = () => {
       <div className="mx-auto max-w-7xl">
         <header className="mb-6 flex flex-col gap-4 sm:mb-7 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-3.5">
-            <div
-              onClick={() => router.back()}
-              aria-label="Back to profile"
-              className="flex size-11 shrink-0 items-center justify-center rounded-full border border-(--border-color) bg-(--card-bg) text-(--text-secondary) shadow-sm transition hover:-translate-x-0.5 hover:text-(--accent-color)"
-            >
-              <ArrowLeft className="size-5" />
-            </div>
+           <OneByOneBack/>
             <div
               className="flex size-12 shrink-0 items-center justify-center rounded-2xl text-white shadow-md"
               style={{ backgroundColor: "var(--accent-color)" }}

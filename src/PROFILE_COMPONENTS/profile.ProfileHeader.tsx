@@ -16,6 +16,7 @@ import { FaPencil, FaShield } from "react-icons/fa6";
 import { IoSettingsSharp } from "react-icons/io5";
 import { MdAccessTimeFilled } from "react-icons/md";
 import type { ProfileHeaderProps } from "@/PROFILE_COMPONENTS/Profile_Types/ProfilePage";
+import OneByOneBack from "@/PROFILE_COMPONENTS/profile.One_by_one_back";
 
 export const heaserStats = [
   {
@@ -121,6 +122,10 @@ const ProfileHeader = ({
           <div className="relative z-30 flex w-full flex-col gap-4 px-4 py-5 sm:gap-6 sm:px-8 sm:py-7 md:flex-row md:items-center md:justify-between">
             {/* Profile Identity */}
             <div className="flex min-w-0 items-center gap-3.5 sm:gap-5">
+              <div className="relative sm:-left-5 md:-left-8  shrink-0 -top-20">
+                <OneByOneBack />
+              </div>
+
               <div className="relative shrink-0">
                 <div className="relative h-18 w-18 overflow-hidden rounded-full border-4 border-(--card-bg) bg-(--page-bg) shadow-lg sm:h-28 sm:w-28">
                   <Image
@@ -160,12 +165,12 @@ const ProfileHeader = ({
                   <span className="truncate">Dream Big, Study Global</span>
                 </div>
 
-                <section className="grid grid-cols-3 gap-1.5 sm:gap-4">
+                <section className="grid grid-cols-1 gap-2 lg:grid-cols-3 lg:gap-4">
                   {heaserStats.map(
                     ({ label, value, icon: Icon, iconStyle }) => (
                       <div
                         key={label}
-                        className="flex min-w-0 flex-col items-center gap-1 rounded-lg px-1 py-2 text-center sm:flex-row sm:gap-3 sm:rounded-xl sm:px-4 sm:py-3 sm:text-left"
+                        className="flex min-w-0 items-center gap-3 rounded-lg px-3 py-2 text-left sm:gap-3 sm:rounded-xl sm:px-4 sm:py-3"
                         style={{
                           backgroundColor:
                             "color-mix(in srgb, var(--accent-color) 10%, transparent)",
@@ -175,16 +180,16 @@ const ProfileHeader = ({
                         }}
                       >
                         <div
-                          className={`flex size-7 shrink-0 items-center justify-center rounded-md sm:size-10 sm:rounded-xl ${iconStyle}`}
+                          className={`flex size-8 shrink-0 items-center justify-center rounded-lg sm:size-10 sm:rounded-xl ${iconStyle}`}
                         >
-                          <Icon className="text-sm sm:text-lg" />
+                          <Icon className="text-base sm:text-lg" />
                         </div>
 
                         <div className="min-w-0">
-                          <h3 className="text-sm font-semibold leading-tight sm:text-xl">
+                          <h3 className="text-base font-semibold leading-tight sm:text-xl">
                             {value}
                           </h3>
-                          <p className="truncate text-[9px] leading-tight sm:text-xs">
+                          <p className="truncate text-xs leading-tight sm:text-xs">
                             {label}
                           </p>
                         </div>

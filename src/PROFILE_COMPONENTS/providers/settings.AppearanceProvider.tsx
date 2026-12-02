@@ -202,6 +202,7 @@ export const AppearanceProvider = ({
     // Dynamic accent colors
     root.style.setProperty("--accent-color", accentColor);
     root.style.setProperty("--accent-soft", accentSoft);
+    root.style.setProperty("--stat-learning", accentColor);
 
     // Theme class
     root.classList.toggle("dark", dark);

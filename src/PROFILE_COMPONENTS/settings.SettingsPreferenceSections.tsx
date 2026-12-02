@@ -113,10 +113,7 @@ export const SettingsPreferenceSections = ({
                     <div className="flex items-center justify-between">
                       <span className="text-xs font-semibold">{label}</span>
                       {active && (
-                        <Check
-                          className="h-4 w-4"
-                          style={{ color: accent }}
-                        />
+                        <Check className="h-4 w-4" style={{ color: accent }} />
                       )}
                     </div>
                   </button>
@@ -132,9 +129,11 @@ export const SettingsPreferenceSections = ({
                 Personalize buttons, highlights and active elements
               </p>
             </div>
+
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
               {ACCENTS.map((color) => {
                 const selected = appearance.accentId === color.id;
+
                 return (
                   <button
                     key={color.id}
@@ -142,7 +141,7 @@ export const SettingsPreferenceSections = ({
                     onClick={() => onAppearanceChange({ accentId: color.id })}
                     aria-label={`${color.id} accent color`}
                     aria-pressed={selected}
-                    className={`flex w-full min-w-0 items-center gap-2 rounded-xl border p-2 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--accent-color) sm:gap-2.5 sm:p-2.5 ${
+                    className={`flex w-full min-w-0 items-center gap-2 rounded-xl border p-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--accent-color) sm:gap-2.5 sm:p-2.5 ${
                       selected
                         ? dark
                           ? "bg-slate-800"
@@ -151,7 +150,9 @@ export const SettingsPreferenceSections = ({
                           ? "border-slate-700 hover:bg-slate-800"
                           : "border-slate-200 hover:bg-slate-50"
                     }`}
-                    style={selected ? { borderColor: accent } : undefined}
+                    style={{
+                      borderColor: selected ? accent : undefined,
+                    }}
                   >
                     <span
                       className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full"
@@ -159,6 +160,7 @@ export const SettingsPreferenceSections = ({
                     >
                       {selected && <Check className="h-3 w-3 text-white" />}
                     </span>
+
                     <span className="min-w-0 truncate text-xs font-medium capitalize">
                       {color.id}
                     </span>
@@ -179,9 +181,7 @@ export const SettingsPreferenceSections = ({
               <SettingsDropdown
                 label="Font Size"
                 value={appearance.fontSize}
-                onChange={(fontSize) =>
-                  onAppearanceChange({ fontSize })
-                }
+                onChange={(fontSize) => onAppearanceChange({ fontSize })}
                 options={["Small", "Normal", "Large"].map((size) => ({
                   value: size,
                   label: size,
@@ -288,10 +288,7 @@ export const SettingsPreferenceSections = ({
 
       <Card
         icon={
-          <Bell
-            className="h-6 w-6"
-            style={{ color: accent, fill: accent }}
-          />
+          <Bell className="h-6 w-6" style={{ color: accent, fill: accent }} />
         }
         title="Notifications"
         desc="Choose what notifications you want"

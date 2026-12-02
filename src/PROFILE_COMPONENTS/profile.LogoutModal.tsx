@@ -40,7 +40,7 @@ const LogoutModal = ({ isOpen, onClose }: LogoutModalProps) => {
         <div className="mt-5 flex items-center gap-2 rounded-xl bg-slate-50 p-3 dark:bg-slate-800/70">
           <ShieldCheck
             size={18}
-            className="shrink-0 text-teal-600 dark:text-teal-400"
+            className="shrink-0 text-(--accent-color)"
           />
           <span className="text-xs text-slate-600 dark:text-slate-300">
             Your account and personal data will remain safe.
