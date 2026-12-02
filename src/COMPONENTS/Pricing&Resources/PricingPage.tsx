@@ -269,7 +269,7 @@ export default function PricingPageContent() {
 
               {/* Headline with Hand-Drawn Gold Underline */}
               <h1 className="text-4xl sm:text-5xl lg:text-[34px] font-extrabold text-[#112A3E] leading-[1.08] tracking-tight">
-                Invest in Your
+                Invest in Your <br/>
                 <span className="relative inline-block">
                   Education Journey
                   {/* Decorative gold brush stroke */}

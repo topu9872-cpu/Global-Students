@@ -1,4 +1,3 @@
-
 "use client";
 
 import { LogOut, X, ShieldCheck } from "lucide-react";
@@ -8,16 +7,12 @@ interface LogoutModalProps {
   onClose: () => void;
 }
 
-export default function LogoutModal({
-  isOpen,
-  onClose,
-}: LogoutModalProps) {
+export default function LogoutModal({ isOpen, onClose }: LogoutModalProps) {
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/50 p-4 backdrop-blur-sm">
-      <div className="relative w-full max-w-[400px] rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl dark:border-slate-800 dark:bg-slate-900">
-
+    <div className="fixed inset-0 z-500 flex items-center justify-center bg-slate-950/50 p-4 backdrop-blur-sm">
+      <div className="relative w-full max-w-100 rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl dark:border-slate-800 dark:bg-slate-900">
         {/* Close Button */}
         <button
           onClick={onClose}
@@ -37,8 +32,8 @@ export default function LogoutModal({
         </h2>
 
         <p className="mt-2 text-sm leading-6 text-slate-500 dark:text-slate-400">
-          Are you sure you want to log out of your Global Students account?
-          You will need to sign in again to access your account.
+          Are you sure you want to log out of your Global Students account? You
+          will need to sign in again to access your account.
         </p>
 
         {/* Security Note */}
@@ -61,9 +56,7 @@ export default function LogoutModal({
             Cancel
           </button>
 
-          <button
-            className="flex-1 rounded-xl bg-red-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-red-700"
-          >
+          <button className="flex-1 rounded-xl bg-red-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-red-700">
             Yes, Logout
           </button>
         </div>

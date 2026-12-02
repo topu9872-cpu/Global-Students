@@ -1,24 +1,42 @@
+
 @import "tailwindcss";
 
+@import "flag-icons/css/flag-icons.min.css";
 
 
 :root {
   --stat-courses: #2563eb;
   --stat-learning: #0d9488;
   --stat-achievements: #ca8a04;
-    --cover-brightness: 0.8;
+
+  --cover-brightness: 0.8;
+
   --page-bg: #EEF3FC;
   --card-bg: #F7FAFF;
   --text-primary: #0B1536;
   --text-secondary: #546488;
   --border-color: #e2e8f0;
-  --accent-color: #1456F5;
+
+  /* Default Teal Accent */
+  --accent-color: #0F766E;
+  --accent-soft: #CCFBF1;
 }
 
 .dark {
   --stat-courses: #93c5fd;
   --stat-learning: #5eead4;
   --stat-achievements: #fcd34d;
+
   --cover-brightness: 0.45;
+
+  --page-bg: #0B1220;
+  --card-bg: #111C2E;
+  --text-primary: #F1F5F9;
+  --text-secondary: #94A3B8;
+  --border-color: #263449;
+
+  /* Dark Teal Accent */
+  --accent-color: #2DD4BF;
+  --accent-soft: #134E4A;
 }
 

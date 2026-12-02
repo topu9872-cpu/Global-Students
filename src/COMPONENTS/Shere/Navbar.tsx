@@ -6,6 +6,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Search, Bell, Menu, X } from "lucide-react";
+import Global_Cap from "./Global_Cap";
 
 interface NavItem {
   label: string;
@@ -50,34 +51,8 @@ export default function Navbar() {
           className="flex items-center gap-3 shrink-0 group"
         >
           {/* Custom Graduation Cap SVG matching the logo */}
-          <svg
-            width="42"
-            height="36"
-            viewBox="0 0 48 40"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            className="transition-transform duration-200 group-hover:scale-105"
-          >
-            {/* Cap Top */}
-            <path d="M24 3L2 14L24 25L46 14L24 3Z" fill="#0B224B" />
-            {/* Cap Base */}
-            <path
-              d="M11 20.5V29.5C11 32.5 16.8 36 24 36C31.2 36 37 32.5 37 29.5V20.5L24 27L11 20.5Z"
-              fill="#102C5E"
-            />
-            {/* Center Gold Button */}
-            <circle cx="24" cy="14" r="2" fill="#FBBF24" />
-            {/* Tassel String */}
-            <path
-              d="M24 14L41 19.5V28"
-              stroke="#F59E0B"
-              strokeWidth="2"
-              strokeLinecap="round"
-            />
-            {/* Tassel End */}
-            <circle cx="41" cy="29.5" r="2.5" fill="#FBBF24" />
-          </svg>
-
+          
+       <Global_Cap/>
           <div className="flex flex-col leading-[1.08] font-bold text-[#0B224B] text-[19px] tracking-tight">
             <span>Global</span>
             <span>Students</span>

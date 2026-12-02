@@ -23,9 +23,9 @@ export default function HomePage() {
 
         {/* HERO CONTENT */}
         <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 pt-20 lg:pt-24 ">
-          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+          <div className="relative grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
             {/* LEFT CONTENT */}
-            <div className="min-w-0 space-y-5 sm:space-y-6 text-center sm:text-left lg:col-span-6 flex flex-col items-center sm:items-start">
+            <div className="min-w-0 space-y-5 sm:space-y-6 text-center sm:text-left flex flex-col items-center sm:items-start lg:col-span-6">
               {/* Pill Badge */}
               <div className="inline-flex items-center gap-2 rounded-full bg-[#26416E] px-4 py-1.5 text-xs font-medium text-white shadow-sm sm:text-sm">
                 <Sparkles className="h-3.5 w-3.5 shrink-0 text-amber-300 fill-amber-300" />
@@ -43,6 +43,14 @@ export default function HomePage() {
                 Everything you need to learn, grow, and succeed as a global
                 student — all in one place.
               </p>
+
+              <div className="w-full xl:hidden">
+                <FloatingCallout
+                  dream="Dream Big.."
+                  focus="Study Global..!"
+                  compact
+                />
+              </div>
 
               {/* CTA Buttons */}
               <div className="flex w-full sm:w-auto flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
@@ -87,8 +95,11 @@ export default function HomePage() {
                 </div>
               </div>
             </div>
-            <div className="min-h-30 lg:min-h-95 text-nowrap">
-              <FloatingCallout dream="Dream Big.." focus="Study Global..!" />
+            <div className="pointer-events-none absolute -top-5 left-[42%] hidden w-104 -rotate-15 xl:block">
+              <FloatingCallout
+                dream="Dream Big.."
+                focus="Study Global..!"
+              />
             </div>
           </div>
         </div>

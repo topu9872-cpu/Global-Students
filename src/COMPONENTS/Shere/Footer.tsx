@@ -4,6 +4,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
+import Global_Cap from "./Global_Cap";
 
 const quickLinks = [
   { label: "Home", href: "/" },
@@ -69,29 +70,7 @@ export default function Footer() {
           {/* Column 1: Brand Logo, Tagline & Social Icons */}
           <div className="lg:col-span-4 space-y-4">
             <Link href="/" className="inline-flex items-center gap-3 group">
-              <svg
-                width="44"
-                height="38"
-                viewBox="0 0 48 40"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                className="transition-transform duration-200 group-hover:scale-105"
-              >
-                <path d="M24 3L2 14L24 25L46 14L24 3Z" fill="#0B224B" />
-                <path
-                  d="M11 20.5V29.5C11 32.5 16.8 36 24 36C31.2 36 37 32.5 37 29.5V20.5L24 27L11 20.5Z"
-                  fill="#102C5E"
-                />
-                <circle cx="24" cy="14" r="2" fill="#FBBF24" />
-                <path
-                  d="M24 14L41 19.5V28"
-                  stroke="#F59E0B"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                />
-                <circle cx="41" cy="29.5" r="2.5" fill="#FBBF24" />
-              </svg>
-
+           <Global_Cap/>
               <div className="flex flex-col leading-[1.08] font-bold text-[#0B224B] text-[21px] tracking-tight">
                 <span>Global</span>
                 <span>Students</span>
