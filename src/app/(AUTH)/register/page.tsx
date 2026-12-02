@@ -25,6 +25,7 @@ import { FcGoogle } from "react-icons/fc";
 import FloatingCallout from "@/COMPONENTS/Shere/FloatingCallout";
 import Global_Cap from "@/COMPONENTS/Shere/Global_Cap";
 import { COUNTRIES, getCountryNames } from "@/COMPONENTS/UI/CountryCodeSelect";
+import { FaApple } from "react-icons/fa";
 
 type Role = "student" | "educator" | "institution";
 
@@ -416,7 +417,7 @@ export default function SignUpPage() {
             </div>
 
             {/* Social Auth Buttons */}
-            <div className="grid grid-cols-3 gap-2">
+            <div className="grid grid-cols-4 gap-2">
               <button
                 type="button"
                 onClick={() => console.log("Google OAuth")}
@@ -448,6 +449,15 @@ export default function SignUpPage() {
                 </svg>
                 <span>Microsoft</span>
               </button>
+
+              <button
+                type="button"
+                onClick={() => console.log("Apple OAuth")}
+                className="h-9 rounded-lg border border-[#D5E1EC] bg-white hover:bg-[#F7FAFC] flex items-center justify-center gap-1.5 text-xs font-medium text-[#1E293B] transition cursor-pointer"
+              >
+                <FaApple className="w-5 h-5" />
+                Apple
+              </button>
             </div>
 
             {/* Footer Link */}
@@ -457,7 +467,7 @@ export default function SignUpPage() {
                 href="/login"
                 className="text-[#1D63DC] hover:underline font-semibold"
               >
-               Login
+                Login
               </Link>
             </p>
           </div>

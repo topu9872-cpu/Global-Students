@@ -18,7 +18,7 @@ import FloatingCallout from "@/COMPONENTS/Shere/FloatingCallout";
 import Global_Cap from "@/COMPONENTS/Shere/Global_Cap";
 import Background_Image from "@/COMPONENTS/Shere/Background_Image";
 import { MdTrackChanges } from "react-icons/md";
-import { FaRegPaperPlane } from "react-icons/fa";
+import { FaApple, FaRegPaperPlane } from "react-icons/fa";
 
 export default function LoginPage() {
   const [email, setEmail] = useState("");
@@ -57,7 +57,32 @@ export default function LoginPage() {
                   Students
                 </span>
               </div>
+              <div className="flex justify-center max-h-6 mx-w-6 mb-10">
+                <svg
+                  width="220"
+                  height="100"
+                  viewBox="0 0 220 100"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  {/* Sweeping Dotted Flight Path with Loop */}
+                  <path
+                    d="M8 28C48 66 96 76 116 58C128 47 114 33 102 43C90 53 114 78 164 40"
+                    stroke="#7BA7D9"
+                    strokeWidth="2.2"
+                    strokeLinecap="round"
+                    strokeDasharray="1.5 6.5"
+                  />
 
+                  {/* Paper Plane */}
+                  <g transform="translate(152, 8) ">
+                    <path d="M44 8L4 23L19 28L44 8Z" fill="#0B3B60" />
+                    <path d="M44 8L24 31L36 39L44 8Z" fill="#082D4A" />
+                    <path d="M44 8L19 28L24 31L44 8Z" fill="#165382" />
+                    <path d="M19 28L20 37L24 31L19 28Z" fill="#062138" />
+                  </g>
+                </svg>
+              </div>
               <div className="mt-4 space-y-1.5 lg:mt-7">
                 <h2 className="text-xl font-extrabold leading-tight tracking-tight sm:text-2xl lg:text-3xl">
                   Welcome Back!
@@ -240,14 +265,14 @@ export default function LoginPage() {
             </div>
 
             {/* Social Auth Buttons */}
-            <div className="grid grid-cols-3 gap-2">
+            <div className="grid grid-cols-4 gap-2">
               <button
                 type="button"
                 onClick={() => console.log("Google OAuth")}
                 className="h-9 rounded-lg border border-[#D5E1EC] bg-white hover:bg-[#F7FAFC] flex items-center justify-center gap-1.5 text-xs font-medium text-[#1E293B] transition cursor-pointer"
               >
                 <FcGoogle className="w-5 h-5" />
-                <span>Google</span>
+                Google
               </button>
 
               <button
@@ -271,6 +296,15 @@ export default function LoginPage() {
                   <rect x="11" y="11" width="9" height="9" fill="#ffb900" />
                 </svg>
                 <span>Microsoft</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => console.log("Apple OAuth")}
+                className="h-9 rounded-lg border border-[#D5E1EC] bg-white hover:bg-[#F7FAFC] flex items-center justify-center gap-1.5 text-xs font-medium text-[#1E293B] transition cursor-pointer"
+              >
+                <FaApple className="w-5 h-5" />
+                Apple
               </button>
             </div>
             {/* Top Register Link */}
