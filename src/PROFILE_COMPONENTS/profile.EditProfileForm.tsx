@@ -27,6 +27,25 @@ import type {
   ProfileEditFieldProps,
 } from "@/PROFILE_COMPONENTS/Profile_Types/EditProfilePage";
 import type { ProfileSocialLink } from "@/PROFILE_COMPONENTS/Profile_Types/ProfilePage";
+import {
+  COUNTRIES,
+  getCountryNames,
+  getServerCountryNames,
+  subscribeToCountryNames,
+} from "@/COMPONENTS/UI/CountryCodeSelect";
+import { parsePhoneNumberFromString } from "libphonenumber-js";
+import { useState, useSyncExternalStore } from "react";
+
+const getPhoneCountry = (phone: string) => {
+  const parsedCountry = parsePhoneNumberFromString(phone)?.country;
+  const normalizedPhone = phone.replace(/\s/g, "");
+  return (
+    COUNTRIES.find(({ country }) => country === parsedCountry) ??
+    COUNTRIES.find(({ code }) => normalizedPhone.startsWith(code)) ??
+    COUNTRIES.find(({ country }) => country === "BD") ??
+    COUNTRIES[0]
+  );
+};
 
 const TABS: EditProfileTab[] = [
   { id: "personal", label: "Personal Info", Icon: UserRound },
@@ -57,7 +76,6 @@ const Field = ({
     </div>
   );
 };
-
 const EditProfileForm = ({
   form,
   activeTab,
@@ -69,6 +87,22 @@ const EditProfileForm = ({
   saveError,
 }: EditProfileFormProps) => {
   const selectClassName = `${inputClassName} appearance-none pr-10`;
+  const countryNames = useSyncExternalStore(
+    subscribeToCountryNames,
+    getCountryNames,
+    getServerCountryNames,
+  );
+  const countryNameMap = getCountryNames();
+  const selectedCountry = COUNTRIES.find(
+    ({ country }) =>
+      country === form.country || countryNameMap[country] === form.country,
+  );
+  const [phoneCountry, setPhoneCountry] = useState(() =>
+    getPhoneCountry(form.phone),
+  );
+  const phoneInputValue = form.phone.trimStart().startsWith(phoneCountry.code)
+    ? form.phone.trimStart().slice(phoneCountry.code.length).trimStart()
+    : form.phone;
 
   const updateSocialLink = (id: string, patch: Partial<ProfileSocialLink>) => {
     onUpdateField(
@@ -191,17 +225,56 @@ const EditProfileForm = ({
                 </div>
               </Field>
               <Field label="Phone Number" htmlFor="phone" required>
-                <input
-                  id="phone"
-                  type="tel"
-                  className={inputClassName}
-                  autoComplete="tel"
-                  value={form.phone}
-                  onChange={(event) =>
-                    onUpdateField("phone", event.target.value)
-                  }
-                  required
-                />
+                <div className="flex h-11 min-w-0 overflow-hidden rounded-xl border border-(--border-color) bg-(--card-bg) shadow-sm transition focus-within:border-(--accent-color) focus-within:ring-2 focus-within:ring-(--accent-color) focus-within:ring-offset-2">
+                  <div className="relative flex min-w-0 shrink-0 items-center gap-1.5 border-r border-(--border-color) px-2.5">
+                    <span
+                      className={`fi fi-${phoneCountry.country.toLowerCase()} shrink-0`}
+                      aria-hidden="true"
+                    />
+                    <select
+                      aria-label="Phone country code"
+                      value={phoneCountry.country}
+                      onChange={(event) => {
+                        const selected = COUNTRIES.find(
+                          ({ country }) => country === event.target.value,
+                        );
+                        if (!selected) return;
+
+                        setPhoneCountry(selected);
+                        onUpdateField(
+                          "phone",
+                          [selected.code, phoneInputValue]
+                            .filter(Boolean)
+                            .join(" "),
+                        );
+                      }}
+                      className="max-w-40 cursor-pointer pl-6 appearance-none bg-transparent pr-4 text-xs font-medium text-(--text-primary) outline-none sm:text-sm "
+                    >
+                      {COUNTRIES.map(({ country, code }) => (
+                        <option key={country} value={country}>
+                          {countryNames[country] || country} ({code})
+                        </option>
+                      ))}
+                    </select>
+                    <ChevronDown className="pointer-events-none absolute right-1 size-3 text-(--text-secondary)" />
+                  </div>
+                  <input
+                    id="phone"
+                    type="tel"
+                    className="h-full min-w-0 flex-1 bg-transparent px-3  text-sm font-medium text-(--text-primary) outline-none placeholder:text-(--text-secondary)"
+                    autoComplete="tel-national"
+                    value={phoneInputValue}
+                    onChange={(event) =>
+                      onUpdateField(
+                        "phone",
+                        [phoneCountry.code, event.target.value]
+                          .filter(Boolean)
+                          .join(" "),
+                      )
+                    }
+                    required
+                  />
+                </div>
               </Field>
               <Field label="Date of Birth" htmlFor="dateOfBirth" required>
                 <input
@@ -216,28 +289,54 @@ const EditProfileForm = ({
                 />
               </Field>
               <Field label="Country" htmlFor="country" required>
-                <div className="relative">
-                  <Globe2 className="pointer-events-none absolute left-3.5 top-1/2 size-4.25 -translate-y-1/2 text-(--accent-color)" />
+                <div
+                  className={`${inputClassName} relative flex items-center gap-2.5 pr-10 focus-within:border-(--accent-color) focus-within:ring-2 focus-within:ring-(--accent-color) focus-within:ring-offset-2`}
+                >
+                  {selectedCountry ? (
+                    <span
+                      className={`fi fi-${selectedCountry.country.toLowerCase()} shrink-0`}
+                      aria-hidden="true"
+                    />
+                  ) : (
+                    <Globe2 className="size-4 shrink-0 text-(--accent-color)" />
+                  )}
                   <select
                     id="country"
-                    className={`${selectClassName} pl-10`}
-                    value={form.country}
-                    onChange={(event) =>
-                      onUpdateField("country", event.target.value)
-                    }
+                    className="h-full min-w-0 flex-1 appearance-none cursor-pointer bg-(--bg-primary) pl-6 text-sm font-medium text-(--text-primary) outline-none"
+                    value={selectedCountry?.country ?? ""}
+                    onChange={(event) => {
+                      const selected = COUNTRIES.find(
+                        ({ country }) => country === event.target.value,
+                      );
+
+                      if (selected) {
+                        onUpdateField(
+                          "country",
+                          countryNameMap[selected.country] || selected.country,
+                        );
+                      }
+                    }}
                     required
                   >
-                    <option>Bangladesh</option>
-                    <option>India</option>
-                    <option>Pakistan</option>
-                    <option>Nepal</option>
-                    <option>Sri Lanka</option>
-                    <option>United States</option>
-                    <option>United Kingdom</option>
-                    <option>Canada</option>
-                    <option>Australia</option>
+                    <option
+                      value=""
+                      disabled
+                      className="bg-white text-gray-900"
+                    >
+                      Select country
+                    </option>
+
+                    {COUNTRIES.map(({ country }) => (
+                      <option
+                        key={country}
+                        value={country}
+                        className="bg-white text-gray-900"
+                      >
+                        {countryNames[country] || country}
+                      </option>
+                    ))}
                   </select>
-                  <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 size-4 -translate-y-1/2 text-(--text-secondary)" />
+                  <ChevronDown className="pointer-events-none  absolute right-3.5 top-1/2 size-4 -translate-y-1/2 text-(--text-secondary)" />
                 </div>
               </Field>
               <Field label="City" htmlFor="city" required>
@@ -334,8 +433,10 @@ const EditProfileForm = ({
                     <option value="middle_school">Middle School</option>
                     <option value="high_school">High School</option>
                     <option value="associate_degree">Associate Degree</option>
-                    <option value="bachelors_degree">Bachelor's Degree</option>
-                    <option value="masters_degree">Master's Degree</option>
+                    <option value="bachelors_degree">
+                      Bachelor&apos;s Degree
+                    </option>
+                    <option value="masters_degree">Master&apos;s Degree</option>
                     <option value="doctoral_degree">Doctoral Degree</option>
                     <option value="other">Other</option>
                   </select>
@@ -641,7 +742,10 @@ const EditProfileForm = ({
               </span>
             )}
             {saveError && (
-              <span role="alert" className="text-sm font-medium text-rose-700 dark:text-rose-400">
+              <span
+                role="alert"
+                className="text-sm font-medium text-rose-700 dark:text-rose-400"
+              >
                 {saveError}
               </span>
             )}

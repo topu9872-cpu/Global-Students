@@ -1,53 +1,51 @@
 
 "use client";
 
-import { useEffect, useState } from "react";
-import type {
-  AppearanceProviderPreferences,
-  AppearanceProviderProps,
-} from "@/PROFILE_COMPONENTS/Profile_Types/AppearanceProvider";
+import { useEffect, useState, useSyncExternalStore } from "react";
+import type { AppearanceProviderProps } from "@/PROFILE_COMPONENTS/Profile_Types/AppearanceProvider";
 import {
   ACCENTS,
   APPEARANCE_KEY,
   DEFAULT_APPEARANCE,
+  normalizeAppearancePreferences,
+  readAppearancePreferences,
 } from "@/PROFILE_COMPONENTS/providers/appearancePreferences";
 
-const DEFAULTS: AppearanceProviderPreferences = {
-  ...DEFAULT_APPEARANCE,
+const subscribeToHydration = () => () => {};
+const getClientSnapshot = () => true;
+const getServerSnapshot = () => false;
+
+export const useHydrated = () =>
+  useSyncExternalStore(
+    subscribeToHydration,
+    getClientSnapshot,
+    getServerSnapshot,
+  );
+
+const isWithinEyeSchedule = (time: string, start: string, end: string) => {
+  if (start === end) return true;
+  return start < end
+    ? time >= start && time < end
+    : time >= start || time < end;
+};
+
+const getInitialPreferences = () => {
+  try {
+    return readAppearancePreferences();
+  } catch (error) {
+    console.error("Failed to load appearance preferences:", error);
+    return normalizeAppearancePreferences(DEFAULT_APPEARANCE);
+  }
 };
 
 export const AppearanceProvider = ({
   children,
 }: AppearanceProviderProps) => {
-  const [preferences, setPreferences] =
-    useState<AppearanceProviderPreferences>(DEFAULTS);
+  const [preferences, setPreferences] = useState(getInitialPreferences);
 
-  const [loaded, setLoaded] = useState(false);
+  const loaded = useHydrated();
   const [systemDark, setSystemDark] = useState(false);
   const [currentTime, setCurrentTime] = useState("");
-
-  // Load saved preferences
-  useEffect(() => {
-    try {
-      const saved = localStorage.getItem(APPEARANCE_KEY);
-
-      if (saved) {
-        const data = JSON.parse(saved);
-
-        setPreferences({
-          ...DEFAULTS,
-          ...data,
-          accentId: ACCENTS.some((a) => a.id === data.accentId)
-            ? data.accentId
-            : DEFAULTS.accentId,
-        });
-      }
-    } catch {
-      localStorage.removeItem(APPEARANCE_KEY);
-    }
-
-    setLoaded(true);
-  }, []);
 
   // Save preferences
   useEffect(() => {
@@ -63,12 +61,14 @@ export const AppearanceProvider = ({
   useEffect(() => {
     const syncPreferences = (event: Event) => {
       const customEvent =
-        event as CustomEvent<Partial<AppearanceProviderPreferences>>;
+        event as CustomEvent<Record<string, unknown>>;
 
-      setPreferences((current) => ({
-        ...current,
-        ...customEvent.detail,
-      }));
+      setPreferences((current) =>
+        normalizeAppearancePreferences({
+          ...current,
+          ...customEvent.detail,
+        }),
+      );
     };
 
     const syncStorage = (event: StorageEvent) => {
@@ -77,12 +77,13 @@ export const AppearanceProvider = ({
       }
 
       try {
-        const data = JSON.parse(event.newValue);
-
-        setPreferences((current) => ({
-          ...current,
-          ...data,
-        }));
+        const data: unknown = JSON.parse(event.newValue);
+        setPreferences((current) =>
+          normalizeAppearancePreferences({
+            ...current,
+            ...(typeof data === "object" && data !== null ? data : {}),
+          }),
+        );
       } catch {
         // Ignore invalid saved preferences
       }
@@ -159,16 +160,12 @@ export const AppearanceProvider = ({
   const scheduled =
     preferences.eyeSchedule &&
     currentTime &&
-    (preferences.eyeStart === preferences.eyeEnd
-      ? true
-      : preferences.eyeStart < preferences.eyeEnd
-        ? currentTime >= preferences.eyeStart &&
-          currentTime < preferences.eyeEnd
-        : currentTime >= preferences.eyeStart ||
-          currentTime < preferences.eyeEnd);
-
-  const eyeActive =
-    preferences.eyeProtection || Boolean(scheduled);
+    isWithinEyeSchedule(
+      currentTime,
+      preferences.eyeStart,
+      preferences.eyeEnd,
+    );
+  const eyeActive = preferences.eyeProtection || Boolean(scheduled);
 
   // Apply settings globally
   useEffect(() => {
@@ -258,7 +255,7 @@ export const AppearanceProvider = ({
       <div
         id="appearance-controller"
         hidden
-        data-preferences={JSON.stringify(preferences)}
+        data-preferences={loaded ? JSON.stringify(preferences) : undefined}
       />
     </>
   );

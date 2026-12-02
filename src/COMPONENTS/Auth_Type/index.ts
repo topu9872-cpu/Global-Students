@@ -3,7 +3,6 @@ import type { ClipboardEvent, FormEvent, KeyboardEvent } from "react";
 export type AuthFormSubmitHandler = (
   event: FormEvent<HTMLFormElement>,
 ) => void;
-export type CountryNames = Record<string, string>;
 export type OtpDigits = string[];
 export type OtpInputChangeHandler = (index: number, value: string) => void;
 export type OtpInputKeyDownHandler = (

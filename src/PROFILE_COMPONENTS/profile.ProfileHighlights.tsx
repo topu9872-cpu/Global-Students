@@ -34,6 +34,14 @@ const normalizePlatform = (value: string) => {
   return value.toLowerCase().replace(/[^a-z0-9]/g, "");
 };
 
+const matchesPlatformAlias = (platform: string, alias: string) => {
+  const normalizedAlias = normalizePlatform(alias);
+  return (
+    platform === normalizedAlias ||
+    (normalizedAlias.length > 1 && platform.includes(normalizedAlias))
+  );
+};
+
 const getSocialPlatform = (platform: string, url: string) => {
   const normalizedPlatform = normalizePlatform(platform);
   const hostname = new URL(url).hostname.toLowerCase().replace(/^www\./, "");
@@ -46,14 +54,7 @@ const getSocialPlatform = (platform: string, url: string) => {
   if (domainPlatform) return domainPlatform;
 
   return SOCIAL_PLATFORMS.find(({ aliases }) =>
-    aliases.some((alias) => {
-      const normalizedAlias = normalizePlatform(alias);
-      return (
-        normalizedPlatform === normalizedAlias ||
-        (normalizedAlias.length > 1 &&
-          normalizedPlatform.includes(normalizedAlias))
-      );
-    }),
+    aliases.some((alias) => matchesPlatformAlias(normalizedPlatform, alias)),
   );
 };
 

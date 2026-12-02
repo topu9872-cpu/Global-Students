@@ -5,7 +5,10 @@ import {
   ACCENTS,
   APPEARANCE_KEY,
   DEFAULT_APPEARANCE,
+  normalizeAppearancePreferences,
+  readAppearancePreferences,
 } from "@/PROFILE_COMPONENTS/providers/appearancePreferences";
+import { useHydrated } from "@/PROFILE_COMPONENTS/providers/settings.AppearanceProvider";
 import { Info } from "lucide-react";
 import { IoSettingsSharp } from "react-icons/io5";
 import {
@@ -21,16 +24,28 @@ import {
 } from "@/PROFILE_COMPONENTS/settings.SettingsSections";
 import { SettingsPreferenceSections } from "@/PROFILE_COMPONENTS/settings.SettingsPreferenceSections";
 
-const saveAppearance = (patch: Partial<AppearancePreferences>) => {
-  try {
-    const saved = localStorage.getItem(APPEARANCE_KEY);
-    const current = saved ? JSON.parse(saved) : {};
-    const updated = { ...current, ...patch };
+const TEXT_SCALE_CLASSES: Record<string, string> = {
+  "90%": "text-[92%]",
+  Normal: "text-base",
+  "110%": "text-[106%]",
+  "125%": "text-[114%]",
+};
 
-    localStorage.setItem(APPEARANCE_KEY, JSON.stringify(updated));
+const getInitialAppearance = (): AppearancePreferences => {
+  try {
+    return readAppearancePreferences();
+  } catch (error) {
+    console.error("Failed to load appearance preferences:", error);
+    return normalizeAppearancePreferences(DEFAULT_APPEARANCE);
+  }
+};
+
+const saveAppearance = (preferences: AppearancePreferences) => {
+  try {
+    localStorage.setItem(APPEARANCE_KEY, JSON.stringify(preferences));
     window.dispatchEvent(
       new CustomEvent("global-students:appearance-change", {
-        detail: updated,
+        detail: preferences,
       }),
     );
   } catch (error) {
@@ -40,50 +55,19 @@ const saveAppearance = (patch: Partial<AppearancePreferences>) => {
 
 const SettingsPage = () => {
   const [generalSettings, setGeneralSettings] = useState(readGeneralSettings);
-  const [appearance, setAppearance] = useState<AppearancePreferences>({
-    ...DEFAULT_APPEARANCE,
-  });
-  const [systemDark, setSystemDark] = useState(false);
-  const [preferencesLoaded, setPreferencesLoaded] = useState(false);
+  const [appearance, setAppearance] = useState(getInitialAppearance);
+  const [systemDark, setSystemDark] = useState(
+    () =>
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-color-scheme: dark)").matches,
+  );
+  const preferencesLoaded = useHydrated();
   const [textScaling, setTextScaling] = useState("Normal");
 
   const updateAppearance = (patch: Partial<AppearancePreferences>) =>
     setAppearance((current) => ({ ...current, ...patch }));
   const updateGeneralSetting = (key: keyof GeneralSettings, value: string) =>
     setGeneralSettings((current) => ({ ...current, [key]: value }));
-
-  useEffect(() => {
-    try {
-      const saved = localStorage.getItem(APPEARANCE_KEY);
-      if (saved) {
-        const data = JSON.parse(saved);
-        setAppearance({
-          themeMode: ["light", "dark", "system"].includes(data.themeMode)
-            ? data.themeMode
-            : DEFAULT_APPEARANCE.themeMode,
-          accentId: ACCENTS.some((accent) => accent.id === data.accentId)
-            ? data.accentId
-            : DEFAULT_APPEARANCE.accentId,
-          fontSize: ["Small", "Normal", "Large"].includes(data.fontSize)
-            ? data.fontSize
-            : DEFAULT_APPEARANCE.fontSize,
-          eyeProtection:
-            data.eyeProtection ?? DEFAULT_APPEARANCE.eyeProtection,
-          eyeWarmth:
-            typeof data.eyeWarmth === "number"
-              ? Math.min(100, Math.max(0, data.eyeWarmth))
-              : DEFAULT_APPEARANCE.eyeWarmth,
-          eyeSchedule: data.eyeSchedule ?? DEFAULT_APPEARANCE.eyeSchedule,
-          eyeStart: data.eyeStart ?? DEFAULT_APPEARANCE.eyeStart,
-          eyeEnd: data.eyeEnd ?? DEFAULT_APPEARANCE.eyeEnd,
-        });
-      }
-    } catch (error) {
-      console.error("Failed to load appearance preferences:", error);
-    } finally {
-      setPreferencesLoaded(true);
-    }
-  }, []);
 
   useEffect(() => {
     if (preferencesLoaded) saveAppearance(appearance);
@@ -110,7 +94,6 @@ const SettingsPage = () => {
     const handleChange = (event: MediaQueryListEvent) =>
       setSystemDark(event.matches);
 
-    setSystemDark(mediaQuery.matches);
     mediaQuery.addEventListener("change", handleChange);
     return () => mediaQuery.removeEventListener("change", handleChange);
   }, []);
@@ -121,14 +104,7 @@ const SettingsPage = () => {
   const selectedAccent =
     ACCENTS.find((item) => item.id === appearance.accentId) ?? ACCENTS[1];
   const accent = dark ? selectedAccent.darkHex : selectedAccent.lightHex;
-  const textScale =
-    textScaling === "90%"
-      ? "text-[92%]"
-      : textScaling === "110%"
-        ? "text-[106%]"
-        : textScaling === "125%"
-          ? "text-[114%]"
-          : "text-base";
+  const textScale = TEXT_SCALE_CLASSES[textScaling] ?? "text-base";
 
   if (!preferencesLoaded) {
     return (

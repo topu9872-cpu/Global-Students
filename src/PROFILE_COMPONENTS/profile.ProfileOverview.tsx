@@ -25,18 +25,16 @@ import type {
   CustomTooltipProps,
   LearningStatsCardProps,
   Profile,
-  Stats,
 } from "@/PROFILE_COMPONENTS/Profile_Types/ProfilePage";
 import { heaserStats } from "./profile.ProfileHeader";
 import { AiFillFire } from "react-icons/ai";
 
 const CustomChartTooltip: React.FC<CustomTooltipProps> = ({ active, payload }) => {
-  if (!active || !payload || payload.length === 0) {
-    return null;
-  }
+  const firstPoint = payload?.[0];
+  if (!active || !firstPoint) return null;
 
-  const point = payload[0]?.payload;
-  const hours = payload[0]?.value ?? point?.hours ?? 0;
+  const { payload: point, value } = firstPoint;
+  const hours = value ?? point?.hours ?? 0;
 
   return (
     <div className="whitespace-nowrap rounded-lg border border-(--border-color) bg-(--card-bg) px-2.5 py-1.5 text-xs text-(--text-primary) shadow-md">
@@ -98,7 +96,6 @@ const AboutMeCard: React.FC<AboutMeCardProps> = ({ profile }) => (
 );
 
 const LearningStatsCard: React.FC<LearningStatsCardProps> = ({
-  stats,
   chartData,
   onSelectMonth,
   onViewDetails,
@@ -236,13 +233,6 @@ const ProfileOverview = () => {
     interests: "AI, Programming, Scholarships",
   };
 
-  const stats: Stats = {
-    totalCourses: 12,
-    learningHours: "48.5h",
-    certificates: 3,
-    dayStreak: 7,
-  };
-
   const chartData: ChartPoint[] = [
     { month: "Jun", hours: 16, label: "June" },
     { month: "Jul", hours: 29, label: "July" },
@@ -263,7 +253,6 @@ const ProfileOverview = () => {
       </div>
       <div className="lg:col-span-7">
         <LearningStatsCard
-          stats={stats}
           chartData={chartData}
           onSelectMonth={setSelectedMonth}
           onViewDetails={() => handleAction("view-details")}

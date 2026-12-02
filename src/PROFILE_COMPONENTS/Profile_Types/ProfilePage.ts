@@ -27,13 +27,6 @@ export interface Profile {
   interests: string;
 }
 
-export interface Stats {
-  totalCourses: number;
-  learningHours: string;
-  certificates: number;
-  dayStreak: number;
-}
-
 export interface ChartPoint {
   month: string;
   hours: number;
@@ -53,7 +46,6 @@ export interface AboutMeCardProps {
 }
 
 export interface LearningStatsCardProps {
-  stats: Stats;
   chartData: ChartPoint[];
   onSelectMonth: (month: string) => void;
   onViewDetails: () => void;

@@ -20,17 +20,14 @@ import {
   UsersRound,
 } from "lucide-react";
 import FormLeftSide from "@/COMPONENTS/UI/FormLeftSide";
-import { COUNTRIES, getCountryNames } from "@/COMPONENTS/UI/CountryCodeSelect";
-import type {
-  AuthFormSubmitHandler,
-  CountryNames,
-  Role,
-} from "@/COMPONENTS/Auth_Type";
+import {
+  COUNTRIES,
+  getCountryNames,
+  getServerCountryNames,
+  subscribeToCountryNames,
+} from "@/COMPONENTS/UI/CountryCodeSelect";
+import type { AuthFormSubmitHandler, Role } from "@/COMPONENTS/Auth_Type";
 import SocialAuthButtons from "@/COMPONENTS/Auth/SocialAuthButtons";
-
-const EMPTY_COUNTRY_NAMES: CountryNames = {};
-const subscribeToCountryNames = () => () => {};
-const getServerCountryNames = () => EMPTY_COUNTRY_NAMES;
 
 const SignUpPage = () => {
   const [role, setRole] = useState<Role>("student");
@@ -88,7 +85,9 @@ const SignUpPage = () => {
                 <>
                   <div className="flex items-center gap-1 text-[#0B3558]">
                     <UsersRound className="h-4 w-4 shrink-0" />
-                    <span className="text-sm font-extrabold sm:text-base">1M+</span>
+                    <span className="text-sm font-extrabold sm:text-base">
+                      1M+
+                    </span>
                   </div>
                   <span className="text-[10px] font-medium leading-tight text-[#35516D] sm:text-xs">
                     Students
@@ -102,7 +101,9 @@ const SignUpPage = () => {
                 <>
                   <div className="flex items-center gap-1 text-[#0B3558]">
                     <Globe2 className="h-4 w-4 shrink-0" />
-                    <span className="text-sm font-extrabold sm:text-base">120+</span>
+                    <span className="text-sm font-extrabold sm:text-base">
+                      120+
+                    </span>
                   </div>
                   <span className="text-[10px] font-medium leading-tight text-[#35516D] sm:text-xs">
                     Countries
@@ -116,7 +117,9 @@ const SignUpPage = () => {
                 <>
                   <div className="flex items-center gap-1 text-[#0B3558]">
                     <Star className="h-4 w-4 shrink-0 fill-[#E6B538] text-[#E6B538]" />
-                    <span className="text-sm font-extrabold sm:text-base">4.8/5</span>
+                    <span className="text-sm font-extrabold sm:text-base">
+                      4.8/5
+                    </span>
                   </div>
                   <span className="text-[10px] font-medium leading-tight text-[#35516D] sm:text-xs">
                     User Rating

@@ -14,7 +14,6 @@ import {
   ArrowLeft,
   Camera,
   CheckCircle2,
-  Circle,
   Lightbulb,
   UserRound,
 } from "lucide-react";

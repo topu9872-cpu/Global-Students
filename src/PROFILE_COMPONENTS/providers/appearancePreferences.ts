@@ -1,3 +1,6 @@
+import type { AppearanceProviderPreferences } from "@/PROFILE_COMPONENTS/Profile_Types/AppearanceProvider";
+import type { ThemeMode } from "@/PROFILE_COMPONENTS/Profile_Types/SettingsPage";
+
 export const APPEARANCE_KEY = "global-students-appearance";
 
 
@@ -65,3 +68,61 @@ export const DEFAULT_APPEARANCE = {
   eyeStart: "20:00",
   eyeEnd: "07:00",
 } as const;
+
+const isThemeMode = (value: unknown): value is ThemeMode =>
+  value === "light" || value === "dark" || value === "system";
+
+const isFontSize = (
+  value: unknown,
+): value is AppearanceProviderPreferences["fontSize"] =>
+  value === "Small" || value === "Normal" || value === "Large";
+
+export const normalizeAppearancePreferences = (
+  value: unknown,
+): AppearanceProviderPreferences => {
+  const data =
+    typeof value === "object" && value !== null
+      ? (value as Record<string, unknown>)
+      : {};
+
+  return {
+    themeMode: isThemeMode(data.themeMode)
+      ? data.themeMode
+      : DEFAULT_APPEARANCE.themeMode,
+    accentId:
+      ACCENTS.find(({ id }) => id === data.accentId)?.id ??
+      DEFAULT_APPEARANCE.accentId,
+    fontSize: isFontSize(data.fontSize)
+      ? data.fontSize
+      : DEFAULT_APPEARANCE.fontSize,
+    eyeProtection:
+      typeof data.eyeProtection === "boolean"
+        ? data.eyeProtection
+        : DEFAULT_APPEARANCE.eyeProtection,
+    eyeWarmth:
+      typeof data.eyeWarmth === "number" && Number.isFinite(data.eyeWarmth)
+        ? Math.min(100, Math.max(0, data.eyeWarmth))
+        : DEFAULT_APPEARANCE.eyeWarmth,
+    eyeSchedule:
+      typeof data.eyeSchedule === "boolean"
+        ? data.eyeSchedule
+        : DEFAULT_APPEARANCE.eyeSchedule,
+    eyeStart:
+      typeof data.eyeStart === "string"
+        ? data.eyeStart
+        : DEFAULT_APPEARANCE.eyeStart,
+    eyeEnd:
+      typeof data.eyeEnd === "string" ? data.eyeEnd : DEFAULT_APPEARANCE.eyeEnd,
+  };
+};
+
+export const readAppearancePreferences = (): AppearanceProviderPreferences => {
+  if (typeof window === "undefined") {
+    return normalizeAppearancePreferences(DEFAULT_APPEARANCE);
+  }
+
+  const saved = localStorage.getItem(APPEARANCE_KEY);
+  return normalizeAppearancePreferences(
+    saved ? JSON.parse(saved) : DEFAULT_APPEARANCE,
+  );
+};
