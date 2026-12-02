@@ -454,10 +454,10 @@ export default function SignUpPage() {
             <p className="text-center text-xs text-[#33495E] mt-4">
               Already have an account?{" "}
               <Link
-                href="/signin"
+                href="/login"
                 className="text-[#1D63DC] hover:underline font-semibold"
               >
-                Sign In
+               Login
               </Link>
             </p>
           </div>
