@@ -106,7 +106,7 @@ export default function DashboardCalendar() {
 
   return (
     <>
-      <div className="bg-(--card-bg) rounded-2xl p-4 border border-(--border-color) shadow-2xs flex flex-col justify-between">
+      <div className="bg-(--card-bg) h-48 min-h-48 rounded-2xl p-4 border border-(--border-color) shadow-2xs flex flex-col justify-between">
         <div className="flex items-center justify-between">
           <div className="flex min-w-0 items-center gap-2">
             <CalendarIcon className="w-4 h-4 text-(--accent-color)" />
@@ -244,16 +244,14 @@ export default function DashboardCalendar() {
             </div>
 
             <div className="grid grid-cols-7 gap-1 text-center">
-              {["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map(
-                (day) => (
-                  <span
-                    key={day}
-                    className="py-2 text-xs font-medium text-(--text-secondary)"
-                  >
-                    {day}
-                  </span>
-                ),
-              )}
+              {["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((day) => (
+                <span
+                  key={day}
+                  className="py-2 text-xs font-medium text-(--text-secondary)"
+                >
+                  {day}
+                </span>
+              ))}
               {calendarDays.map((day, index) => {
                 if (day === null) {
                   return <span key={`empty-${index}`} aria-hidden="true" />;

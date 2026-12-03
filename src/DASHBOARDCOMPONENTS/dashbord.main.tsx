@@ -1,13 +1,12 @@
 "use client";
 
 import React, { useState } from "react";
-import { ArrowRight } from "lucide-react";
 import type {
   ChatMessage,
   ChatSession,
 } from "./Dashboard_Types.ts/MainDashbord";
 import Sidebar from "./dashboard.Sidebar";
-import DashboardNavBar from "@/COMPONENTS/Shere/dashboardNavBar";
+import { useDashboardSidebar } from "./Dashboard_Sidebar_Context";
 import AIStudyAssistant from "./dashbord.AIStudyAssistant";
 import StatsColumn from "./dashboard.StatsColumn";
 import BottomWidgets from "./dashboard.BottomWidgets";
@@ -37,7 +36,7 @@ const initialMessages: ChatMessage[] = [
 
 const DashboardMain = () => {
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
-  const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
+  const { isMobileSidebarOpen, setIsMobileSidebarOpen } = useDashboardSidebar();
 
   const [sessions, setSessions] = useState<ChatSession[]>(initialSessions);
   const [pinnedSessionIds, setPinnedSessionIds] = useState<string[]>([]);
@@ -114,7 +113,7 @@ const DashboardMain = () => {
   };
 
   return (
-    <div className="min-h-screen bg-(--page-bg) flex text-(--text-primary)">
+    <div className="min-h-[calc(100vh-4rem)] bg-(--page-bg) flex text-(--text-primary)">
       {/* Left Gemini/ChatGPT Style Sidebar */}
       <Sidebar
         isCollapsed={isSidebarCollapsed}
@@ -136,12 +135,9 @@ const DashboardMain = () => {
 
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col min-w-0">
-        <DashboardNavBar
-          onOpenMobileSidebar={() => setIsMobileSidebarOpen(true)}
-        />
-        <main className="mx-auto w-full min-w-0 flex-1 space-y-5 p-3 sm:p-4 lg:p-6">
+        <main className="mx-auto w-full min-w-0 flex-1 space-y-5">
           {/* Hero Welcome Banner (Without Header Student Image) */}
-          <section className="relative overflow-hidden px-6  sm:px-8  "></section>
+          <section className="relative overflow-hidden  sm:px-8  "></section>
 
           {/* Middle Section: AI Study Assistant + Right Stats Column */}
           <section className="grid min-w-0 grid-cols-1 items-stretch gap-5 xl:grid-cols-12">

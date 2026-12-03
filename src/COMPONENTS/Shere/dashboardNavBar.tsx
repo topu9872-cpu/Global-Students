@@ -1,21 +1,25 @@
 "use client";
 
 import { user } from "@/COMPONENTS/Shere/Navbar";
-import {
-  Search,
-  ChevronDown,
-  Menu,
-  UserRound,
-  Settings,
-} from "lucide-react";
+import { Search, ChevronDown, Menu, UserRound, Settings } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import NotificationsDropdown from "@/COMPONENTS/Shere/NotificationsDropdown";
 import type { TopBarProps } from "@/DASHBOARDCOMPONENTS/Dashboard_Types.ts/MainDashbord";
+import { BiSolidDashboard } from "react-icons/bi";
+import { usePathname } from "next/navigation";
+import { useOptionalDashboardSidebar } from "@/DASHBOARDCOMPONENTS/Dashboard_Sidebar_Context";
 
 export default function dashboardNavBar({ onOpenMobileSidebar }: TopBarProps) {
   const [isProfileOpen, setIsProfileOpen] = useState(false);
   const profileRef = useRef<HTMLDivElement>(null);
+  const pathname = usePathname();
+  const dashboardSidebar = useOptionalDashboardSidebar();
+  const openMobileSidebar =
+    onOpenMobileSidebar ??
+    (pathname === "/dashboard" && dashboardSidebar
+      ? () => dashboardSidebar.setIsMobileSidebarOpen(true)
+      : undefined);
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -47,6 +51,11 @@ export default function dashboardNavBar({ onOpenMobileSidebar }: TopBarProps) {
       href: "/profile",
     },
     {
+      label: "Dashboard",
+      icon: BiSolidDashboard,
+      href: "/dashboard",
+    },
+    {
       label: "Settings",
       icon: Settings,
       href: "/settings",
@@ -57,10 +66,10 @@ export default function dashboardNavBar({ onOpenMobileSidebar }: TopBarProps) {
     <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-4 border-b border-(--border-color) bg-(--page-bg)/95 px-4 backdrop-blur-md sm:px-6">
       {/* Left Actions */}
       <div className="flex w-full min-w-0 max-w-md flex-1 items-center gap-2 sm:gap-3">
-        {onOpenMobileSidebar && (
+        {openMobileSidebar && (
           <button
             type="button"
-            onClick={onOpenMobileSidebar}
+            onClick={openMobileSidebar}
             className="rounded-xl border border-(--border-color) bg-(--card-bg) p-2 text-(--text-primary) hover:bg-(--accent-soft) lg:hidden"
             aria-label="Open menu"
           >

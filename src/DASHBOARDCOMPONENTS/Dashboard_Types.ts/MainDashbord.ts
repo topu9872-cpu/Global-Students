@@ -1,3 +1,5 @@
+import type { LucideIcon } from "lucide-react";
+
 export interface ChatMessage {
   id: string;
   role: "assistant" | "user";
@@ -17,7 +19,8 @@ export interface StatMetric {
   value: string;
   trend: string;
   trendPositive?: boolean;
-  iconName: "courses" | "hours" | "certificates" | "community" | "library";
+  icon: LucideIcon;
+  href: string;
   accentColor: string;
 }
 

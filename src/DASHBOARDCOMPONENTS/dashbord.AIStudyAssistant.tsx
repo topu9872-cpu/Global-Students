@@ -42,7 +42,7 @@ export default function AIStudyAssistant({
   return (
     <div className="flex h-full min-h-110 w-full min-w-0 flex-col justify-between rounded-3xl border border-(--border-color) bg-(--accent-soft)  shadow-xs sm:min-h-120 md:p-4 xl:w-auto">
       {isVoiceMode ? (
-        <section className="flex min-h-110 min-w-0 flex-1 flex-col rounded-2xl border border-(--border-color) bg-(--card-bg)  backdrop-blur-xs ">
+        <section className="flex min-h-110 min-w-0 flex-1 flex-col rounded-2xl border border-(--border-color) bg-(--card-bg)  backdrop-blur-xs p-4">
           <div className="flex items-start justify-between gap-4">
             <div>
               <div className="flex items-center gap-2">

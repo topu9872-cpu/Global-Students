@@ -19,9 +19,7 @@ import type {
   AppearancePreferences,
   GeneralSettings,
 } from "@/PROFILE_COMPONENTS/Profile_Types/SettingsPage";
-import {
-  GeneralSettingsSection,
-} from "@/PROFILE_COMPONENTS/settings.SettingsSections";
+import { GeneralSettingsSection } from "@/PROFILE_COMPONENTS/settings.SettingsSections";
 import { SettingsPreferenceSections } from "@/PROFILE_COMPONENTS/settings.SettingsPreferenceSections";
 
 const TEXT_SCALE_CLASSES: Record<string, string> = {
@@ -117,7 +115,7 @@ const SettingsPage = () => {
 
   return (
     <main
-      className={`min-h-screen px-4 py-8 font-sans transition-colors sm:px-6 lg:px-8 ${textScale} ${
+      className={`min-h-screen px-4  font-sans transition-colors sm:px-6 lg:px-8 ${textScale} ${
         dark ? "bg-[#090F1E] text-slate-100" : "bg-[#EEF3FC] text-[#0F1B3D]"
       }`}
     >
@@ -153,8 +151,9 @@ const SettingsPage = () => {
             >
               Settings
             </h1>
+            {}
             <p
-              className={`text-sm font-medium ${
+              className={`hidden text-sm font-medium md:block ${
                 dark ? "text-slate-400" : "text-[#4A597D]"
               }`}
             >

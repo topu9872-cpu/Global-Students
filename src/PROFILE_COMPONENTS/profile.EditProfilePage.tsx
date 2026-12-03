@@ -29,7 +29,7 @@ import {
   subscribeToProfile,
 } from "@/PROFILE_COMPONENTS/ProfileStorage";
 import { MdOutlineCancel } from "react-icons/md";
-import OneByOneBack from "./profile.One_by_one_back";
+import OneByOneBack from "../COMPONENTS/Shere/One_by_one_back";
 
 const DEFAULT_AVATAR =
   "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=300&auto=format&fit=crop&q=80";

@@ -1,13 +1,14 @@
 'use client';
 import {
-  GraduationCap,
-  Play,
-  Trophy,
-  Users,
+  Award,
+  BookOpen,
   ChevronRight,
+  Clock,
+  Library,
+  Users,
 } from 'lucide-react';
 import type { StatMetric } from './Dashboard_Types.ts/MainDashbord';
-import { IoLibrarySharp } from 'react-icons/io5';
+import Link from 'next/link';
 
 const stats: StatMetric[] = [
   {
@@ -16,7 +17,8 @@ const stats: StatMetric[] = [
     value: '12',
     trend: '↑ +2 this month',
     trendPositive: true,
-    iconName: 'courses',
+    icon: BookOpen,
+    href: '/my-classes',
     accentColor: 'bg-(--accent-soft) text-(--accent-color)',
   },
   {
@@ -25,7 +27,8 @@ const stats: StatMetric[] = [
     value: '48.5h',
     trend: '↑ +12%',
     trendPositive: true,
-    iconName: 'hours',
+    icon: Clock,
+    href: '/learning-hours',
     accentColor: 'bg-(--accent-soft) text-(--accent-color)',
   },
   {
@@ -34,7 +37,8 @@ const stats: StatMetric[] = [
     value: '3',
     trend: '↑ +1',
     trendPositive: true,
-    iconName: 'certificates',
+    icon: Award,
+    href: '/certificates',
     accentColor: 'bg-(--accent-soft) text-(--accent-color)',
   },
   {
@@ -43,40 +47,29 @@ const stats: StatMetric[] = [
     value: '2.4K',
     trend: '↑ +8%',
     trendPositive: true,
-    iconName: 'community',
+    icon: Users,
+    href: '/community',
     accentColor: 'bg-(--accent-soft) text-(--accent-color)',
   },
-{
-  id: "library",
-  label: "Library",
-  value: "1.8K",
-  trend: "↑ +12%",
-  trendPositive: true,
-  iconName: "library",
-  accentColor: "bg-(--accent-soft) text-(--accent-color)",
-},
+  {
+    id: 'library',
+    label: 'Library',
+    value: '1.8K',
+    trend: '↑ +12%',
+    trendPositive: true,
+    icon: Library,
+    href: '/library',
+    accentColor: 'bg-(--accent-soft) text-(--accent-color)',
+  },
 ];
 
 export default function StatsColumn() {
-  const renderIcon = (name: StatMetric['iconName']) => {
-    switch (name) {
-      case 'courses':
-        return <GraduationCap className="w-6 h-6" />;
-      case 'hours':
-        return <Play className="w-5 h-5 fill-current" />;
-      case 'certificates':
-        return <Trophy className="w-6 h-6" />;
-      case 'community':
-        return <Users className="w-6 h-6" />;
-        case 'library':
-          return <IoLibrarySharp className='w-6 h-6'/>
-    }
-  };
+
 
   return (
     <div className="flex flex-col justify-between gap-3">
       {stats.map((stat) => (
-        <div
+        <Link href={stat.href}
           key={stat.id}
           className="group flex min-w-0 cursor-pointer items-center justify-between gap-2 rounded-2xl border border-(--border-color) bg-(--card-bg) p-3.5 shadow-2xs transition-all hover:bg-(--accent-soft)"
         >
@@ -84,7 +77,7 @@ export default function StatsColumn() {
             <div
               className={`w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 ${stat.accentColor}`}
             >
-              {renderIcon(stat.iconName)}
+              <stat.icon className="h-6 w-6" />
             </div>
             <div className="min-w-0">
               <p className="text-xs font-semibold text-(--text-secondary)">
@@ -102,7 +95,7 @@ export default function StatsColumn() {
           <div className="w-7 h-7 rounded-full border border-(--border-color) flex items-center justify-center text-(--text-secondary) group-hover:text-(--accent-color) group-hover:border-(--accent-color) transition-colors">
             <ChevronRight className="w-4 h-4" />
           </div>
-        </div>
+        </Link>
       ))}
     </div>
   );

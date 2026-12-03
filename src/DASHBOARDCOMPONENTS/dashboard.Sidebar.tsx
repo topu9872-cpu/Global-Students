@@ -353,8 +353,8 @@ const Sidebar = ({
         }`}
       >
         <div
-          className="fixed bottom-0 left-0 top-0 z-30 transition-[width] duration-300"
-          style={{ width: isCollapsed ? "76px" : "256px" }}
+          className="fixed bottom-0 left-0 z-30 transition-[width] duration-300"
+          style={{ width: isCollapsed ? "76px" : "256px", top: "4rem" }}
         >
           {renderSidebarContent(isCollapsed)}
         </div>

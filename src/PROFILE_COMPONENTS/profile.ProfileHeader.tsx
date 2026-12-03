@@ -16,7 +16,7 @@ import { FaPencil, FaShield } from "react-icons/fa6";
 import { IoSettingsSharp } from "react-icons/io5";
 import { MdAccessTimeFilled } from "react-icons/md";
 import type { ProfileHeaderProps } from "@/PROFILE_COMPONENTS/Profile_Types/ProfilePage";
-import OneByOneBack from "@/PROFILE_COMPONENTS/profile.One_by_one_back";
+import OneByOneBack from "@/COMPONENTS/Shere/One_by_one_back";
 
 export const heaserStats = [
   {
@@ -258,10 +258,11 @@ const ProfileHeader = ({
       {/* Profile Navigation */}
       <nav
         aria-label="Profile navigation"
-        className="flex gap-1.5 overflow-x-auto rounded-2xl bg-(--card-bg) p-1.5 shadow-sm sm:gap-2 sm:p-2"
+        className="flex gap-0.5 rounded-2xl bg-(--card-bg) p-1.5 shadow-sm sm:gap-2 sm:p-2"
       >
         {TABS.map(({ id, label, Icon, href }) => {
           const active = activeTab === id;
+          const mobileLabel = id === "academic" ? "Academic" : label;
 
           return (
             <Link
@@ -269,24 +270,27 @@ const ProfileHeader = ({
               href={href}
               onClick={() => onTabChange?.(id)}
               aria-current={active ? "page" : undefined}
+              aria-label={label}
+              title={label}
               style={{
                 backgroundColor: active
                   ? "var(--accent-color)"
                   : "color-mix(in srgb, var(--accent-color) 10%, transparent)",
               }}
-              className={`flex min-w-fit flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-full border border-(--accent-color) px-3 py-2 text-xs font-semibold whitespace-nowrap transition-all active:scale-97 sm:gap-2 sm:px-4 sm:py-3 sm:text-sm ${
+              className={`flex min-w-0 flex-1 cursor-pointer items-center justify-center gap-0.5 rounded-full border border-(--accent-color) px-1 py-2 text-[10px] font-semibold whitespace-nowrap transition-all active:scale-97 sm:gap-2 sm:px-4 sm:py-3 sm:text-sm ${
                 active
                   ? "text-white shadow-sm"
                   : "text-(--text-secondary) hover:bg-(--page-bg)"
               }`}
             >
               <Icon
-                className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4"
+                className="h-3 w-3 shrink-0 sm:h-4 sm:w-4"
                 style={{
                   color: active ? "#ffffff" : "var(--accent-color)",
                 }}
               />
-              {label}
+              <span className="sm:hidden">{mobileLabel}</span>
+              <span className="hidden sm:inline">{label}</span>
             </Link>
           );
         })}
