@@ -64,25 +64,27 @@ export const SettingsPreferenceSections = ({
   return (
     <>
       <Card
-        icon={<Palette className="h-6 w-6" style={{ color: accent }} />}
+        icon={<Palette className="h-6 w-6 " style={{ color: accent }} />}
         title="Appearance"
         desc="Make your workspace feel like yours"
         dark={dark}
+        compact
       >
-        <div className="w-full space-y-7">
-          <section>
-            <div className="mb-3 flex items-center justify-between">
+        <div className="grid w-full grid-cols-1 gap-y-2 sm:grid-cols-2 sm:gap-x-2 sm:gap-y-0">
+          <div className="flex flex-col gap-1">
+            <section className="min-w-0">
+            <div className="mb-1 flex flex-wrap items-center justify-between gap-1">
               <div>
                 <h3 className="text-sm font-bold">Theme</h3>
-                <p className="mt-1 text-xs text-slate-400">
+                <p className="sr-only text-xs text-slate-400 lg:not-sr-only">
                   Choose your display preference
                 </p>
               </div>
-              <span className="text-xs font-medium capitalize text-slate-400">
+              <span className="hidden text-xs font-medium capitalize text-slate-400 lg:inline">
                 {appearance.themeMode}
               </span>
             </div>
-            <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 sm:gap-3">
+            <div className="grid grid-cols-3 gap-1">
               {(
                 [
                   ["light", "Light"],
@@ -95,9 +97,10 @@ export const SettingsPreferenceSections = ({
                   <button
                     key={id}
                     type="button"
+                    aria-pressed={active}
                     onClick={() => onAppearanceChange({ themeMode: id })}
                     style={active ? { borderColor: accent } : undefined}
-                    className={`w-full rounded-xl border p-3 text-left transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--accent-color) ${
+                    className={`w-full rounded-xl border p-1 text-left transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--accent-color) sm:p-2 ${
                       active
                         ? dark
                           ? "bg-slate-800 shadow-sm"
@@ -107,30 +110,56 @@ export const SettingsPreferenceSections = ({
                           : "border-slate-200 bg-slate-50 hover:bg-white"
                     }`}
                   >
-                    <div className="hidden sm:block">
+                    <div className="hidden lg:block">
                       <ThemePreview id={id} accent={accent} />
                     </div>
                     <div className="flex items-center justify-between">
                       <span className="text-xs font-semibold">{label}</span>
                       {active && (
-                        <Check className="h-4 w-4" style={{ color: accent }} />
+                        <Check
+                          className="hidden h-4 w-4 sm:block"
+                          style={{ color: accent }}
+                        />
                       )}
                     </div>
                   </button>
                 );
               })}
             </div>
-          </section>
+            </section>
 
-          <section className={`border-t pt-6 ${dividerClass}`}>
-            <div className="mb-4">
+            <section className={`min-w-0 pt-2 ${dividerClass}`}>
+              <div className="flex flex-col gap-1 lg:flex-row lg:items-center lg:justify-between">
+                <div>
+                  <h3 className="text-sm font-bold">Font Size</h3>
+                  <p className="sr-only text-xs text-slate-400 lg:not-sr-only">
+                    Adjust text for comfortable reading
+                  </p>
+                </div>
+                <SettingsDropdown
+                  label="Font Size"
+                  value={appearance.fontSize}
+                  onChange={(fontSize) => onAppearanceChange({ fontSize })}
+                  options={["Small", "Normal", "Large"].map((size) => ({
+                    value: size,
+                    label: size,
+                  }))}
+                  className="w-full lg:w-32"
+                />
+              </div>
+            </section>
+          </div>
+
+          <div className="flex flex-col">
+
+          <section className="min-w-0 rounded-2xl p-2 pb-0">
+            <div className="mb-1">
               <h3 className="text-sm font-bold">Accent Color</h3>
-              <p className="mt-1 text-xs text-slate-400">
+              <p className="sr-only text-xs text-slate-400 lg:not-sr-only">
                 Personalize buttons, highlights and active elements
               </p>
             </div>
-
-            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
+            <div className="grid grid-cols-6 gap-1">
               {ACCENTS.map((color) => {
                 const selected = appearance.accentId === color.id;
 
@@ -141,7 +170,7 @@ export const SettingsPreferenceSections = ({
                     onClick={() => onAppearanceChange({ accentId: color.id })}
                     aria-label={`${color.id} accent color`}
                     aria-pressed={selected}
-                    className={`flex w-full min-w-0 items-center gap-2 rounded-xl border p-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--accent-color) sm:gap-2.5 sm:p-2.5 ${
+                    className={`flex w-full min-w-0 flex-col items-center gap-1 rounded-xl border p-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--accent-color) ${
                       selected
                         ? dark
                           ? "bg-slate-800"
@@ -161,7 +190,7 @@ export const SettingsPreferenceSections = ({
                       {selected && <Check className="h-3 w-3 text-white" />}
                     </span>
 
-                    <span className="min-w-0 truncate text-xs font-medium capitalize">
+                    <span className="min-w-0 truncate text-[9px] font-medium capitalize leading-none">
                       {color.id}
                     </span>
                   </button>
@@ -170,42 +199,21 @@ export const SettingsPreferenceSections = ({
             </div>
           </section>
 
-          <section className={`border-t pt-6 ${dividerClass}`}>
-            <div className="flex items-center justify-between gap-4">
-              <div>
-                <h3 className="text-sm font-bold">Font Size</h3>
-                <p className="mt-1 text-xs text-slate-400">
-                  Adjust text for comfortable reading
-                </p>
-              </div>
-              <SettingsDropdown
-                label="Font Size"
-                value={appearance.fontSize}
-                onChange={(fontSize) => onAppearanceChange({ fontSize })}
-                options={["Small", "Normal", "Large"].map((size) => ({
-                  value: size,
-                  label: size,
-                }))}
-                className="w-32"
-              />
-            </div>
-          </section>
-
           <section
-            className={`rounded-2xl border p-4 ${
+            className={`min-w-0 rounded-2xl border-4 mt-2 px-2 pb-2 pt-0 ${
               dark
                 ? "border-slate-700 bg-slate-800/50"
                 : "border-slate-200 bg-slate-50"
             }`}
           >
-            <div className="flex items-center justify-between gap-3">
-              <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-500/10">
-                  <Eye className="h-5 w-5 text-amber-500" />
+            <div className="flex items-center  justify-between gap-2">
+              <div className="flex min-w-0 items-center gap-2">
+                <div className="hidden h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-amber-500/10 sm:flex">
+                  <Eye className="h-4 w-4 text-amber-500" />
                 </div>
-                <div>
-                  <h3 className="text-sm font-bold">Eye Protection</h3>
-                  <p className="mt-1 text-xs text-slate-400">
+                <div className="min-w-0">
+                  <h3 className="text-xs font-bold sm:text-sm">Eye Protection</h3>
+                  <p className="sr-only text-xs text-slate-400 lg:not-sr-only">
                     Reduce blue light and screen glare
                   </p>
                 </div>
@@ -242,11 +250,11 @@ export const SettingsPreferenceSections = ({
                 />
               </div>
             )}
-            <div className={`mt-4 border-t pt-4 ${dividerClass}`}>
-              <div className="flex items-center justify-between gap-3">
-                <div>
+            <div className={`mt-2 border-t pt-2 ${dividerClass}`}>
+              <div className="flex items-center justify-between gap-2">
+                <div className="min-w-0">
                   <p className="text-xs font-semibold">Automatic Schedule</p>
-                  <p className="mt-1 text-xs text-slate-400">
+                  <p className="sr-only text-xs text-slate-400 lg:not-sr-only">
                     Turn on Eye Protection at specific times
                   </p>
                 </div>
@@ -260,7 +268,7 @@ export const SettingsPreferenceSections = ({
                 />
               </div>
               {appearance.eyeSchedule && (
-                <div className="mt-4 grid grid-cols-2 gap-3">
+                <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
                   {(
                     [
                       ["Start Time", "eyeStart", appearance.eyeStart],
@@ -283,6 +291,7 @@ export const SettingsPreferenceSections = ({
               )}
             </div>
           </section>
+          </div>
         </div>
       </Card>
 

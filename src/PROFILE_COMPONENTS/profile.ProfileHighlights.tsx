@@ -187,14 +187,14 @@ const QuickActionsCard: React.FC<QuickActionsCardProps> = ({ onAction }) => {
         <h3 className="font-semibold text-(--text-primary)">Quick Actions</h3>
       </div>
 
-      <div className="grid grid-cols-2 gap-2.5 text-xs font-medium">
+      <div className="grid grid-cols-1 gap-2.5 text-xs font-medium">
         <button
           type="button"
           onClick={() => onAction("change-password")}
           className="flex cursor-pointer items-center gap-2 rounded-xl  bg-(--card-bg) px-3 py-2.5 border border-(--accent-color) text-(--accent-color) shadow-sm transition hover:border-(--accent-color) hover:bg-(--page-bg)"
         >
           <FiLock className="h-3.5 w-3.5 shrink-0 text-(--accent-color)" />
-          <span className="truncate">Change Password</span>
+          <span>Change Password</span>
         </button>
 
         <Link
@@ -202,7 +202,7 @@ const QuickActionsCard: React.FC<QuickActionsCardProps> = ({ onAction }) => {
           className="flex cursor-pointer items-center gap-2 rounded-xl border border-(--accent-color) text-(--accent-color) bg-(--card-bg) px-3 py-2.5  shadow-sm transition hover:border-(--accent-color) hover:bg-(--page-bg)"
         >
           <FiEdit className="h-3.5 w-3.5 shrink-0 text-(--accent-color)" />
-          <span className="truncate">Update Profile</span>
+          <span>Update Profile</span>
         </Link>
 
         <button
@@ -211,7 +211,7 @@ const QuickActionsCard: React.FC<QuickActionsCardProps> = ({ onAction }) => {
           className="flex cursor-pointer items-center gap-2 border border-(--accent-color) text-(--accent-color) rounded-xl  bg-(--card-bg) px-3 py-2.5 shadow-sm transition hover:border-(--accent-color) hover:bg-(--page-bg)"
         >
           <FiDownload className="h-3.5 w-3.5 shrink-0 text-(--accent-color)" />
-          <span className="truncate">Download Certificate</span>
+          <span>Download Certificate</span>
         </button>
 
         <button
@@ -220,7 +220,7 @@ const QuickActionsCard: React.FC<QuickActionsCardProps> = ({ onAction }) => {
           className="flex w-full cursor-pointer items-center gap-2 rounded-xl border border-(--accent-color) bg-(--card-bg) px-3 py-2.5 text-(--accent-color) shadow-sm transition hover:border-red-500 hover:bg-(--page-bg) hover:text-red-500"
         >
           <FiLogOut className="h-3.5 w-3.5 shrink-0" />
-          <span className="truncate">Logout</span>
+          <span>Logout</span>
         </button>
 
         <LogoutModal isOpen={isOpen} onClose={() => setIsOpen(false)} />

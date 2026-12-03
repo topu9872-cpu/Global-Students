@@ -10,7 +10,7 @@ import { BiSolidDashboard } from "react-icons/bi";
 import { usePathname } from "next/navigation";
 import { useOptionalDashboardSidebar } from "@/DASHBOARDCOMPONENTS/Dashboard_Sidebar_Context";
 
-export default function dashboardNavBar({ onOpenMobileSidebar }: TopBarProps) {
+export default function DashboardNavBar({ onOpenMobileSidebar }: TopBarProps) {
   const [isProfileOpen, setIsProfileOpen] = useState(false);
   const profileRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
@@ -81,7 +81,7 @@ export default function dashboardNavBar({ onOpenMobileSidebar }: TopBarProps) {
           <Search className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-(--text-secondary)" />
           <input
             type="text"
-            placeholder="Search anything..."
+            placeholder="Search..."
             className="w-full rounded-full border border-(--border-color) bg-(--card-bg) py-2 pl-10 pr-4 text-sm text-(--text-primary) placeholder:text-(--text-secondary) focus:border-(--accent-color) focus:outline-none focus:ring-2 focus:ring-(--accent-color)/20"
           />
         </div>

@@ -13,10 +13,7 @@ import {
   HelpCircle,
   Bot,
 } from 'lucide-react';
-import type {
-  AIStudyAssistantProps,
-  ChatMessage,
-} from './Dashboard_Types.ts/MainDashbord';
+import type { AIStudyAssistantProps } from './Dashboard_Types.ts/MainDashbord';
 
 export default function AIStudyAssistant({
   messages,
@@ -173,7 +170,7 @@ export default function AIStudyAssistant({
           type="text"
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          placeholder="Ask a question... (e.g. Explain photosynthesis)"
+          placeholder="Ask anything..."
           className="min-w-0 flex-1 bg-transparent py-3 text-sm text-(--text-primary) placeholder:text-(--text-secondary) focus:outline-none"
         />
 

@@ -49,6 +49,7 @@ export type SettingsCardProps = {
   desc: string;
   dark: boolean;
   children: ReactNode;
+  compact?: boolean;
 };
 
 export type SettingsLabelProps = {

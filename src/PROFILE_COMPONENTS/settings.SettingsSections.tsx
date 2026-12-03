@@ -156,18 +156,27 @@ export const SettingsCard = ({
   desc,
   dark,
   children,
+  compact = false,
 }: SettingsCardProps) => (
   <section
-    className={`rounded-2xl border px-5 py-5 transition-colors sm:px-7 ${
+    className={`rounded-2xl border transition-colors ${
+      compact ? "px-4 py-4 sm:px-5" : "px-5 py-5 sm:px-7"
+    } ${
       dark
         ? "border-slate-800 bg-slate-900/80"
         : "border-white/80 bg-[#F7FAFF]/90 shadow-[0_4px_20px_-4px_rgba(20,56,130,0.06)]"
     }`}
   >
-    <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:gap-8">
+    <div
+      className={`flex flex-col lg:flex-row lg:items-center ${
+        compact ? "gap-4 lg:gap-6" : "gap-5 lg:gap-8"
+      }`}
+    >
       <div className="flex shrink-0 items-center gap-4 lg:w-67.5">
         <div
-          className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-full border ${
+          className={`flex ${
+            compact ? "h-12 w-12" : "h-14 w-14"
+          } shrink-0 items-center justify-center rounded-full border ${
             dark
               ? "border-slate-700 bg-slate-800"
               : "border-white bg-linear-to-b from-white to-[#EBF1FD] shadow-sm"
