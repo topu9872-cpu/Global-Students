@@ -14,13 +14,4 @@ export interface ClassItem {
   nextClass: string;
   ctaLabel: string;
   ctaVariant: 'primary' | 'outline';
-  thumbnailImage: string;
-  thumbnailGradient: string;
-}
-
-export interface UpcomingScheduleItem {
-  id: string;
-  time: string;
-  title: string;
-  isLive?: boolean;
 }

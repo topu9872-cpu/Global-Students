@@ -11,19 +11,18 @@ import {
   GraduationCap,
   Globe,
 } from "lucide-react";
-import type { ClassItem } from "./Dashboard_Types.ts/MyClasses";
 import {
   ClassCard,
   ENROLLED_CLASSES,
   ENROLLED_COURSES,
 } from "./MyClasses.Card";
 import Link from "next/link";
+import OneByOneBack from "@/COMPONENTS/Shere/One_by_one_back";
 
 type TabKey = "classes" | "courses" | "discover";
 
 export default function MyClassesPage() {
   const [activeTab, setActiveTab] = useState<TabKey>("classes");
-  const [selectedClass, setSelectedClass] = useState<ClassItem | null>(null);
   const tabRefs = React.useRef<(HTMLButtonElement | null)[]>([]);
 
   const tabs: { key: TabKey; label: string; icon: React.ReactNode }[] = [
@@ -72,39 +71,42 @@ export default function MyClassesPage() {
     <div className="min-h-screen bg-(--page-bg) px-4 py-6 text-(--text-primary) sm:px-6 lg:px-8">
       <div className="mx-auto max-w-6xl space-y-5">
         {/* Navigation Tabs */}
-        <nav
-          aria-label="Dashboard sections"
-          role="tablist"
-          className="flex w-fit max-w-full flex-nowrap items-center gap-0.5 rounded-lg border border-(--border-color) bg-(--card-bg) p-1 shadow-sm"
-        >
-          {tabs.map((tab, index) => {
-            const isActive = activeTab === tab.key;
-            return (
-              <button
-                key={tab.key}
-                ref={(element) => {
-                  tabRefs.current[index] = element;
-                }}
-                type="button"
-                role="tab"
-                id={`my-classes-tab-${tab.key}`}
-                aria-selected={isActive}
-                aria-controls="my-classes-tab-panel"
-                tabIndex={isActive ? 0 : -1}
-                onClick={() => setActiveTab(tab.key)}
-                onKeyDown={(event) => handleTabKeyDown(event, index)}
-                className={`flex shrink-0 items-center justify-center gap-1 whitespace-nowrap rounded-md px-2 py-1.5 text-xs font-semibold transition sm:gap-1.5 sm:px-3 sm:py-2 ${
-                  isActive
-                    ? "bg-(--accent-color) text-white"
-                    : "text-(--text-secondary) hover:bg-(--accent-soft) hover:text-(--text-primary)"
-                }`}
-              >
-                {tab.icon}
-                {tab.label}
-              </button>
-            );
-          })}
-        </nav>
+        <div className="flex flex-wrap items-center gap-3">
+          <OneByOneBack />
+          <nav
+            aria-label="Dashboard sections"
+            role="tablist"
+            className="flex w-fit max-w-full flex-nowrap items-center gap-0.5 rounded-lg border border-(--border-color) bg-(--card-bg) p-1 shadow-sm"
+          >
+            {tabs.map((tab, index) => {
+              const isActive = activeTab === tab.key;
+              return (
+                <button
+                  key={tab.key}
+                  ref={(element) => {
+                    tabRefs.current[index] = element;
+                  }}
+                  type="button"
+                  role="tab"
+                  id={`my-classes-tab-${tab.key}`}
+                  aria-selected={isActive}
+                  aria-controls="my-classes-tab-panel"
+                  tabIndex={isActive ? 0 : -1}
+                  onClick={() => setActiveTab(tab.key)}
+                  onKeyDown={(event) => handleTabKeyDown(event, index)}
+                  className={`flex shrink-0 items-center justify-center gap-1 whitespace-nowrap rounded-md px-2 py-1.5 text-xs font-semibold transition sm:gap-1.5 sm:px-3 sm:py-2 ${
+                    isActive
+                      ? "bg-(--accent-color) text-white"
+                      : "text-(--text-secondary) hover:bg-(--accent-soft) hover:text-(--text-primary)"
+                  }`}
+                >
+                  {tab.icon}
+                  {tab.label}
+                </button>
+              );
+            })}
+          </nav>
+        </div>
 
         {/* Main Content Grid */}
         <main
@@ -144,7 +146,6 @@ export default function MyClassesPage() {
                   <ClassCard
                     key={classItem.id}
                     item={classItem}
-                    onActionClick={(item) => setSelectedClass(item)}
                   />
                 ))}
               </div>
@@ -178,29 +179,6 @@ export default function MyClassesPage() {
         </footer>
       </div>
 
-      {/* Simple Action Feedback Modal */}
-      {selectedClass && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-(--text-primary)/40 p-4">
-          <div className="w-full max-w-md rounded-2xl bg-(--card-bg) p-6 shadow-xl">
-            <h3 className="text-lg font-bold text-(--text-primary)">
-              {selectedClass.title}
-            </h3>
-            <p className="mt-1 text-sm text-(--text-secondary)">
-              Instructor: {selectedClass.instructor.name} •{" "}
-              {selectedClass.nextClass}
-            </p>
-            <div className="mt-5 flex justify-end gap-2">
-              <button
-                type="button"
-                onClick={() => setSelectedClass(null)}
-                className="rounded-lg border border-(--border-color) px-4 py-2 text-sm font-semibold text-(--text-primary) hover:bg-(--accent-soft)"
-              >
-                Close
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 }
