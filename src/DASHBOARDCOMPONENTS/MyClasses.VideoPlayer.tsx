@@ -150,11 +150,6 @@ export default function VideoPlayer({
         onClick={() => setIsPlaying(!isPlaying)}
         className="relative flex-1 w-full h-full flex items-center justify-center cursor-pointer"
       >
-        {/* Dynamic Watermark */}
-        <span className="absolute top-[22%] right-6 text-[#d62828] text-xs sm:text-sm font-medium tracking-wide opacity-90 pointer-events-none">
-          {watermarkEmail}
-        </span>
-
         {/* Subtle Center Play Indicator when paused */}
         {!isPlaying && (
           <div className="w-16 h-16 rounded-full bg-white/10 backdrop-blur-sm flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
@@ -162,6 +157,10 @@ export default function VideoPlayer({
           </div>
         )}
       </div>
+
+      <span className="video-watermark-motion whitespace-nowrap z-0 px-2 py-1 text-blue-400 text-xs font-semibold tracking-wide shadow-md">
+        {watermarkEmail}
+      </span>
 
       {/* Bottom Controls Container */}
       <div className="w-full px-4 pb-3 pt-6 bg-linear-to-t from-black/95 via-black/70 to-transparent">

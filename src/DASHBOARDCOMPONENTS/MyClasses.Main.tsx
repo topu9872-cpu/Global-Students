@@ -8,8 +8,6 @@ import {
   Compass,
   Lightbulb,
   ArrowRight,
-  GraduationCap,
-  Globe,
 } from "lucide-react";
 import {
   ClassCard,

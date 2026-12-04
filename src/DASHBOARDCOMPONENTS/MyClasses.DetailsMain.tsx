@@ -2,7 +2,6 @@
 
 import React, { useState } from 'react';
 import {
-  FileText,
   Bookmark,
   Info,
   ThumbsUp,
@@ -73,24 +72,6 @@ export default function CoursePlayerPage() {
             </span>
           </div>
 
-          <button
-            className="p-2 rounded-lg hover:bg-(--accent-soft) text-(--text-secondary) hover:text-(--text-primary) transition-colors"
-            title="Module Summary"
-          >
-            <FileText className="w-4 h-4" />
-          </button>
-
-          <button
-            onClick={() => setIsBookmarked(!isBookmarked)}
-            className={`p-2 rounded-lg hover:bg-(--accent-soft) transition-colors ${
-              isBookmarked ? 'text-(--accent-color)' : 'text-(--text-secondary) hover:text-(--text-primary)'
-            }`}
-            title="Bookmark Lesson"
-          >
-            <Bookmark
-              className={`w-4 h-4 ${isBookmarked ? 'fill-current' : ''}`}
-            />
-          </button>
         </div>
       </header>
 
