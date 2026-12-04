@@ -11,17 +11,24 @@ import {
   PlusSquare,
 } from "lucide-react";
 import type { Lesson, ModuleData } from "./Dashboard_Types.ts/MyClassesDetails";
+import type { SidebarVideoOption } from "./MyClasses.VideoPlayer";
 
 interface CourseSidebarProps {
   moduleData: ModuleData;
   activeLessonId: string;
   onSelectLesson: (lesson: Lesson) => void;
+  videos: SidebarVideoOption[];
+  activeVideoId: string;
+  onSelectVideo: (video: SidebarVideoOption) => void;
 }
 
 export default function CourseSidebar({
   moduleData,
   activeLessonId,
   onSelectLesson,
+  videos,
+  activeVideoId,
+  onSelectVideo,
 }: CourseSidebarProps) {
   const [searchQuery, setSearchQuery] = useState("");
   const [isMissionOpen, setIsMissionOpen] = useState(true);
@@ -192,6 +199,34 @@ export default function CourseSidebar({
           )}
         </div>
       </div>
+
+      <section className="rounded-xl border border-(--border-color) bg-(--card-bg) p-4">
+        <h2 className="mb-3 text-sm font-bold text-(--text-primary)">
+          Choose a video
+        </h2>
+        <div className="flex flex-col gap-2">
+          {videos.map((video) => {
+            const isActive = video.id === activeVideoId;
+
+            return (
+              <button
+                key={video.id}
+                type="button"
+                aria-pressed={isActive}
+                onClick={() => onSelectVideo(video)}
+                className={`flex w-full items-center gap-2 rounded-lg border px-3 py-2.5 text-left text-sm font-medium transition-colors ${
+                  isActive
+                    ? "border-(--accent-color) bg-(--accent-soft) text-(--accent-color)"
+                    : "border-(--border-color) text-(--text-primary) hover:bg-(--accent-soft)"
+                }`}
+              >
+                <PlayCircle className="h-4 w-4 shrink-0" />
+                <span className="min-w-0 truncate">{video.title}</span>
+              </button>
+            );
+          })}
+        </div>
+      </section>
     </aside>
   );
 }

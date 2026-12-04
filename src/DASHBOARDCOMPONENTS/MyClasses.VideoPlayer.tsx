@@ -1,7 +1,113 @@
 "use client";
 
-import { useState } from "react";
+import {
+  Maximize,
+  Minimize,
+  Pause,
+  PictureInPicture,
+  Play,
+  RotateCcw,
+  RotateCw,
+} from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import type { KeyboardEvent, PointerEvent } from "react";
 import type { ModuleData } from "./Dashboard_Types.ts/MyClassesDetails";
+
+interface YouTubePlayer {
+  destroy: () => void;
+  getCurrentTime: () => number;
+  getDuration: () => number;
+  pauseVideo: () => void;
+  playVideo: () => void;
+  seekTo: (seconds: number, allowSeekAhead: boolean) => void;
+  setPlaybackRate: (rate: number) => void;
+}
+
+interface YouTubeApi {
+  Player: new (
+    iframe: HTMLIFrameElement,
+    options: {
+      events: {
+        onReady: (event: { target: YouTubePlayer }) => void;
+        onStateChange: (event: { data: number }) => void;
+        onError: (event: { data: number }) => void;
+      };
+    },
+  ) => YouTubePlayer;
+}
+
+declare global {
+  interface Window {
+    YT?: YouTubeApi;
+    onYouTubeIframeAPIReady?: () => void;
+  }
+}
+
+let youtubeApiPromise: Promise<YouTubeApi> | undefined;
+
+function loadYouTubeApi(): Promise<YouTubeApi> {
+  if (window.YT?.Player) return Promise.resolve(window.YT);
+  if (youtubeApiPromise) return youtubeApiPromise;
+
+  youtubeApiPromise = new Promise((resolve, reject) => {
+    const previousCallback = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = () => {
+      previousCallback?.();
+      if (window.YT?.Player) {
+        resolve(window.YT);
+      } else {
+        reject(new Error("YouTube player API did not initialize."));
+      }
+    };
+
+    let script = document.querySelector<HTMLScriptElement>(
+      'script[src="https://www.youtube.com/iframe_api"]',
+    );
+    if (!script) {
+      script = document.createElement("script");
+      script.src = "https://www.youtube.com/iframe_api";
+      script.async = true;
+      document.head.appendChild(script);
+    }
+
+    script.addEventListener(
+      "error",
+      () => {
+        youtubeApiPromise = undefined;
+        reject(new Error("Unable to load the YouTube player API."));
+      },
+      { once: true },
+    );
+  });
+
+  return youtubeApiPromise;
+}
+
+function formatTime(seconds: number): string {
+  const safeSeconds = Number.isFinite(seconds) ? Math.max(0, seconds) : 0;
+  const minutes = Math.floor(safeSeconds / 60);
+  const remainingSeconds = Math.floor(safeSeconds % 60);
+  return `${minutes}:${remainingSeconds.toString().padStart(2, "0")}`;
+}
+
+function formatRemainingTime(currentTime: number, duration: number): string {
+  const remaining = Math.max(0, duration - currentTime);
+  return remaining > 0 ? `-${formatTime(remaining)}` : "0:00";
+}
+
+function getTimelineTime(
+  clientX: number,
+  element: HTMLElement,
+  duration: number,
+): number {
+  const bounds = element.getBoundingClientRect();
+  if (bounds.width === 0) return 0;
+  const position = Math.min(
+    1,
+    Math.max(0, (clientX - bounds.left) / bounds.width),
+  );
+  return position * duration;
+}
 
 export const courseModuleData: ModuleData = {
   id: "mod-11",
@@ -104,228 +210,384 @@ export const courseModuleData: ModuleData = {
   ],
 };
 
-import {
-  Play,
-  Pause,
-  SkipBack,
-  SkipForward,
-  Volume2,
-  VolumeX,
-  RotateCcw,
-  RotateCw,
-  Repeat,
-  PictureInPicture2,
-  RectangleHorizontal,
-  Maximize,
-  MoreVertical,
-} from "lucide-react";
-
 interface VideoPlayerProps {
   watermarkEmail?: string;
-  totalDurationSeconds?: number;
+  videoId?: string;
+  videoTitle?: string;
+  autoplay?: boolean;
+  playbackRate?: number;
+  quality?: string;
 }
+
+export interface SidebarVideoOption {
+  id: string;
+  title: string;
+  youtubeId: string;
+}
+
+export const TEMPORARY_VIDEO_OPTIONS: SidebarVideoOption[] = [
+  {
+    id: "big-buck-bunny",
+    title: "Big Buck Bunny (sample)",
+    youtubeId: "YE7VzlLtp-4",
+  },
+  {
+    id: "sintel",
+    title: "Sintel (sample)",
+    youtubeId: "eRsGyueVLvQ",
+  },
+];
 
 export default function VideoPlayer({
   watermarkEmail = "topu9872@gmail.com",
-  totalDurationSeconds = 371, // 6:11
+  videoId = TEMPORARY_VIDEO_OPTIONS[0].youtubeId,
+  videoTitle = TEMPORARY_VIDEO_OPTIONS[0].title,
+  autoplay = false,
+  playbackRate = 1,
+  quality = "hd1080",
 }: VideoPlayerProps) {
-  const [isPlaying, setIsPlaying] = useState(false);
-  const [currentTime, setCurrentTime] = useState(1);
-  const [volume, setVolume] = useState(80);
-  const [isMuted, setIsMuted] = useState(false);
-  const [isLooping, setIsLooping] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const iframeRef = useRef<HTMLIFrameElement>(null);
+  const playerRef = useRef<YouTubePlayer | null>(null);
+  const isSeekingRef = useRef(false);
+  const pendingSeekTimeRef = useRef<number | null>(null);
+  const [isPlayerReady, setIsPlayerReady] = useState(false);
+  const [isPlaying, setIsPlaying] = useState(autoplay);
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  const [currentTime, setCurrentTime] = useState(0);
+  const [duration, setDuration] = useState(0);
+  const [hoverTime, setHoverTime] = useState<number | null>(null);
+  const [isTimeReadoutHovered, setIsTimeReadoutHovered] = useState(false);
+  const [isRemainingTimePinned, setIsRemainingTimePinned] = useState(false);
+  const [playerError, setPlayerError] = useState("");
+  const videoEmbedUrl = `https://www.youtube.com/embed/${encodeURIComponent(videoId)}?controls=0&playsinline=1&rel=0&autoplay=${autoplay ? 1 : 0}&enablejsapi=1&vq=${encodeURIComponent(quality)}`;
 
-  const formatTime = (seconds: number) => {
-    const mins = Math.floor(seconds / 60);
-    const secs = Math.floor(seconds % 60);
-    return `${mins}:${secs < 10 ? "0" : ""}${secs}`;
+  useEffect(() => {
+    let isCancelled = false;
+
+    loadYouTubeApi()
+      .then((youtube) => {
+        if (isCancelled || !iframeRef.current) return;
+
+        setIsPlayerReady(false);
+        setIsPlaying(autoplay);
+        setCurrentTime(0);
+        setDuration(0);
+        setHoverTime(null);
+        setIsRemainingTimePinned(false);
+        setPlayerError("");
+        playerRef.current = new youtube.Player(iframeRef.current, {
+          events: {
+            onReady: () => {
+              if (!isCancelled) setIsPlayerReady(true);
+            },
+            onStateChange: ({ data }) => {
+              if (!isCancelled) setIsPlaying(data === 1);
+            },
+            onError: ({ data }) => {
+              if (!isCancelled) {
+                setPlayerError(
+                  `YouTube could not load this video (error ${data}).`,
+                );
+              }
+            },
+          },
+        });
+      })
+      .catch((error: unknown) => {
+        if (!isCancelled) {
+          setPlayerError(
+            error instanceof Error
+              ? error.message
+              : "Unable to initialize the YouTube player.",
+          );
+        }
+      });
+
+    return () => {
+      isCancelled = true;
+      playerRef.current?.destroy();
+      playerRef.current = null;
+    };
+  }, [autoplay, quality, videoId]);
+
+  useEffect(() => {
+    if (isPlayerReady) playerRef.current?.setPlaybackRate(playbackRate);
+  }, [isPlayerReady, playbackRate]);
+
+  useEffect(() => {
+    if (!isPlayerReady) return;
+
+    const intervalId = window.setInterval(() => {
+      const player = playerRef.current;
+      if (!player) return;
+      const playerDuration = player.getDuration();
+      if (playerDuration > 0) setDuration(playerDuration);
+      if (!isSeekingRef.current) {
+        const time = player.getCurrentTime();
+        if (Number.isFinite(time)) setCurrentTime(time);
+      }
+    }, 250);
+
+    return () => window.clearInterval(intervalId);
+  }, [isPlayerReady]);
+
+  useEffect(() => {
+    const handleFullscreenChange = () => {
+      setIsFullscreen(document.fullscreenElement === containerRef.current);
+    };
+
+    document.addEventListener("fullscreenchange", handleFullscreenChange);
+    return () =>
+      document.removeEventListener("fullscreenchange", handleFullscreenChange);
+  }, []);
+
+  const togglePlayback = () => {
+    const player = playerRef.current;
+    if (!player) return;
+    if (isPlaying) {
+      player.pauseVideo();
+    } else {
+      player.playVideo();
+    }
   };
 
-  const progressPercentage = (currentTime / totalDurationSeconds) * 100;
+  const seekTo = (time: number) => {
+    setCurrentTime(time);
+    playerRef.current?.seekTo(time, true);
+  };
+
+  const skipBy = (seconds: number) => {
+    seekTo(Math.min(duration, Math.max(0, currentTime + seconds)));
+  };
+
+  const toggleFullscreen = async () => {
+    const container = containerRef.current;
+    if (!container) return;
+
+    try {
+      if (document.fullscreenElement === container) {
+        await document.exitFullscreen();
+      } else {
+        await container.requestFullscreen();
+      }
+    } catch (error) {
+      setPlayerError(
+        error instanceof Error
+          ? error.message
+          : "Unable to change fullscreen mode.",
+      );
+    }
+  };
+
+  const handleTimelinePointerDown = (event: PointerEvent<HTMLDivElement>) => {
+    if (!isPlayerReady || duration <= 0) return;
+    event.currentTarget.setPointerCapture(event.pointerId);
+    isSeekingRef.current = true;
+    const time = getTimelineTime(event.clientX, event.currentTarget, duration);
+    pendingSeekTimeRef.current = time;
+    setHoverTime(time);
+  };
+
+  const handleTimelinePointerMove = (event: PointerEvent<HTMLDivElement>) => {
+    if (!isPlayerReady || duration <= 0) return;
+    const time = getTimelineTime(event.clientX, event.currentTarget, duration);
+    setHoverTime(time);
+    if (isSeekingRef.current) {
+      pendingSeekTimeRef.current = time;
+    }
+  };
+
+  const handleTimelinePointerUp = (event: PointerEvent<HTMLDivElement>) => {
+    isSeekingRef.current = false;
+    if (pendingSeekTimeRef.current !== null) {
+      seekTo(pendingSeekTimeRef.current);
+      pendingSeekTimeRef.current = null;
+    }
+    if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+      event.currentTarget.releasePointerCapture(event.pointerId);
+    }
+  };
+
+  const handleTimelinePointerCancel = () => {
+    isSeekingRef.current = false;
+    pendingSeekTimeRef.current = null;
+  };
+
+  const handleTimelineKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (!isPlayerReady || duration <= 0) return;
+
+    let time = currentTime;
+    if (event.key === "ArrowLeft") time -= 5;
+    else if (event.key === "ArrowRight") time += 5;
+    else if (event.key === "Home") time = 0;
+    else if (event.key === "End") time = duration;
+    else return;
+
+    event.preventDefault();
+    setHoverTime(null);
+    seekTo(Math.min(duration, Math.max(0, time)));
+  };
+
+  const progress = duration > 0 ? (currentTime / duration) * 100 : 0;
 
   return (
-    <div className="relative w-full aspect-video bg-black rounded-md overflow-hidden border border-(--border-color) select-none flex flex-col justify-between group">
-      {/* Main Video Canvas */}
-      <div
-        onClick={() => setIsPlaying(!isPlaying)}
-        className="relative flex-1 w-full h-full flex items-center justify-center cursor-pointer"
-      >
-        {/* Subtle Center Play Indicator when paused */}
-        {!isPlaying && (
-          <div className="w-16 h-16 rounded-full bg-white/10 backdrop-blur-sm flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-            <Play className="w-7 h-7 text-white fill-white ml-1" />
+    <div
+      ref={containerRef}
+      className="relative aspect-video w-full overflow-hidden rounded-md border border-(--border-color) bg-black fullscreen:aspect-auto fullscreen:h-screen fullscreen:w-screen fullscreen:rounded-none"
+    >
+      <iframe
+        key={`${videoId}-${quality}`}
+        ref={iframeRef}
+        title={videoTitle}
+        src={videoEmbedUrl}
+        className="absolute inset-0 h-full w-full border-0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerPolicy="strict-origin-when-cross-origin"
+        allowFullScreen
+      />
+      <div className="absolute inset-x-0 bottom-0 z-30 bg-linear-to-t from-black/95 via-black/70 to-transparent px-4 pb-3 pt-8 text-white">
+        <div className="flex items-center gap-3">
+          <button
+            type="button"
+            onClick={togglePlayback}
+            disabled={!isPlayerReady}
+            aria-label={isPlaying ? "Pause video" : "Play video"}
+            title={isPlaying ? "Pause" : "Play"}
+            className="rounded-full p-1.5 transition-colors hover:bg-white/15 disabled:opacity-50"
+          >
+            {isPlaying ? (
+              <Pause className="h-5 w-5 fill-current" />
+            ) : (
+              <Play className="h-5 w-5 fill-current" />
+            )}
+          </button>
+          <span className="min-w-11 text-xs tabular-nums">
+            {formatTime(currentTime)}
+          </span>
+          <div
+            role="slider"
+            aria-label="Video timeline"
+            aria-valuemin={0}
+            aria-valuemax={duration}
+            aria-valuenow={currentTime}
+            aria-valuetext={`${formatTime(currentTime)} of ${formatTime(duration)}`}
+            tabIndex={isPlayerReady && duration > 0 ? 0 : -1}
+            onPointerDown={handleTimelinePointerDown}
+            onPointerMove={handleTimelinePointerMove}
+            onPointerUp={handleTimelinePointerUp}
+            onPointerCancel={handleTimelinePointerCancel}
+            onPointerLeave={() => {
+              if (!isSeekingRef.current) setHoverTime(null);
+            }}
+            onKeyDown={handleTimelineKeyDown}
+            className="group relative flex h-5 flex-1 touch-none items-center outline-none focus-visible:ring-2 focus-visible:ring-(--accent-color)"
+          >
+            <div className="pointer-events-none absolute h-1 w-full rounded-full bg-white/30" />
+            <div
+              className="pointer-events-none absolute h-1 rounded-full bg-(--accent-color)"
+              style={{ width: `${progress}%` }}
+            />
+            <div
+              className="pointer-events-none absolute h-3 w-3 rounded-full bg-(--accent-color) shadow transition-transform group-hover:scale-125"
+              style={{ left: `${progress}%`, transform: "translateX(-50%)" }}
+            />
+            {hoverTime !== null && duration > 0 && (
+              <>
+                <span
+                  className="pointer-events-none absolute bottom-full z-10 mb-1 -translate-x-1/2 whitespace-nowrap rounded bg-black/90 px-2 py-1 text-[11px] leading-tight text-white shadow"
+                  style={{
+                    left: `${Math.min(95, Math.max(5, (hoverTime / duration) * 100))}%`,
+                  }}
+                >
+                  {formatTime(hoverTime)}
+                </span>
+                <div
+                  className="pointer-events-none absolute h-3 w-3 -translate-x-1/2 rounded-full border-2 border-white bg-(--accent-color) shadow"
+                  style={{ left: `${(hoverTime / duration) * 100}%` }}
+                />
+              </>
+            )}
           </div>
-        )}
+          <button
+            type="button"
+            aria-label={
+              isTimeReadoutHovered || isRemainingTimePinned
+                ? `Remaining video time ${formatRemainingTime(currentTime, duration)}`
+                : `Video duration ${formatTime(duration)}`
+            }
+            aria-pressed={isRemainingTimePinned}
+            title="Hover or click to toggle remaining time"
+            onPointerEnter={() => setIsTimeReadoutHovered(true)}
+            onPointerLeave={() => setIsTimeReadoutHovered(false)}
+            onFocus={() => setIsTimeReadoutHovered(true)}
+            onBlur={() => setIsTimeReadoutHovered(false)}
+            onClick={() => setIsRemainingTimePinned((isPinned) => !isPinned)}
+            className="min-w-11 text-right text-xs tabular-nums hover:text-(--accent-color)"
+          >
+            {isTimeReadoutHovered || isRemainingTimePinned
+              ? formatRemainingTime(currentTime, duration)
+              : formatTime(duration)}
+          </button>
+        </div>
+        <div className="mt-1 flex justify-end gap-2">
+          <button
+            type="button"
+            onClick={() => skipBy(-10)}
+            disabled={!isPlayerReady || duration <= 0}
+            aria-label="Rewind 10 seconds"
+            title="Rewind 10 seconds"
+            className="flex items-center gap-1 rounded-md border border-white/30 bg-white/10 px-2.5 py-1 text-sm font-bold transition-colors hover:bg-white/20 disabled:opacity-50"
+          >
+            <RotateCcw className="h-3.5 w-3.5" />
+            <span>10s</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => skipBy(10)}
+            disabled={!isPlayerReady || duration <= 0}
+            aria-label="Forward 10 seconds"
+            title="Forward 10 seconds"
+            className="flex items-center gap-1 rounded-md border border-white/30 bg-white/10 px-2.5 py-1 text-sm font-bold transition-colors hover:bg-white/20 disabled:opacity-50"
+          >
+            <RotateCw className="h-3.5 w-3.5" />
+            <span>10s</span>
+          </button>
+          <button
+            type="button"
+            disabled
+            aria-label="Picture in Picture"
+            title="Picture in Picture"
+            className="flex items-center gap-1 rounded-md border border-white/30 bg-white/10 px-2.5 py-1 text-sm font-bold opacity-70"
+          >
+            <PictureInPicture className="h-4 w-4" />
+          </button>
+          <button
+            type="button"
+            onClick={toggleFullscreen}
+            aria-label={isFullscreen ? "Exit fullscreen" : "Enter fullscreen"}
+            title={isFullscreen ? "Exit fullscreen" : "Fullscreen"}
+            className="flex items-center gap-1 rounded-md border border-white/30 bg-white/10 px-2.5 py-1 text-sm font-bold transition-colors hover:bg-white/20"
+          >
+            {isFullscreen ? (
+              <Minimize className="h-3.5 w-3.5" />
+            ) : (
+              <Maximize className="h-3.5 w-3.5" />
+            )}
+          </button>
+        </div>
       </div>
-
-      <span className="video-watermark-motion whitespace-nowrap z-0 px-2 py-1 text-blue-400 text-xs font-semibold tracking-wide shadow-md">
+      {playerError && (
+        <p
+          role="alert"
+          className="absolute left-3 top-3 z-30 rounded bg-black/80 px-3 py-2 text-sm text-red-300"
+        >
+          {playerError}
+        </p>
+      )}
+      <span className="video-watermark-motion pointer-events-none absolute z-20 whitespace-nowrap px-2 py-1 text-blue-400 text-xs font-semibold tracking-wide">
         {watermarkEmail}
       </span>
-
-      {/* Bottom Controls Container */}
-      <div className="w-full px-4 pb-3 pt-6 bg-linear-to-t from-black/95 via-black/70 to-transparent">
-        {/* Progress Scrubber Bar */}
-        <div className="relative w-full h-1.5 bg-white/30 rounded-full mb-3 flex items-center cursor-pointer">
-          <div
-            className="h-full bg-(--accent-color) rounded-full"
-            style={{ width: `${progressPercentage}%` }}
-          />
-          <input
-            type="range"
-            min={0}
-            max={totalDurationSeconds}
-            value={currentTime}
-            onChange={(e) => setCurrentTime(Number(e.target.value))}
-            aria-label="Seek video"
-            className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10"
-          />
-          {/* Scrubber Thumb */}
-          <div
-            className="w-3.5 h-3.5 bg-white rounded-full shadow-md pointer-events-none absolute -ml-1.5"
-            style={{ left: `${progressPercentage}%` }}
-          />
-        </div>
-
-        {/* Control Icons Row */}
-        <div className="flex items-center justify-between text-white">
-          {/* Left Controls */}
-          <div className="flex items-center gap-3.5">
-            <button
-              onClick={() => setCurrentTime(0)}
-              className="hover:text-(--accent-color) transition-colors"
-              title="Previous"
-            >
-              <SkipBack className="w-4 h-4 fill-current" />
-            </button>
-
-            <button
-              onClick={() => setIsPlaying(!isPlaying)}
-              className="hover:text-(--accent-color) transition-colors"
-              title={isPlaying ? "Pause" : "Play"}
-            >
-              {isPlaying ? (
-                <Pause className="w-4 h-4 fill-current" />
-              ) : (
-                <Play className="w-4 h-4 fill-current" />
-              )}
-            </button>
-
-            <button
-              onClick={() => setCurrentTime(totalDurationSeconds)}
-              className="hover:text-(--accent-color) transition-colors"
-              title="Next"
-            >
-              <SkipForward className="w-4 h-4 fill-current" />
-            </button>
-
-            {/* Volume Control */}
-            <div className="flex items-center gap-2">
-              <button
-                onClick={() => setIsMuted(!isMuted)}
-                className="hover:text-(--accent-color) transition-colors"
-                title={isMuted ? "Unmute" : "Mute"}
-              >
-                {isMuted || volume === 0 ? (
-                  <VolumeX className="w-4 h-4" />
-                ) : (
-                  <Volume2 className="w-4 h-4" />
-                )}
-              </button>
-
-              <div className="relative w-16 sm:w-20 h-1 bg-white/30 rounded-full hidden sm:flex items-center">
-                <div
-                  className="h-full bg-white rounded-full"
-                  style={{ width: `${isMuted ? 0 : volume}%` }}
-                />
-                <input
-                  type="range"
-                  min={0}
-                  max={100}
-                  value={isMuted ? 0 : volume}
-                  onChange={(e) => {
-                    setVolume(Number(e.target.value));
-                    setIsMuted(false);
-                  }}
-                  aria-label="Volume"
-                  className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
-                />
-                <div
-                  className="w-3 h-3 bg-white rounded-full absolute -ml-1.5 pointer-events-none"
-                  style={{ left: `${isMuted ? 0 : volume}%` }}
-                />
-              </div>
-            </div>
-
-            {/* Timestamp */}
-            <span className="text-xs font-medium text-gray-200 tracking-wide ml-1">
-              {formatTime(currentTime)} / {formatTime(totalDurationSeconds)}
-            </span>
-          </div>
-
-          {/* Right Controls */}
-          <div className="flex items-center gap-3.5 text-gray-200">
-            <button
-              onClick={() => setCurrentTime((prev) => Math.max(0, prev - 10))}
-              className="hover:text-white transition-colors relative flex items-center justify-center"
-              title="Rewind 10s"
-            >
-              <RotateCcw className="w-4 h-4" />
-              <span className="text-[8px] font-bold absolute mt-0.5">10</span>
-            </button>
-
-            <button
-              onClick={() =>
-                setCurrentTime((prev) =>
-                  Math.min(totalDurationSeconds, prev + 10),
-                )
-              }
-              className="hover:text-white transition-colors relative flex items-center justify-center"
-              title="Forward 10s"
-            >
-              <RotateCw className="w-4 h-4" />
-              <span className="text-[8px] font-bold absolute mt-0.5">10</span>
-            </button>
-
-            <button
-              onClick={() => setIsLooping(!isLooping)}
-              className={`transition-colors ${
-                isLooping ? "text-(--accent-color)" : "hover:text-white"
-              }`}
-              title="Loop"
-            >
-              <Repeat className="w-4 h-4" />
-            </button>
-
-            <button
-              className="hover:text-white transition-colors hidden sm:block"
-              title="Picture in Picture"
-            >
-              <PictureInPicture2 className="w-4 h-4" />
-            </button>
-
-            <button
-              className="hover:text-white transition-colors hidden sm:block"
-              title="Theater Mode"
-            >
-              <RectangleHorizontal className="w-4 h-4" />
-            </button>
-
-            <button
-              className="hover:text-white transition-colors"
-              title="Fullscreen"
-            >
-              <Maximize className="w-4 h-4" />
-            </button>
-
-            <button
-              className="hover:text-white transition-colors"
-              title="More options"
-            >
-              <MoreVertical className="w-4 h-4" />
-            </button>
-          </div>
-        </div>
-      </div>
     </div>
   );
 }
