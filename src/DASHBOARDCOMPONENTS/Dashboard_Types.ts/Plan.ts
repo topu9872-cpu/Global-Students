@@ -1,5 +1,5 @@
 export type Priority = 'High' | 'Medium' | 'Low';
-export type SessionStatus = 'completed' | 'in-progress' | 'upcoming';
+export type SessionStatus = 'upcoming' | 'in-progress' | 'completed' | 'missed';
 export type CardColor = 'blue' | 'green' | 'purple' | 'orange';
 
 export interface CalendarSession {
@@ -10,15 +10,8 @@ export interface CalendarSession {
   startSlotIndex: number; // 0 = 8:00 AM, 1 = 10:00 AM, etc.
   spanSlots: number; // Number of 2-hour slots
   color: CardColor;
-}
-
-export interface TodaySession {
-  id: string;
-  time: string;
-  subject: string;
-  topic: string;
-  status: SessionStatus;
-  dotColor: string;
+  topic?: string;
+  courseId?: string;
 }
 
 export interface LearningGoal {

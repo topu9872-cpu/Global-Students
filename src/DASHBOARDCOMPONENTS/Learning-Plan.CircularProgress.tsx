@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 import {
   CalendarSession,
-  TodaySession,
   LearningGoal,
   TaskItem,
 } from "@/DASHBOARDCOMPONENTS/Dashboard_Types.ts/Plan";
@@ -82,32 +81,23 @@ export const INITIAL_CALENDAR_SESSIONS: CalendarSession[] = [
     spanSlots: 1,
     color: "orange",
   },
-];
-
-export const INITIAL_TODAY_SCHEDULE: TodaySession[] = [
   {
-    id: "tod-1",
-    time: "8:00 - 10:00 AM",
-    subject: "Mathematics",
-    topic: "Calculus Basics",
-    status: "completed",
-    dotColor: "#4B8B6F",
+    id: "cal-8",
+    title: "Physics",
+    timeRange: "1:00 - 3:00 PM",
+    dayIndex: 5,
+    startSlotIndex: 2,
+    spanSlots: 1,
+    color: "green",
   },
   {
-    id: "tod-2",
-    time: "11:00 AM - 1:00 PM",
-    subject: "English Communication",
-    topic: "Speaking Practice",
-    status: "in-progress",
-    dotColor: "#4A77B5",
-  },
-  {
-    id: "tod-3",
-    time: "4:00 - 5:30 PM",
-    subject: "Research & Study",
-    topic: "Project Research",
-    status: "upcoming",
-    dotColor: "#8B6BC7",
+    id: "cal-9",
+    title: "English Communication",
+    timeRange: "3:00 - 4:00 PM",
+    dayIndex: 5,
+    startSlotIndex: 3,
+    spanSlots: 1,
+    color: "purple",
   },
 ];
 

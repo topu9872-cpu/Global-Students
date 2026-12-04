@@ -1,5 +1,8 @@
-import LearningPlannerPage from "@/DASHBOARDCOMPONENTS/Learning-Plan.main";
+import { LazyLoader } from "@/COMPONENTS/Shere/LazyLoder";
 import OneByOneBack from "@/COMPONENTS/Shere/One_by_one_back";
+const LearningPlannerPage = LazyLoader(
+  () => import("@/DASHBOARDCOMPONENTS/Learning-Plan.main"),
+);
 
 const Page = () => {
   return (

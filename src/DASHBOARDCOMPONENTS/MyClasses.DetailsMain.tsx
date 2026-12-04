@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { useParams } from "next/navigation";
 import {
   Bookmark,
   Info,
@@ -9,6 +10,7 @@ import {
   ThumbsDown,
   ThumbsUp,
   Settings2,
+  CheckCircle2,
 } from "lucide-react";
 import type { Lesson } from "./Dashboard_Types.ts/MyClassesDetails";
 import VideoPlayer, {
@@ -17,8 +19,20 @@ import VideoPlayer, {
 } from "./MyClasses.VideoPlayer";
 import CourseSidebar from "./MyClasses.CourseSidebar";
 import OneByOneBack from "@/COMPONENTS/Shere/One_by_one_back";
+import FocusTimer from "./FocusTimer.Component";
+import { useFocusTimer } from "./FocusTimer.Store";
+import {
+  getDateKey,
+  useCurrentDate,
+  useLearningSchedule,
+} from "./Learning-Plan.ScheduleStore";
 
 const CoursePlayerPage = () => {
+  const { id } = useParams<{ id: string }>();
+  const currentDate = useCurrentDate();
+  const { calendarSessions, updateOccurrence } = useLearningSchedule();
+  const { stopForTask } = useFocusTimer();
+  const scheduledSession = calendarSessions.find((session) => session.id === id);
   const [lessons, setLessons] = useState<Lesson[]>(courseModuleData.lessons);
   const [activeLessonId, setActiveLessonId] = useState<string>("11-4");
   const [activeVideoId, setActiveVideoId] = useState(
@@ -42,6 +56,11 @@ const CoursePlayerPage = () => {
   const currentVideo =
     TEMPORARY_VIDEO_OPTIONS.find((video) => video.id === activeVideoId) ??
     TEMPORARY_VIDEO_OPTIONS[0];
+  const focusTask = {
+    taskId: scheduledSession?.id ?? id,
+    subject: scheduledSession?.title ?? courseModuleData.moduleTitle,
+    topic: scheduledSession?.topic ?? currentLesson?.title,
+  };
 
   const selectLessonAt = (index: number) => {
     const lesson = lessons[index];
@@ -70,9 +89,28 @@ const CoursePlayerPage = () => {
       ),
     );
 
+    if (
+      scheduledSession &&
+      currentDate &&
+      currentIndex === lessons.length - 1
+    ) {
+      updateOccurrence(scheduledSession.id, getDateKey(currentDate), {
+        status: "completed",
+      });
+      stopForTask(scheduledSession.id);
+    }
+
     if (currentIndex < lessons.length - 1) {
       selectLessonAt(currentIndex + 1);
     }
+  };
+
+  const completeScheduledTask = () => {
+    if (!scheduledSession || !currentDate) return;
+    updateOccurrence(scheduledSession.id, getDateKey(currentDate), {
+      status: "completed",
+    });
+    stopForTask(scheduledSession.id);
   };
 
   const handleShare = async () => {
@@ -103,10 +141,17 @@ const CoursePlayerPage = () => {
           <OneByOneBack />
 
           <h1 className="text-base sm:text-lg font-bold text-(--accent-color)">
-            {currentLesson.number
-              ? `${currentLesson.number}: ${currentLesson.title}`
-              : currentLesson.title}
+            {scheduledSession
+              ? scheduledSession.title
+              : currentLesson.number
+                ? `${currentLesson.number}: ${currentLesson.title}`
+                : currentLesson.title}
           </h1>
+          {scheduledSession?.topic && (
+            <p className="text-xs text-(--text-secondary)">
+              {scheduledSession.topic}
+            </p>
+          )}
         </div>
 
         {/* Right Header Status Pills */}
@@ -318,6 +363,16 @@ const CoursePlayerPage = () => {
             >
               Next
             </button>
+            {scheduledSession && (
+              <button
+                type="button"
+                onClick={completeScheduledTask}
+                className="inline-flex items-center gap-2 rounded-md border border-(--border-color) px-4 py-2 text-sm font-semibold text-(--text-primary) transition-colors hover:bg-(--accent-soft)"
+              >
+                <CheckCircle2 className="h-4 w-4" />
+                Complete task
+              </button>
+            )}
           </div>
 
           {/* Bottom Tabs & Feedback Bar */}
@@ -396,23 +451,26 @@ const CoursePlayerPage = () => {
         </div>
 
         {/* Right Column: Module & Lesson Sidebar */}
-        <CourseSidebar
-          moduleData={{ ...courseModuleData, lessons }}
-          activeLessonId={activeLessonId}
-          onSelectLesson={(lesson) => {
-            const lessonIndex = lessons.findIndex(
-              (item) => item.id === lesson.id,
-            );
-            selectLessonAt(lessonIndex);
-          }}
-          videos={TEMPORARY_VIDEO_OPTIONS}
-          activeVideoId={activeVideoId}
-          onSelectVideo={(video) => {
-            setActiveVideoId(video.id);
-            setPlaybackRate(1);
-            setAutoplayVideo(true);
-          }}
-        />
+        <div className="w-full shrink-0 space-y-4 lg:w-98 xl:w-105">
+          <FocusTimer variant="full" taskContext={focusTask} />
+          <CourseSidebar
+            moduleData={{ ...courseModuleData, lessons }}
+            activeLessonId={activeLessonId}
+            onSelectLesson={(lesson) => {
+              const lessonIndex = lessons.findIndex(
+                (item) => item.id === lesson.id,
+              );
+              selectLessonAt(lessonIndex);
+            }}
+            videos={TEMPORARY_VIDEO_OPTIONS}
+            activeVideoId={activeVideoId}
+            onSelectVideo={(video) => {
+              setActiveVideoId(video.id);
+              setPlaybackRate(1);
+              setAutoplayVideo(true);
+            }}
+          />
+        </div>
       </main>
     </div>
   );

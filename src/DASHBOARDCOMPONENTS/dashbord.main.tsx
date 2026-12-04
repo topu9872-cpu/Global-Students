@@ -10,7 +10,6 @@ import { useDashboardSidebar } from "./Dashboard_Sidebar_Context";
 import AIStudyAssistant from "./dashbord.AIStudyAssistant";
 import StatsColumn from "./dashboard.StatsColumn";
 import BottomWidgets from "./dashboard.BottomWidgets";
-import StudyTimer from "./dashboard.StudyTimer";
 
 const initialSessions: ChatSession[] = [
   { id: "1", title: "Photosynthesis & Cellular Energy", date: "Today" },
@@ -149,7 +148,6 @@ const DashboardMain = () => {
             </div>
 
             <div className="flex min-w-0 flex-col gap-3 xl:col-span-4">
-              <StudyTimer />
               <StatsColumn />
             </div>
           </section>

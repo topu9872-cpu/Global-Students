@@ -40,6 +40,17 @@
   --accent-soft: #082F49;
 }
 
+.focus-timer-no-spinner {
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+.focus-timer-no-spinner::-webkit-inner-spin-button,
+.focus-timer-no-spinner::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
 @keyframes chart-bar-grow {
   from {
     transform: scaleY(0);

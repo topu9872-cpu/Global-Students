@@ -3,11 +3,13 @@
 import {
   createContext,
   useContext,
+  useEffect,
   useState,
   type Dispatch,
   type ReactNode,
   type SetStateAction,
 } from "react";
+import { startFocusTimerRuntime } from "./FocusTimer.Store";
 
 type DashboardSidebarContextValue = {
   isMobileSidebarOpen: boolean;
@@ -23,6 +25,8 @@ export const DashboardSidebarProvider = ({
   children: ReactNode;
 }) => {
   const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
+
+  useEffect(() => startFocusTimerRuntime(), []);
 
   return (
     <DashboardSidebarContext.Provider
