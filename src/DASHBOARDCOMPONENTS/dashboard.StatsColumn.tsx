@@ -5,22 +5,23 @@ import {
   ChevronRight,
   Clock,
   Library,
+  School,
   Users,
 } from 'lucide-react';
 import type { StatMetric } from './Dashboard_Types.ts/MainDashbord';
 import Link from 'next/link';
 
 const stats: StatMetric[] = [
-  {
-    id: 'courses',
-    label: 'My Courses',
-    value: '12',
-    trend: '↑ +2 this month',
-    trendPositive: true,
-    icon: BookOpen,
-    href: '/my-classes',
-    accentColor: 'bg-(--accent-soft) text-(--accent-color)',
-  },
+ {
+  id: "classes",
+  label: "My Classes",
+  value: "12",
+  trend: "↑ +2 this month",
+  trendPositive: true,
+  icon: School,
+  href: "/my-classes",
+  accentColor: "bg-(--accent-soft) text-(--accent-color)",
+},
   {
     id: 'hours',
     label: 'Learning Hours',
@@ -31,6 +32,16 @@ const stats: StatMetric[] = [
     href: '/learning-hours',
     accentColor: 'bg-(--accent-soft) text-(--accent-color)',
   },
+  {
+  id: "plan",
+  label: "Learning Plan",
+  value: "12",
+  trend: "↑ +3 this week",
+  trendPositive: true,
+  icon: BookOpen,
+  href: "/learning-plan",
+  accentColor: "bg-(--accent-soft) text-(--accent-color)",
+},
   {
     id: 'certificates',
     label: 'Certificates',
@@ -63,40 +74,40 @@ const stats: StatMetric[] = [
   },
 ];
 
-export default function StatsColumn() {
-
-
+const StatsColumn = () => {
   return (
-    <div className="flex flex-col justify-between gap-3">
+    <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-1">
       {stats.map((stat) => (
-        <Link href={stat.href}
+        <Link
+          href={stat.href}
           key={stat.id}
-          className="group flex min-w-0 cursor-pointer items-center justify-between gap-2 rounded-2xl border border-(--border-color) bg-(--card-bg) p-3.5 shadow-2xs transition-all hover:bg-(--accent-soft)"
+          className="group flex h-16 min-w-0 cursor-pointer items-center justify-between gap-1.5 rounded-xl border border-(--border-color) bg-(--card-bg) p-2 shadow-2xs transition-all hover:-translate-y-0.5 hover:border-(--accent-color)/40 hover:bg-(--accent-soft) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--accent-color)"
         >
-          <div className="flex min-w-0 items-center gap-3.5">
+          <div className="flex min-w-0 items-center gap-2">
             <div
-              className={`w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 ${stat.accentColor}`}
+              className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${stat.accentColor}`}
             >
-              <stat.icon className="h-6 w-6" />
+              <stat.icon className="h-4 w-4" />
             </div>
             <div className="min-w-0">
-              <p className="text-xs font-semibold text-(--text-secondary)">
+              <p className="truncate text-[10px] font-semibold text-(--text-secondary)">
                 {stat.label}
               </p>
-              <p className="text-xl font-bold text-(--text-primary) leading-tight mt-0.5">
+              <p className="mt-0.5 text-base font-bold leading-tight text-(--text-primary)">
                 {stat.value}
               </p>
-              <p className="text-[11px] font-semibold text-(--accent-color) mt-0.5">
+              <p className="mt-0.5 truncate text-[9px] font-semibold text-(--accent-color)">
                 {stat.trend}
               </p>
             </div>
           </div>
-
-          <div className="w-7 h-7 rounded-full border border-(--border-color) flex items-center justify-center text-(--text-secondary) group-hover:text-(--accent-color) group-hover:border-(--accent-color) transition-colors">
-            <ChevronRight className="w-4 h-4" />
+          <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-(--border-color) text-(--text-secondary) transition-colors group-hover:border-(--accent-color) group-hover:text-(--accent-color)">
+            <ChevronRight className="h-3.5 w-3.5" />
           </div>
         </Link>
       ))}
     </div>
   );
-}
+};
+
+export default StatsColumn;

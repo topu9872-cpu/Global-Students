@@ -50,7 +50,7 @@ declare global {
 
 let youtubeApiPromise: Promise<YouTubeApi> | undefined;
 
-function loadYouTubeApi(): Promise<YouTubeApi> {
+const loadYouTubeApi = (): Promise<YouTubeApi> => {
   if (window.YT?.Player) return Promise.resolve(window.YT);
   if (youtubeApiPromise) return youtubeApiPromise;
 
@@ -86,25 +86,28 @@ function loadYouTubeApi(): Promise<YouTubeApi> {
   });
 
   return youtubeApiPromise;
-}
+};
 
-function formatTime(seconds: number): string {
+const formatTime = (seconds: number): string => {
   const safeSeconds = Number.isFinite(seconds) ? Math.max(0, seconds) : 0;
   const minutes = Math.floor(safeSeconds / 60);
   const remainingSeconds = Math.floor(safeSeconds % 60);
   return `${minutes}:${remainingSeconds.toString().padStart(2, "0")}`;
-}
+};
 
-function formatRemainingTime(currentTime: number, duration: number): string {
+const formatRemainingTime = (
+  currentTime: number,
+  duration: number,
+): string => {
   const remaining = Math.max(0, duration - currentTime);
   return remaining > 0 ? `-${formatTime(remaining)}` : "0:00";
-}
+};
 
-function getTimelineTime(
+const getTimelineTime = (
   clientX: number,
   element: HTMLElement,
   duration: number,
-): number {
+): number => {
   const bounds = element.getBoundingClientRect();
   if (bounds.width === 0) return 0;
   const position = Math.min(
@@ -112,7 +115,7 @@ function getTimelineTime(
     Math.max(0, (clientX - bounds.left) / bounds.width),
   );
   return position * duration;
-}
+};
 
 export const courseModuleData: ModuleData = {
   id: "mod-11",
@@ -243,14 +246,14 @@ export const TEMPORARY_VIDEO_OPTIONS: SidebarVideoOption[] = [
   },
 ];
 
-export default function VideoPlayer({
+const VideoPlayer = ({
   watermarkEmail = "topu9872@gmail.com",
   videoId = TEMPORARY_VIDEO_OPTIONS[0].youtubeId,
   videoTitle = TEMPORARY_VIDEO_OPTIONS[0].title,
   autoplay = false,
   playbackRate = 1,
   quality = "hd1080",
-}: VideoPlayerProps) {
+}: VideoPlayerProps) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const iframeRef = useRef<HTMLIFrameElement>(null);
   const playerRef = useRef<YouTubePlayer | null>(null);
@@ -630,4 +633,6 @@ export default function VideoPlayer({
       </span>
     </div>
   );
-}
+};
+
+export default VideoPlayer;

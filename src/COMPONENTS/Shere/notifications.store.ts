@@ -52,7 +52,7 @@ type NotificationItem = (typeof mockNotifications)[number];
 const storageKey = "global-students-notification-read-ids";
 const updateEventName = "global-students-notifications-updated";
 
-function readNotifications(): NotificationItem[] {
+const readNotifications = (): NotificationItem[] => {
   const savedReadIds = window.localStorage.getItem(storageKey);
   if (savedReadIds === null) {
     return mockNotifications;
@@ -71,12 +71,12 @@ function readNotifications(): NotificationItem[] {
     ...notification,
     read: readIds.has(notification.id),
   }));
-}
+};
 
-function areNotificationsEqual(
+const areNotificationsEqual = (
   first: NotificationItem[],
   second: NotificationItem[],
-) {
+) => {
   return (
     first.length === second.length &&
     first.every(
@@ -85,9 +85,9 @@ function areNotificationsEqual(
         notification.read === second[index].read,
     )
   );
-}
+};
 
-export function useNotifications() {
+export const useNotifications = () => {
   const [notifications, setNotifications] = useState(mockNotifications);
 
   useEffect(() => {
@@ -101,7 +101,7 @@ export function useNotifications() {
         );
       } catch (error) {
         console.error("Unable to restore notification read states.", error);
-      }
+      };
     };
 
     const handleStorage = (event: StorageEvent) => {

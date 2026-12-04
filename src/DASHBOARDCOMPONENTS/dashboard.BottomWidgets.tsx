@@ -10,7 +10,7 @@ import {
 } from "lucide-react";
 import DashboardCalendar from "./dashboard.Calendar";
 
-export default function BottomWidgets() {
+const BottomWidgets = () => {
   const scrollBars = [15, 25, 40, 55, 72, 88, 100];
   const progressBars = [25, 42, 60, 78, 95];
 
@@ -188,4 +188,6 @@ export default function BottomWidgets() {
 
     </div>
   );
-}
+};
+
+export default BottomWidgets;

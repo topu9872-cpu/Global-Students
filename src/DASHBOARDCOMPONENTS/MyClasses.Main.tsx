@@ -19,7 +19,7 @@ import OneByOneBack from "@/COMPONENTS/Shere/One_by_one_back";
 
 type TabKey = "classes" | "courses" | "discover";
 
-export default function MyClassesPage() {
+const MyClassesPage = () => {
   const [activeTab, setActiveTab] = useState<TabKey>("classes");
   const tabRefs = React.useRef<(HTMLButtonElement | null)[]>([]);
 
@@ -178,5 +178,8 @@ export default function MyClassesPage() {
       </div>
 
     </div>
+
   );
-}
+};
+
+export default MyClassesPage;

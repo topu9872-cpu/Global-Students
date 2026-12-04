@@ -40,6 +40,50 @@
   --accent-soft: #082F49;
 }
 
+@keyframes chart-bar-grow {
+  from {
+    transform: scaleY(0);
+    opacity: 0.4;
+  }
+
+  to {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+@keyframes chart-segment-draw {
+  from {
+    stroke-dasharray: 0 var(--chart-circumference);
+    stroke-dashoffset: var(--chart-segment-offset);
+  }
+
+  to {
+    stroke-dasharray: var(--chart-segment-length) var(--chart-circumference);
+    stroke-dashoffset: var(--chart-segment-offset);
+  }
+}
+
+.learning-goal-ring {
+  animation: learning-goal-ring-fill 1400ms cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+@keyframes learning-goal-ring-fill {
+  from {
+    stroke-dashoffset: var(--goal-ring-circumference);
+  }
+
+  to {
+    stroke-dashoffset: var(--goal-ring-offset);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .learning-goal-ring {
+    animation: none;
+  }
+}
+
 .video-watermark-motion {
   position: absolute;
   z-index: 20;

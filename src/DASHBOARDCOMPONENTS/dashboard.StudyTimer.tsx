@@ -7,7 +7,7 @@ import type { StoredStudyTimer } from "./Dashboard_Types.ts/MainDashbord";
 const durationOptions = [25, 45, 60, 90];
 const storageKey = "dashboard-study-timer";
 
-function isStoredStudyTimer(value: unknown): value is StoredStudyTimer {
+const isStoredStudyTimer = (value: unknown): value is StoredStudyTimer => {
   if (typeof value !== "object" || value === null) {
     return false;
   }
@@ -22,26 +22,26 @@ function isStoredStudyTimer(value: unknown): value is StoredStudyTimer {
     (timer.endTime === null ||
       (typeof timer.endTime === "number" && Number.isFinite(timer.endTime)))
   );
-}
+};
 
-function saveStudyTimer(timer: StoredStudyTimer) {
+const saveStudyTimer = (timer: StoredStudyTimer) => {
   try {
     window.localStorage.setItem(storageKey, JSON.stringify(timer));
   } catch (error) {
     console.error("Unable to save study timer state.", error);
   }
-}
+};
 
-function formatTime(totalSeconds: number) {
+const formatTime = (totalSeconds: number) => {
   const minutes = Math.floor(totalSeconds / 60)
     .toString()
     .padStart(2, "0");
   const seconds = (totalSeconds % 60).toString().padStart(2, "0");
 
   return `${minutes}:${seconds}`;
-}
+};
 
-export default function StudyTimer() {
+const StudyTimer = () => {
   const [durationMinutes, setDurationMinutes] = useState(25);
   const [remainingSeconds, setRemainingSeconds] = useState(25 * 60);
   const [endTime, setEndTime] = useState<number | null>(null);
@@ -232,4 +232,6 @@ export default function StudyTimer() {
       </p>
     </section>
   );
-}
+};
+
+export default StudyTimer;

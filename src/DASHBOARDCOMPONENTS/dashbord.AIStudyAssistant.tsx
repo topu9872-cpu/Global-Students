@@ -15,10 +15,10 @@ import {
 } from 'lucide-react';
 import type { AIStudyAssistantProps } from './Dashboard_Types.ts/MainDashbord';
 
-export default function AIStudyAssistant({
+const AIStudyAssistant = ({
   messages,
   onSendMessage,
-}: AIStudyAssistantProps) {
+}: AIStudyAssistantProps) => {
   const [input, setInput] = useState('');
   const [isVoiceMode, setIsVoiceMode] = useState(false);
 
@@ -204,4 +204,6 @@ export default function AIStudyAssistant({
       )}
     </div>
   );
-}
+};
+
+export default AIStudyAssistant;

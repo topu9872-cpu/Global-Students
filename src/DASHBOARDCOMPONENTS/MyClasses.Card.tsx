@@ -112,7 +112,7 @@ export const ENROLLED_COURSES: ClassItem[] = [
   },
 ];
 
-export function ClassCard({ item }: ClassCardProps) {
+export const ClassCard = ({ item }: ClassCardProps) => {
   const progressPercent = Math.min(100, Math.max(0, item.progressPercent ?? 0));
   const statusStyles = {
     live: {
@@ -216,4 +216,4 @@ export function ClassCard({ item }: ClassCardProps) {
       </div>
     </article>
   );
-}
+};

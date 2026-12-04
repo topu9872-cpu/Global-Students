@@ -8,7 +8,7 @@ import {
   X,
 } from "lucide-react";
 
-export default function DashboardCalendar() {
+const DashboardCalendar = () => {
   const [selectedDate, setSelectedDate] = useState(() => new Date(2026, 11, 3));
   const [today, setToday] = useState<Date | null>(null);
   const [isCalendarOpen, setIsCalendarOpen] = useState(false);
@@ -295,4 +295,6 @@ export default function DashboardCalendar() {
       )}
     </>
   );
-}
+};
+
+export default DashboardCalendar;

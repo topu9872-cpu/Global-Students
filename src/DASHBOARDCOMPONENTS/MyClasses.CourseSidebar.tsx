@@ -22,14 +22,14 @@ interface CourseSidebarProps {
   onSelectVideo: (video: SidebarVideoOption) => void;
 }
 
-export default function CourseSidebar({
+const CourseSidebar = ({
   moduleData,
   activeLessonId,
   onSelectLesson,
   videos,
   activeVideoId,
   onSelectVideo,
-}: CourseSidebarProps) {
+}: CourseSidebarProps) => {
   const [searchQuery, setSearchQuery] = useState("");
   const [isMissionOpen, setIsMissionOpen] = useState(true);
   const [isModuleOpen, setIsModuleOpen] = useState(true);
@@ -229,4 +229,6 @@ export default function CourseSidebar({
       </section>
     </aside>
   );
-}
+};
+
+export default CourseSidebar;

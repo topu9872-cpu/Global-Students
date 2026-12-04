@@ -10,7 +10,7 @@ import { BiSolidDashboard } from "react-icons/bi";
 import { usePathname } from "next/navigation";
 import { useOptionalDashboardSidebar } from "@/DASHBOARDCOMPONENTS/Dashboard_Sidebar_Context";
 
-export default function DashboardNavBar({ onOpenMobileSidebar }: TopBarProps) {
+const DashboardNavBar = ({ onOpenMobileSidebar }: TopBarProps) => {
   const [isProfileOpen, setIsProfileOpen] = useState(false);
   const profileRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
@@ -159,4 +159,6 @@ export default function DashboardNavBar({ onOpenMobileSidebar }: TopBarProps) {
       </div>
     </header>
   );
-}
+};
+
+export default DashboardNavBar;

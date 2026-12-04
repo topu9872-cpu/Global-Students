@@ -18,7 +18,7 @@ import VideoPlayer, {
 import CourseSidebar from "./MyClasses.CourseSidebar";
 import OneByOneBack from "@/COMPONENTS/Shere/One_by_one_back";
 
-export default function CoursePlayerPage() {
+const CoursePlayerPage = () => {
   const [lessons, setLessons] = useState<Lesson[]>(courseModuleData.lessons);
   const [activeLessonId, setActiveLessonId] = useState<string>("11-4");
   const [activeVideoId, setActiveVideoId] = useState(
@@ -416,4 +416,6 @@ export default function CoursePlayerPage() {
       </main>
     </div>
   );
-}
+};
+
+export default CoursePlayerPage;

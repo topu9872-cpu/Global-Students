@@ -10,10 +10,10 @@ type NotificationsDropdownProps = {
   iconClassName?: string;
 };
 
-export default function NotificationsDropdown({
+const NotificationsDropdown = ({
   triggerClassName = "relative shrink-0 rounded-full border border-(--border-color) bg-(--card-bg) p-2.5 text-(--text-primary) transition-colors hover:bg-(--accent-soft)",
   iconClassName = "h-4 w-4",
-}: NotificationsDropdownProps) {
+}: NotificationsDropdownProps) => {
   const [isOpen, setIsOpen] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
   const [compactPosition, setCompactPosition] = useState<{
@@ -309,4 +309,6 @@ export default function NotificationsDropdown({
         )}
     </div>
   );
-}
+};
+
+export default NotificationsDropdown;

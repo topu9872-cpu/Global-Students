@@ -17,11 +17,11 @@ type DashboardSidebarContextValue = {
 const DashboardSidebarContext =
   createContext<DashboardSidebarContextValue | null>(null);
 
-export function DashboardSidebarProvider({
+export const DashboardSidebarProvider = ({
   children,
 }: {
   children: ReactNode;
-}) {
+}) => {
   const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
 
   return (
@@ -31,9 +31,9 @@ export function DashboardSidebarProvider({
       {children}
     </DashboardSidebarContext.Provider>
   );
-}
+};
 
-export function useDashboardSidebar() {
+export const useDashboardSidebar = () => {
   const context = useContext(DashboardSidebarContext);
   if (!context) {
     throw new Error(
@@ -42,8 +42,8 @@ export function useDashboardSidebar() {
   }
 
   return context;
-}
+};
 
-export function useOptionalDashboardSidebar() {
+export const useOptionalDashboardSidebar = () => {
   return useContext(DashboardSidebarContext);
-}
+};
