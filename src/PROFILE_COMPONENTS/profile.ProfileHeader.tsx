@@ -190,7 +190,7 @@ const ProfileHeader = ({
                       <h3 className="text-sm font-semibold leading-tight sm:text-lg">
                         {value}
                       </h3>
-                      <p className="break-words text-[9px] leading-tight sm:truncate sm:text-xs">
+                      <p className="wrap-break-word text-[9px] leading-tight sm:truncate sm:text-xs">
                         {label}
                       </p>
                     </div>

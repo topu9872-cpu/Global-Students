@@ -3,7 +3,6 @@ import React from 'react';
 import {
   Calendar,
   Clock,
-  MoreVertical,
   Play,
   ArrowRight,
 } from 'lucide-react';
@@ -57,6 +56,73 @@ export const ENROLLED_CLASSES: ClassItem[] = [
     },
     nextClass: 'Nov 19, 2026 • 11:00 AM (BST)',
     ctaLabel: 'Continue Learning',
+    ctaVariant: 'primary',
+    thumbnailImage: '/Gemini_Generated_Image_d0vdp4d0vdp4d0vd.jpg',
+    thumbnailGradient: 'from-(--accent-color) via-(--accent-soft) to-(--page-bg)',
+  },
+  {
+    id: 'cloud-computing',
+    title: 'Cloud Computing Essentials',
+    status: 'upcoming',
+    instructor: {
+      name: 'Mr. Tanvir Hasan',
+      department: 'Cloud Engineering',
+      initials: 'TH',
+      avatarBg: 'bg-(--accent-color)',
+    },
+    nextClass: 'Dec 8, 2026 • 3:00 PM (BST)',
+    ctaLabel: 'View Details',
+    ctaVariant: 'outline',
+    thumbnailImage: '/1796110695054.jpg',
+    thumbnailGradient: 'from-(--accent-color) via-(--accent-soft) to-(--page-bg)',
+  },
+];
+
+export const ENROLLED_COURSES: ClassItem[] = [
+  {
+    id: 'academic-writing',
+    title: 'Academic Writing for Global Students',
+    status: 'ongoing',
+    instructor: {
+      name: 'Dr. Ayesha Rahman',
+      department: 'Academic Skills',
+      initials: 'AR',
+      avatarBg: 'bg-(--accent-color)',
+    },
+    nextClass: 'Today, 5:30 PM (BST)',
+    ctaLabel: 'Continue Course',
+    ctaVariant: 'primary',
+    thumbnailImage: '/1796110695054.jpg',
+    thumbnailGradient: 'from-(--accent-color) via-(--accent-soft) to-(--page-bg)',
+  },
+  {
+    id: 'ielts-preparation',
+    title: 'IELTS Preparation',
+    status: 'upcoming',
+    instructor: {
+      name: 'Mr. Rahim Uddin',
+      department: 'English Language',
+      initials: 'RU',
+      avatarBg: 'bg-(--accent-color)',
+    },
+    nextClass: 'Tomorrow, 10:00 AM (BST)',
+    ctaLabel: 'View Course',
+    ctaVariant: 'outline',
+    thumbnailImage: '/Gemini_Generated_Image_gdl72qgdl72qgdl7.jpg',
+    thumbnailGradient: 'from-(--accent-color) via-(--accent-soft) to-(--page-bg)',
+  },
+  {
+    id: 'study-abroad-planning',
+    title: 'Study Abroad Planning',
+    status: 'ongoing',
+    instructor: {
+      name: 'Ms. Nusrat Jahan',
+      department: 'Student Guidance',
+      initials: 'NJ',
+      avatarBg: 'bg-(--accent-color)',
+    },
+    nextClass: 'Friday, 1:00 PM (BST)',
+    ctaLabel: 'Continue Course',
     ctaVariant: 'primary',
     thumbnailImage: '/Gemini_Generated_Image_d0vdp4d0vdp4d0vd.jpg',
     thumbnailGradient: 'from-(--accent-color) via-(--accent-soft) to-(--page-bg)',
@@ -118,7 +184,7 @@ export function ClassCard({ item, onActionClick }: ClassCardProps) {
     <article className="flex flex-col justify-between overflow-hidden rounded-xl border border-(--border-color) bg-(--card-bg) transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
       {/* Thumbnail Header */}
       <div
-        className={`relative h-32 overflow-hidden bg-linear-to-br ${item.thumbnailGradient} p-3`}
+        className={`relative h-24 overflow-hidden bg-linear-to-br ${item.thumbnailGradient} p-2.5`}
       >
         <Image
           src={item.thumbnailImage}
@@ -138,26 +204,19 @@ export function ClassCard({ item, onActionClick }: ClassCardProps) {
         />
         <div className="relative z-10 flex h-full items-start justify-between">
           {renderStatusBadge()}
-          <button
-            type="button"
-            aria-label="More options"
-            className="rounded-md bg-black/35 p-1 text-white transition hover:bg-black/55"
-          >
-            <MoreVertical className="h-4 w-4" />
-          </button>
         </div>
       </div>
 
       {/* Card Body */}
-      <div className="flex flex-1 flex-col gap-3.5 p-4">
-        <h3 className="min-h-11 text-base font-bold leading-snug text-(--text-primary)">
+      <div className="flex flex-1 flex-col gap-2.5 p-3">
+        <h3 className="min-h-10 text-base font-bold leading-snug text-(--text-primary)">
           {item.title}
         </h3>
 
         {/* Instructor */}
         <div className="flex items-center gap-2.5">
           <div
-            className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white ${item.instructor.avatarBg}`}
+            className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white ${item.instructor.avatarBg}`}
           >
             {item.instructor.initials}
           </div>
@@ -172,7 +231,7 @@ export function ClassCard({ item, onActionClick }: ClassCardProps) {
         </div>
 
         {/* Next Class Time */}
-        <div className="border-t border-(--border-color) pt-2.5 text-xs text-(--text-secondary)">
+        <div className="border-t border-(--border-color) pt-2 text-xs text-(--text-secondary)">
           <span className="flex items-center gap-1.5">
             <Calendar className="h-3.5 w-3.5 text-(--accent-color)" />
             Next Class
@@ -186,7 +245,7 @@ export function ClassCard({ item, onActionClick }: ClassCardProps) {
         <button
           type="button"
           onClick={() => onActionClick?.(item)}
-          className={`mt-auto inline-flex w-full items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-sm font-semibold transition ${
+          className={`mt-auto inline-flex w-full items-center justify-center gap-2 rounded-lg px-3 py-1.5 text-sm font-semibold transition ${
             item.ctaVariant === 'primary'
               ? 'bg-(--accent-color) text-white hover:opacity-90'
               : 'border border-(--border-color) bg-(--card-bg) text-(--accent-color) hover:bg-(--accent-soft)'
