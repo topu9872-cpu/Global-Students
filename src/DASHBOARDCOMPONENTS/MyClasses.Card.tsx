@@ -39,6 +39,7 @@ export const ENROLLED_CLASSES: ClassItem[] = [
     id: "web-bootcamp",
     title: "Web Development Bootcamp",
     status: "ongoing",
+    progressPercent: 39,
     instructor: {
       name: "Ms. Nusrat Jahan",
       department: "Web Development",
@@ -70,6 +71,7 @@ export const ENROLLED_COURSES: ClassItem[] = [
     id: "academic-writing",
     title: "Academic Writing for Global Students",
     status: "ongoing",
+    progressPercent: 69,
     instructor: {
       name: "Dr. Ayesha Rahman",
       department: "Academic Skills",
@@ -111,6 +113,7 @@ export const ENROLLED_COURSES: ClassItem[] = [
 ];
 
 export function ClassCard({ item }: ClassCardProps) {
+  const progressPercent = Math.min(100, Math.max(0, item.progressPercent ?? 0));
   const statusStyles = {
     live: {
       label: "Live now",
@@ -157,6 +160,30 @@ export function ClassCard({ item }: ClassCardProps) {
             <p className="truncate text-xs text-(--text-secondary)">
               {item.instructor.department}
             </p>
+          </div>
+        </div>
+
+        <div>
+          <div className="mb-1.5 flex items-center justify-between text-xs">
+            <span className="font-medium text-(--text-secondary)">
+              Progress
+            </span>
+            <span className="font-semibold text-(--text-primary)">
+              {progressPercent}%
+            </span>
+          </div>
+          <div
+            role="progressbar"
+            aria-label={`${item.title} progress`}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={progressPercent}
+            className="h-2 overflow-hidden rounded-full bg-(--accent-soft)"
+          >
+            <div
+              className="h-full rounded-full bg-(--accent-color) transition-[width]"
+              style={{ width: `${progressPercent}%` }}
+            />
           </div>
         </div>
 

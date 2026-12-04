@@ -8,6 +8,8 @@ import {
   Play,
   RotateCcw,
   RotateCw,
+  Volume2,
+  VolumeX,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import type { KeyboardEvent, PointerEvent } from "react";
@@ -17,10 +19,13 @@ interface YouTubePlayer {
   destroy: () => void;
   getCurrentTime: () => number;
   getDuration: () => number;
+  isMuted: () => boolean;
+  mute: () => void;
   pauseVideo: () => void;
   playVideo: () => void;
   seekTo: (seconds: number, allowSeekAhead: boolean) => void;
   setPlaybackRate: (rate: number) => void;
+  unMute: () => void;
 }
 
 interface YouTubeApi {
@@ -253,6 +258,7 @@ export default function VideoPlayer({
   const pendingSeekTimeRef = useRef<number | null>(null);
   const [isPlayerReady, setIsPlayerReady] = useState(false);
   const [isPlaying, setIsPlaying] = useState(autoplay);
+  const [isMuted, setIsMuted] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
@@ -278,8 +284,11 @@ export default function VideoPlayer({
         setPlayerError("");
         playerRef.current = new youtube.Player(iframeRef.current, {
           events: {
-            onReady: () => {
-              if (!isCancelled) setIsPlayerReady(true);
+            onReady: ({ target }) => {
+              if (!isCancelled) {
+                setIsMuted(target.isMuted());
+                setIsPlayerReady(true);
+              }
             },
             onStateChange: ({ data }) => {
               if (!isCancelled) setIsPlaying(data === 1);
@@ -349,6 +358,18 @@ export default function VideoPlayer({
       player.pauseVideo();
     } else {
       player.playVideo();
+    }
+  };
+
+  const toggleMute = () => {
+    const player = playerRef.current;
+    if (!player) return;
+    if (player.isMuted()) {
+      player.unMute();
+      setIsMuted(false);
+    } else {
+      player.mute();
+      setIsMuted(true);
     }
   };
 
@@ -448,20 +469,6 @@ export default function VideoPlayer({
       />
       <div className="absolute inset-x-0 bottom-0 z-30 bg-linear-to-t from-black/95 via-black/70 to-transparent px-4 pb-3 pt-8 text-white">
         <div className="flex items-center gap-3">
-          <button
-            type="button"
-            onClick={togglePlayback}
-            disabled={!isPlayerReady}
-            aria-label={isPlaying ? "Pause video" : "Play video"}
-            title={isPlaying ? "Pause" : "Play"}
-            className="rounded-full p-1.5 transition-colors hover:bg-white/15 disabled:opacity-50"
-          >
-            {isPlaying ? (
-              <Pause className="h-5 w-5 fill-current" />
-            ) : (
-              <Play className="h-5 w-5 fill-current" />
-            )}
-          </button>
           <span className="min-w-11 text-xs tabular-nums">
             {formatTime(currentTime)}
           </span>
@@ -530,51 +537,84 @@ export default function VideoPlayer({
               : formatTime(duration)}
           </button>
         </div>
-        <div className="mt-1 flex justify-end gap-2">
-          <button
-            type="button"
-            onClick={() => skipBy(-10)}
-            disabled={!isPlayerReady || duration <= 0}
-            aria-label="Rewind 10 seconds"
-            title="Rewind 10 seconds"
-            className="flex items-center gap-1 rounded-md border border-white/30 bg-white/10 px-2.5 py-1 text-sm font-bold transition-colors hover:bg-white/20 disabled:opacity-50"
-          >
-            <RotateCcw className="h-3.5 w-3.5" />
-            <span>10s</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => skipBy(10)}
-            disabled={!isPlayerReady || duration <= 0}
-            aria-label="Forward 10 seconds"
-            title="Forward 10 seconds"
-            className="flex items-center gap-1 rounded-md border border-white/30 bg-white/10 px-2.5 py-1 text-sm font-bold transition-colors hover:bg-white/20 disabled:opacity-50"
-          >
-            <RotateCw className="h-3.5 w-3.5" />
-            <span>10s</span>
-          </button>
-          <button
-            type="button"
-            disabled
-            aria-label="Picture in Picture"
-            title="Picture in Picture"
-            className="flex items-center gap-1 rounded-md border border-white/30 bg-white/10 px-2.5 py-1 text-sm font-bold opacity-70"
-          >
-            <PictureInPicture className="h-4 w-4" />
-          </button>
-          <button
-            type="button"
-            onClick={toggleFullscreen}
-            aria-label={isFullscreen ? "Exit fullscreen" : "Enter fullscreen"}
-            title={isFullscreen ? "Exit fullscreen" : "Fullscreen"}
-            className="flex items-center gap-1 rounded-md border border-white/30 bg-white/10 px-2.5 py-1 text-sm font-bold transition-colors hover:bg-white/20"
-          >
-            {isFullscreen ? (
-              <Minimize className="h-3.5 w-3.5" />
-            ) : (
-              <Maximize className="h-3.5 w-3.5" />
-            )}
-          </button>
+        <div className="mt-1 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-1">
+            <button
+              type="button"
+              onClick={togglePlayback}
+              disabled={!isPlayerReady}
+              aria-label={isPlaying ? "Pause video" : "Play video"}
+              title={isPlaying ? "Pause" : "Play"}
+              className="rounded-full p-1.5 transition-colors hover:bg-white/15 disabled:opacity-50"
+            >
+              {isPlaying ? (
+                <Pause className="h-5 w-5 fill-current" />
+              ) : (
+                <Play className="h-5 w-5 fill-current" />
+              )}
+            </button>
+            <button
+              type="button"
+              onClick={toggleMute}
+              disabled={!isPlayerReady}
+              aria-label={isMuted ? "Unmute video" : "Mute video"}
+              aria-pressed={isMuted}
+              title={isMuted ? "Unmute" : "Mute"}
+              className="rounded-full p-1.5 transition-colors hover:bg-white/15 disabled:opacity-50"
+            >
+              {isMuted ? (
+                <VolumeX className="h-5 w-5" />
+              ) : (
+                <Volume2 className="h-5 w-5" />
+              )}
+            </button>
+          </div>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => skipBy(-10)}
+              disabled={!isPlayerReady || duration <= 0}
+              aria-label="Rewind 10 seconds"
+              title="Rewind 10 seconds"
+              className="flex items-center gap-1 rounded-md border border-white/30 bg-white/10 px-2.5 py-1 text-sm font-bold transition-colors hover:bg-white/20 disabled:opacity-50"
+            >
+              <RotateCcw className="h-3.5 w-3.5" />
+              <span>10s</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => skipBy(10)}
+              disabled={!isPlayerReady || duration <= 0}
+              aria-label="Forward 10 seconds"
+              title="Forward 10 seconds"
+              className="flex items-center gap-1 rounded-md border border-white/30 bg-white/10 px-2.5 py-1 text-sm font-bold transition-colors hover:bg-white/20 disabled:opacity-50"
+            >
+              <RotateCw className="h-3.5 w-3.5" />
+              <span>10s</span>
+            </button>
+            <button
+              type="button"
+              disabled
+              aria-label="Picture in Picture"
+              title="Picture in Picture"
+              className="flex items-center gap-1 rounded-md border border-white/30 bg-white/10 px-2.5 py-1 text-sm font-bold opacity-70"
+            >
+              <PictureInPicture className="h-4 w-4" />
+            </button>
+            <button
+              type="button"
+              onClick={toggleFullscreen}
+              aria-label={isFullscreen ? "Exit fullscreen" : "Enter fullscreen"}
+              title={isFullscreen ? "Exit fullscreen" : "Fullscreen"}
+              className="flex items-center gap-1 rounded-md border border-white/30 bg-white/10 px-2.5 py-1 text-sm font-bold transition-colors hover:bg-white/20"
+            >
+              {isFullscreen ? (
+                <Minimize className="h-3.5 w-3.5" />
+              ) : (
+                <Maximize className="h-3.5 w-3.5" />
+              )}
+            </button>
+          </div>
         </div>
       </div>
       {playerError && (

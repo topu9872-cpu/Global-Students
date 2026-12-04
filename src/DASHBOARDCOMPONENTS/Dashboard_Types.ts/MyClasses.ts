@@ -5,6 +5,7 @@ export interface ClassItem {
   id: string;
   title: string;
   status: ClassStatus;
+  progressPercent?: number;
   instructor: {
     name: string;
     department: string;
