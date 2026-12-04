@@ -7,10 +7,10 @@ import type { TimeRange } from "./Dashboard_Types.ts/LearningHours";
 import StatCards, {
   kpiStatsByRange,
   learningHistoryData,
-} from "./LearningHours.StatCards";
-import LearningOverviewChart from "./LearningHours.LearningOverviewChart";
-import CourseBreakdownChart from "./LearningHours.CourseBreakdownChart";
-import BottomPanels from "./Learninghours.BottomPanels";
+} from "./Learning-Hours.StatCards";
+import LearningOverviewChart from "./Learning-Hours.LearningOverviewChart";
+import CourseBreakdownChart from "./Learning-Hours.CourseBreakdownChart";
+import BottomPanels from "./Learning-Hours.BottomPanels";
 
 const timeRanges: TimeRange[] = ["7 Days", "30 Days", "3 Months", "1 Year"];
 

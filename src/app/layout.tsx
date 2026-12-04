@@ -5,6 +5,7 @@ import { AppearanceProvider } from "@/PROFILE_COMPONENTS/providers/settings.Appe
 import {
   ACCENTS,
   APPEARANCE_KEY,
+  LEARNING_PLAN_SESSION_COLORS,
 } from "@/PROFILE_COMPONENTS/providers/appearancePreferences";
 
 const geistSans = Geist({
@@ -22,6 +23,7 @@ const appearanceBootstrap = `try {
   const dark = preferences.themeMode === "dark" ||
     (preferences.themeMode === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
   const accent = ${JSON.stringify(ACCENTS)}.find((item) => item.id === preferences.accentId)?.hex || "#1456F5";
+  const sessionColors = ${JSON.stringify(LEARNING_PLAN_SESSION_COLORS)};
   const root = document.documentElement;
   Object.entries({
     "--accent-color": accent,
@@ -31,6 +33,15 @@ const appearanceBootstrap = `try {
     "--text-secondary": dark ? "#cbd5e1" : "#546488",
     "--border-color": dark ? "#334155" : "#e2e8f0",
   }).forEach(([key, value]) => root.style.setProperty(key, value));
+  Object.entries(sessionColors).forEach(([name, palettes]) => {
+    const palette = dark ? palettes.dark : palettes.light;
+    Object.entries(palette).forEach(([property, color]) =>
+      root.style.setProperty(
+        "--learning-plan-session-" + name + "-" + property,
+        color
+      )
+    );
+  });
   root.style.fontSize = preferences.fontSize === "Small" ? "14px" :
     preferences.fontSize === "Large" ? "18px" : "16px";
   root.classList.toggle("dark", dark);

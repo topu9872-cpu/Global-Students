@@ -56,6 +56,73 @@ export const ACCENTS = [
   },
 ] as const;
 
+export const LEARNING_PLAN_SESSION_COLORS = {
+  blue: {
+    light: {
+      dot: "#2563EB",
+      background: "#EFF6FF",
+      border: "#BFDBFE",
+      text: "#1D4ED8",
+      muted: "#1E40AF",
+    },
+    dark: {
+      dot: "#6F9FE0",
+      background: "#1B2A45",
+      border: "#3E5D86",
+      text: "#BFDBFE",
+      muted: "#9EB2CD",
+    },
+  },
+  green: {
+    light: {
+      dot: "#059669",
+      background: "#ECFDF5",
+      border: "#A7F3D0",
+      text: "#047857",
+      muted: "#065F46",
+    },
+    dark: {
+      dot: "#64B58D",
+      background: "#1B3028",
+      border: "#3D7056",
+      text: "#C5E0D0",
+      muted: "#A4C4B2",
+    },
+  },
+  purple: {
+    light: {
+      dot: "#7C3AED",
+      background: "#F5F3FF",
+      border: "#DDD6FE",
+      text: "#6D28D9",
+      muted: "#5B21B6",
+    },
+    dark: {
+      dot: "#9F85D0",
+      background: "#2D2540",
+      border: "#5D4A82",
+      text: "#D8CCF2",
+      muted: "#BBA9DC",
+    },
+  },
+  orange: {
+    light: {
+      dot: "#EA580C",
+      background: "#FFF7ED",
+      border: "#FED7AA",
+      text: "#C2410C",
+      muted: "#9A3412",
+    },
+    dark: {
+      dot: "#D9945C",
+      background: "#39291E",
+      border: "#79563B",
+      text: "#F0D1B3",
+      muted: "#D6B38F",
+    },
+  },
+} as const;
+
 
 
 export const DEFAULT_APPEARANCE = {

@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import { BarChart3 } from 'lucide-react';
 import type { ChartGranularity } from './Dashboard_Types.ts/LearningHours';
-import { barChartData } from './LearningHours.StatCards';
+import { barChartData } from './Learning-Hours.StatCards';
 
 const LearningOverviewChart = () => {
   const [granularity, setGranularity] = useState<ChartGranularity>('Weekly');
@@ -72,7 +72,7 @@ const LearningOverviewChart = () => {
 
             return (
               <div
-                key={point.label}
+                key={`${granularity}-${point.label}`}
                 className="flex-1 max-w-11 h-full flex flex-col items-center justify-end group"
               >
                 {/* Value Label */}

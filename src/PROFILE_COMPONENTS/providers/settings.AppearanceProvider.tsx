@@ -7,6 +7,7 @@ import {
   ACCENTS,
   APPEARANCE_KEY,
   DEFAULT_APPEARANCE,
+  LEARNING_PLAN_SESSION_COLORS,
   normalizeAppearancePreferences,
   readAppearancePreferences,
 } from "@/PROFILE_COMPONENTS/providers/appearancePreferences";
@@ -203,6 +204,16 @@ export const AppearanceProvider = ({
     root.style.setProperty("--accent-color", accentColor);
     root.style.setProperty("--accent-soft", accentSoft);
     root.style.setProperty("--stat-learning", accentColor);
+
+    Object.entries(LEARNING_PLAN_SESSION_COLORS).forEach(([colorName, palettes]) => {
+      const palette = dark ? palettes.dark : palettes.light;
+      Object.entries(palette).forEach(([property, color]) => {
+        root.style.setProperty(
+          `--learning-plan-session-${colorName}-${property}`,
+          color,
+        );
+      });
+    });
 
     // Theme class
     root.classList.toggle("dark", dark);

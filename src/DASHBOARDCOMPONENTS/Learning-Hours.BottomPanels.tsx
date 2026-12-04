@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import {
   Target,
   Check,
@@ -19,6 +19,52 @@ import Link from "next/link";
 type BottomPanelsProps =
   | { panel: "goals" }
   | { panel: "history"; history: LearningHistoryItem[] };
+
+const AnimatedPercentage = ({ value }: { value: number }) => {
+  const [displayValue, setDisplayValue] = useState(0);
+  const displayValueRef = useRef(0);
+
+  useEffect(() => {
+    const startValue = displayValueRef.current;
+    const duration = 1400;
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    let frameId = 0;
+
+    if (prefersReducedMotion) {
+      frameId = window.requestAnimationFrame(() => {
+        displayValueRef.current = value;
+        setDisplayValue(value);
+      });
+      return () => window.cancelAnimationFrame(frameId);
+    }
+
+    const startTime = window.performance.now();
+    const animate = (currentTime: number) => {
+      const progress = Math.min((currentTime - startTime) / duration, 1);
+      const easedProgress = 1 - (1 - progress) ** 3;
+      const nextValue = Math.round(
+        startValue + (value - startValue) * easedProgress,
+      );
+      displayValueRef.current = nextValue;
+      setDisplayValue(nextValue);
+
+      if (progress < 1) {
+        frameId = window.requestAnimationFrame(animate);
+      }
+    };
+
+    frameId = window.requestAnimationFrame(animate);
+    return () => window.cancelAnimationFrame(frameId);
+  }, [value]);
+
+  return (
+    <span className="absolute text-lg font-extrabold text-(--text-primary) lg:text-sm">
+      {displayValue}%
+    </span>
+  );
+};
 
 const BottomPanels = (props: BottomPanelsProps) => {
   const { panel } = props;
@@ -114,6 +160,7 @@ const BottomPanels = (props: BottomPanelsProps) => {
                     strokeWidth="9"
                   />
                   <circle
+                    key={percentage}
                     cx="52"
                     cy="52"
                     r={radius}
@@ -126,9 +173,7 @@ const BottomPanels = (props: BottomPanelsProps) => {
                     className="learning-goal-ring"
                   />
                 </svg>
-                <span className="absolute text-lg font-extrabold text-(--text-primary) lg:text-sm">
-                  {percentage}%
-                </span>
+                <AnimatedPercentage value={percentage} />
               </div>
 
               <div>

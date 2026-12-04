@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react';
 import { PieChart } from 'lucide-react';
-import { courseBreakdownData } from './LearningHours.StatCards';
+import { courseBreakdownData } from './Learning-Hours.StatCards';
 
 type ChartSegmentStyle = CSSProperties & {
   '--chart-segment-length': number;
