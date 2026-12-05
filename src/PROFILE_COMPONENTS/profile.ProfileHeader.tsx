@@ -190,7 +190,7 @@ const ProfileHeader = ({
                       <h3 className="text-sm font-semibold leading-tight sm:text-lg">
                         {value}
                       </h3>
-                      <p className="wrap-break-word text-[9px] leading-tight sm:truncate sm:text-xs">
+                      <p className="wrap-break-word text-[length:var(--font-size-9)] leading-tight sm:truncate sm:text-xs">
                         {label}
                       </p>
                     </div>
@@ -239,7 +239,7 @@ const ProfileHeader = ({
 
                 <div className="leading-tight lg:text-right">
                   <p
-                    className="text-[11px] sm:text-xs"
+                    className="text-[length:var(--font-size-11)] sm:text-xs"
                     style={{ color: "var(--text-primary)" }}
                   >
                     Member Since
@@ -276,7 +276,7 @@ const ProfileHeader = ({
                   ? "var(--accent-color)"
                   : "color-mix(in srgb, var(--accent-color) 10%, transparent)",
               }}
-              className={`flex min-w-0 flex-1 cursor-pointer items-center justify-center gap-0.5 rounded-full border border-(--accent-color) px-1 py-2 text-[10px] font-semibold whitespace-nowrap transition-all active:scale-97 sm:gap-2 sm:px-4 sm:py-3 sm:text-sm ${
+              className={`flex min-w-0 flex-1 cursor-pointer items-center justify-center gap-0.5 rounded-full border border-(--accent-color) px-1 py-2 text-[length:var(--font-size-10)] font-semibold whitespace-nowrap transition-all active:scale-97 sm:gap-2 sm:px-4 sm:py-3 sm:text-sm ${
                 active
                   ? "text-white shadow-sm"
                   : "text-(--text-secondary) hover:bg-(--page-bg)"

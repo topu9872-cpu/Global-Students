@@ -11,12 +11,14 @@ import {
   Plus,
   X,
 } from "lucide-react";
-import { ACCENTS } from "@/PROFILE_COMPONENTS/providers/appearancePreferences";
+import {
+  ACCENTS,
+  isTextScaling,
+} from "@/PROFILE_COMPONENTS/providers/appearancePreferences";
 import type { SettingsPreferenceSectionsProps } from "@/PROFILE_COMPONENTS/Profile_Types/SettingsPage";
 import {
   SettingsCard as Card,
   SettingsDropdown,
-  SettingsField as Field,
   SettingsLabel as Label,
   SettingsToggle as Toggle,
   ThemePreview,
@@ -28,8 +30,6 @@ export const SettingsPreferenceSections = ({
   dark,
   accent,
   onAppearanceChange,
-  textScaling,
-  onTextScalingChange,
 }: SettingsPreferenceSectionsProps) => {
   const [notifications, setNotifications] = useState({
     push: true,
@@ -147,8 +147,14 @@ export const SettingsPreferenceSections = ({
                 <h3 className="mb-1 text-sm font-bold">Text Scaling</h3>
                 <SettingsDropdown
                   label="Text Scaling"
-                  value={textScaling}
-                  onChange={onTextScalingChange}
+                  value={appearance.textScaling}
+                  onChange={(value) => {
+                    if (!isTextScaling(value)) {
+                      console.error("Invalid text scaling option:", value);
+                      return;
+                    }
+                    onAppearanceChange({ textScaling: value });
+                  }}
                   options={["90%", "Normal", "110%", "125%"].map((size) => ({
                     value: size,
                     label: size,
@@ -199,7 +205,7 @@ export const SettingsPreferenceSections = ({
                       {selected && <Check className="h-3 w-3 text-white" />}
                     </span>
 
-                    <span className="min-w-0 truncate text-[9px] font-medium capitalize leading-none">
+                    <span className="min-w-0 truncate text-[length:var(--font-size-9)] font-medium capitalize leading-none">
                       {color.id}
                     </span>
                   </button>

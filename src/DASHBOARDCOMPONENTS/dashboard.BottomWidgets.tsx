@@ -17,9 +17,9 @@ const BottomWidgets = () => {
       {/* 4-Card Analytics & Opportunity Row */}
 
 {/* Analytics & Opportunity Cards */}
-<div className="grid grid-cols-1 items-stretch gap-4 sm:grid-cols-2 xl:grid-cols-4">
+<div className="grid grid-cols-1 items-stretch gap-x-2 gap-y-4 sm:grid-cols-2 xl:grid-cols-4">
   {/* 1. Learning Progress */}
-  <div className="flex min-w-0 flex-col justify-between rounded-2xl border border-(--border-color) bg-(--card-bg) p-4 shadow-2xs">
+  <div className="flex min-h-52 min-w-0 flex-col justify-between rounded-2xl border border-(--border-color) bg-(--card-bg) p-4 shadow-2xs">
     <div className="mb-4 flex items-center justify-between gap-2">
       <h3 className="text-sm font-bold text-(--text-primary)">
         Learning Progress
@@ -52,7 +52,7 @@ const BottomWidgets = () => {
         </span>
       </div>
 
-      <div className="min-w-0 flex-1 space-y-2 text-[11px]">
+      <div className="min-w-0 flex-1 space-y-2 text-(length:--font-size-11)">
         {[
           { label: 'Completed', value: '72%', color: 'bg-(--accent-color)' },
           { label: 'In Progress', value: '18%', color: 'bg-(--accent-soft)' },
@@ -71,13 +71,13 @@ const BottomWidgets = () => {
       </div>
     </div>
 
-    <p className="mt-4 text-[11px] font-medium text-(--text-secondary)">
+    <p className="mt-4 text-(length:--font-size-11) font-medium text-(--text-secondary)">
       Overall Progress
     </p>
   </div>
 
   {/* 2. Today's Scrolling Time */}
-  <div className="flex min-w-0 flex-col justify-between rounded-2xl border border-(--border-color) bg-(--card-bg) p-4 shadow-2xs">
+  <div className="flex min-h-52 min-w-0 flex-col justify-between rounded-2xl border border-(--border-color) bg-(--card-bg) p-4 shadow-2xs">
     <div className="flex items-center gap-2">
       <Clock className="h-4 w-4 shrink-0 text-(--accent-color)" />
       <h3 className="text-sm font-bold text-(--text-primary)">
@@ -93,7 +93,7 @@ const BottomWidgets = () => {
         <p className="mt-1 text-xs font-semibold text-(--accent-color)">
           ↑ +18 min
         </p>
-        <p className="text-[11px] text-(--text-secondary)">
+        <p className="text-(length:--font-size-11) text-(--text-secondary)">
           than yesterday
         </p>
       </div>
@@ -117,7 +117,7 @@ const BottomWidgets = () => {
 
 
 {/* 4. Opportunity */}
-<div className="relative flex h-full min-h-48 min-w-0 flex-col justify-between overflow-hidden rounded-2xl border border-(--border-color) bg-(--accent-soft) p-4">
+<div className="relative flex h-full min-h-52 min-w-0 flex-col justify-between overflow-hidden rounded-2xl border border-(--border-color) bg-(--accent-soft) p-4">
 
   <div className="flex items-center justify-between">
     <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-(--card-bg) text-(--accent-color)">

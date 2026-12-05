@@ -136,7 +136,7 @@ const AchievementsCard: React.FC<AchievementsCardProps> = ({
           >
             {badge.icon}
           </div>
-          <span className="text-[11px] font-medium leading-tight text-(--text-secondary)">
+          <span className="text-[length:var(--font-size-11)] font-medium leading-tight text-(--text-secondary)">
             {badge.title}
           </span>
         </div>

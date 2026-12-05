@@ -17,6 +17,27 @@
   --text-secondary: #546488;
   --border-color: #e2e8f0;
 
+  --font-size-scale: 1;
+  --text-scaling-factor: 1;
+  --text-xs: calc(0.75rem * var(--font-size-scale) * var(--text-scaling-factor));
+  --text-sm: calc(0.875rem * var(--font-size-scale) * var(--text-scaling-factor));
+  --text-base: calc(1rem * var(--font-size-scale) * var(--text-scaling-factor));
+  --text-lg: calc(1.125rem * var(--font-size-scale) * var(--text-scaling-factor));
+  --text-xl: calc(1.25rem * var(--font-size-scale) * var(--text-scaling-factor));
+  --text-2xl: calc(1.5rem * var(--font-size-scale) * var(--text-scaling-factor));
+  --text-3xl: calc(1.875rem * var(--font-size-scale) * var(--text-scaling-factor));
+  --text-4xl: calc(2.25rem * var(--font-size-scale) * var(--text-scaling-factor));
+  --text-5xl: calc(3rem * var(--font-size-scale) * var(--text-scaling-factor));
+  --text-6xl: calc(3.75rem * var(--font-size-scale) * var(--text-scaling-factor));
+  --text-7xl: calc(4.5rem * var(--font-size-scale) * var(--text-scaling-factor));
+  --text-8xl: calc(6rem * var(--font-size-scale) * var(--text-scaling-factor));
+  --text-9xl: calc(8rem * var(--font-size-scale) * var(--text-scaling-factor));
+
+  --font-size-9: calc(0.5625rem * var(--font-size-scale) * var(--text-scaling-factor));
+  --font-size-10: calc(0.625rem * var(--font-size-scale) * var(--text-scaling-factor));
+  --font-size-11: calc(0.6875rem * var(--font-size-scale) * var(--text-scaling-factor));
+  --font-size-26: calc(1.625rem * var(--font-size-scale) * var(--text-scaling-factor));
+
   /* Default Sky Accent */
   --accent-color: #0284C7;
   --accent-soft: #E0F2FE;

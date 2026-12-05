@@ -232,7 +232,7 @@ const EditProfilePage = () => {
               <UserRound className="size-6" />
             </div>
             <div>
-              <h1 className="text-2xl font-bold tracking-tight sm:text-[26px]">
+              <h1 className="text-2xl font-bold tracking-tight sm:text-[length:var(--font-size-26)]">
                 Edit Profile
               </h1>
               <p className="mt-1 text-sm font-medium text-(--text-secondary)">

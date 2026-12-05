@@ -273,14 +273,14 @@ export default function CreateStudyPlanWizard({
       {/* TOP STEPPER BAR */}
       <div className="bg-(--card-bg) backdrop-blur-xs border-b border-(--border-color)">
         <div className="max-w-330 mx-auto px-6 py-4 flex items-center justify-between">
-          <div className="flex items-center gap-4 sm:gap-6">
+          <div className="flex flex-wrap items-center gap-4 sm:gap-6">
             <OneByOneBack />
 
             {/* Step 1 Indicator */}
             <button
               type="button"
               onClick={() => setStep(1)}
-              className="flex items-center gap-3 text-left"
+              className="flex min-w-0 items-center gap-3 text-left"
             >
               <span
                 className={`w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold transition ${
@@ -308,7 +308,7 @@ export default function CreateStudyPlanWizard({
             <button
               type="button"
               onClick={() => setStep(2)}
-              className="flex items-center gap-3 text-left"
+              className="flex min-w-0 items-center gap-3 text-left"
             >
               <span
                 className={`w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold transition ${

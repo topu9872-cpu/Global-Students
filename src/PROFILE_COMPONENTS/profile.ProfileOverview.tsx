@@ -39,7 +39,7 @@ const CustomChartTooltip: React.FC<CustomTooltipProps> = ({ active, payload }) =
   return (
     <div className="whitespace-nowrap rounded-lg border border-(--border-color) bg-(--card-bg) px-2.5 py-1.5 text-xs text-(--text-primary) shadow-md">
       <div className="text-center font-bold">{hours}h</div>
-      <div className="text-[10px] text-(--text-secondary)">
+      <div className="text-[length:var(--font-size-10)] text-(--text-secondary)">
         {point?.label ?? point?.month ?? ""}
       </div>
     </div>
@@ -149,7 +149,7 @@ const LearningStatsCard: React.FC<LearningStatsCardProps> = ({
           <h3 className="text-base font-semibold leading-tight">
             {value}
           </h3>
-          <p className="mt-1 whitespace-normal wrap-break-word text-[11px] font-medium opacity-70">
+          <p className="mt-1 whitespace-normal wrap-break-word text-[length:var(--font-size-11)] font-medium opacity-70">
             {label}
           </p>
         </div>
@@ -186,7 +186,7 @@ const LearningStatsCard: React.FC<LearningStatsCardProps> = ({
             dataKey="month"
             axisLine={false}
             tickLine={false}
-            tick={{ fill: "var(--text-secondary)", fontSize: 11 }}
+            tick={{ fill: "var(--text-secondary)", fontSize: "0.6875rem" }}
           />
           <YAxis
             domain={[0, 60]}
@@ -194,7 +194,7 @@ const LearningStatsCard: React.FC<LearningStatsCardProps> = ({
             tickFormatter={(value: number) => `${value}h`}
             axisLine={false}
             tickLine={false}
-            tick={{ fill: "var(--text-secondary)", fontSize: 11 }}
+            tick={{ fill: "var(--text-secondary)", fontSize: "0.6875rem" }}
           />
           <Tooltip content={<CustomChartTooltip />} />
           <Area

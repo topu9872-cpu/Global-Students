@@ -1,10 +1,11 @@
 import type { ReactNode } from "react";
-import type { ThemeMode } from "./SettingsPage";
+import type { TextScaling, ThemeMode } from "./SettingsPage";
 
 export type AppearanceProviderPreferences = {
   themeMode: ThemeMode;
   accentId: string;
   fontSize: "Small" | "Normal" | "Large";
+  textScaling: TextScaling;
   eyeProtection: boolean;
   eyeWarmth: number;
   eyeSchedule: boolean;

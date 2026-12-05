@@ -299,7 +299,7 @@ const Sidebar = ({
             {!collapsed && (
               <div className="flex items-center gap-2 px-3 pb-2 pt-1">
                 <Pin size={12} className="text-(--accent-color)" />
-                <p className="text-[10px] font-bold uppercase tracking-wider text-(--text-secondary)">
+                <p className="text-[length:var(--font-size-10)] font-bold uppercase tracking-wider text-(--text-secondary)">
                   Pinned
                 </p>
               </div>
@@ -311,7 +311,7 @@ const Sidebar = ({
 
         <section className="space-y-0.5">
           {!collapsed && (
-            <p className="px-3 pb-1.5 pt-1 text-[10px] font-bold uppercase tracking-wider text-(--text-secondary)">
+            <p className="px-3 pb-1.5 pt-1 text-[length:var(--font-size-10)] font-bold uppercase tracking-wider text-(--text-secondary)">
               Recent Chats
             </p>
           )}
@@ -384,10 +384,10 @@ const Sidebar = ({
                 Premium Access
               </h2>
             </div>
-            <p className="mt-1 text-[10px] leading-4 text-(--text-secondary)">
+            <p className="mt-1 text-[length:var(--font-size-10)] leading-4 text-(--text-secondary)">
               Unlock more features &amp; opportunities.
             </p>
-            <ul className="mt-1 flex flex-wrap gap-x-2 gap-y-1 text-[10px] text-(--text-primary)">
+            <ul className="mt-1 flex flex-wrap gap-x-2 gap-y-1 text-[length:var(--font-size-10)] text-(--text-primary)">
               <li className="flex items-center gap-1 whitespace-nowrap">
                 <Check className="h-3 w-3 shrink-0 text-(--accent-color)" />
                 Advanced AI Tools
@@ -403,7 +403,7 @@ const Sidebar = ({
             </ul>
             <Link
               href="/pricing"
-              className="mt-2 inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-yellow-500 px-3 py-1.5 text-[11px] font-bold text-white transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-500 focus-visible:ring-offset-2"
+              className="mt-2 inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-yellow-500 px-3 py-1.5 text-[length:var(--font-size-11)] font-bold text-white transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-500 focus-visible:ring-offset-2"
             >
               Go Premium
               <ArrowRight className="h-3 w-3" />

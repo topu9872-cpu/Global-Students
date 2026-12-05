@@ -368,7 +368,7 @@ const EditProfileForm = ({
                       }
                       placeholder="Tell people a little about yourself..."
                     />
-                    <span className="pointer-events-none absolute bottom-2.5 right-3 text-[11px] text-(--text-secondary)">
+                    <span className="pointer-events-none absolute bottom-2.5 right-3 text-[length:var(--font-size-11)] text-(--text-secondary)">
                       {form.bio.length}/500
                     </span>
                   </div>

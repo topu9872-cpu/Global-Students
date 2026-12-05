@@ -221,7 +221,7 @@ export default function LearningPlanSchedule({
                     >
                       <div className="text-xs font-bold">{d.day}</div>
                       <div
-                        className={`text-[11px] ${
+                        className={`text-[length:var(--font-size-11)] ${
                           d.isSelected
                             ? 'text-white/80'
                             : 'text-(--text-secondary)'
@@ -273,14 +273,14 @@ export default function LearningPlanSchedule({
                                 }}
                               >
                                 <p
-                                  className="flex items-center gap-1.5 text-[10px] font-semibold leading-tight"
+                                  className="flex items-center gap-1.5 text-[length:var(--font-size-10)] font-semibold leading-tight"
                                   style={{ color: SESSION_STYLES[session.color].text }}
                                 >
                                   
                                   {session.title}
                                 </p>
                                 <p
-                                  className="mt-0.5 text-[9px] font-medium"
+                                  className="mt-0.5 text-[length:var(--font-size-9)] font-medium"
                                   style={{ color: SESSION_STYLES[session.color].muted }}
                                 >
                                   {session.timeRange}
@@ -375,7 +375,7 @@ export default function LearningPlanSchedule({
                           </div>
 
                           <span
-                            className={`shrink-0 rounded-md px-2 py-1 text-[10px] font-semibold ${
+                            className={`shrink-0 rounded-md px-2 py-1 text-[length:var(--font-size-10)] font-semibold ${
                               item.status === 'completed'
                                 ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
                                 : item.status === 'in-progress'

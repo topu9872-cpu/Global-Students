@@ -61,15 +61,7 @@ const HomePage = () => {
                   <ArrowRight className="h-4 w-4" />
                 </Link>
 
-                <button
-                  type="button"
-                  className="inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-white/80 sm:bg-transparent px-4 py-2 text-sm font-semibold text-[#0B224B] hover:bg-slate-50 sm:hover:bg-white/60 transition sm:text-base"
-                >
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-sky-600 text-white shadow-sm">
-                    <Play className="ml-0.5 h-3.5 w-3.5 fill-white" />
-                  </span>
-                  <span>Watch Demo</span>
-                </button>
+              
               </div>
 
               {/* Social Proof */}

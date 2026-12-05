@@ -126,7 +126,7 @@ const NotificationsDropdown = ({
               {notification.title}
             </span>
             <span
-              className={`rounded-full px-2 py-0.5 text-[10px] font-medium ${
+              className={`rounded-full px-2 py-0.5 text-[length:var(--font-size-10)] font-medium ${
                 notification.read
                   ? "bg-(--page-bg) text-(--text-secondary)"
                   : "bg-(--accent-soft) text-(--accent-color)"
@@ -138,7 +138,7 @@ const NotificationsDropdown = ({
           <span className="mt-1 block text-xs leading-relaxed text-(--text-secondary)">
             {notification.description}
           </span>
-          <span className="mt-1.5 block text-[11px] text-(--text-secondary)">
+          <span className="mt-1.5 block text-[length:var(--font-size-11)] text-(--text-secondary)">
             {notification.time}
           </span>
         </span>
@@ -167,7 +167,7 @@ const NotificationsDropdown = ({
       >
         <Bell className={iconClassName} />
         {unreadCount > 0 && (
-          <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-(--accent-color) px-1 text-[10px] font-bold text-white">
+          <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-(--accent-color) px-1 text-[length:var(--font-size-10)] font-bold text-white">
             {unreadCount}
           </span>
         )}

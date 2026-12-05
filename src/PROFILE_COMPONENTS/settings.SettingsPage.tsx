@@ -22,13 +22,6 @@ import type {
 import { GeneralSettingsSection } from "@/PROFILE_COMPONENTS/settings.SettingsSections";
 import { SettingsPreferenceSections } from "@/PROFILE_COMPONENTS/settings.SettingsPreferenceSections";
 
-const TEXT_SCALE_CLASSES: Record<string, string> = {
-  "90%": "text-[92%]",
-  Normal: "text-base",
-  "110%": "text-[106%]",
-  "125%": "text-[114%]",
-};
-
 const getInitialAppearance = (): AppearancePreferences => {
   try {
     return readAppearancePreferences();
@@ -60,7 +53,6 @@ const SettingsPage = () => {
       window.matchMedia("(prefers-color-scheme: dark)").matches,
   );
   const preferencesLoaded = useHydrated();
-  const [textScaling, setTextScaling] = useState("Normal");
 
   const updateAppearance = (patch: Partial<AppearancePreferences>) =>
     setAppearance((current) => ({ ...current, ...patch }));
@@ -102,7 +94,6 @@ const SettingsPage = () => {
   const selectedAccent =
     ACCENTS.find((item) => item.id === appearance.accentId) ?? ACCENTS[1];
   const accent = dark ? selectedAccent.darkHex : selectedAccent.lightHex;
-  const textScale = TEXT_SCALE_CLASSES[textScaling] ?? "text-base";
 
   if (!preferencesLoaded) {
     return (
@@ -115,7 +106,7 @@ const SettingsPage = () => {
 
   return (
     <main
-      className={`min-h-screen px-4  font-sans transition-colors sm:px-6 lg:px-8 ${textScale} ${
+      className={`min-h-screen px-4 font-sans transition-colors sm:px-6 lg:px-8 ${
         dark ? "bg-[#090F1E] text-slate-100" : "bg-[#EEF3FC] text-[#0F1B3D]"
       }`}
     >
@@ -145,7 +136,7 @@ const SettingsPage = () => {
           </div>
           <div>
             <h1
-              className={`text-2xl font-bold tracking-tight sm:text-[26px] ${
+              className={`text-2xl font-bold tracking-tight sm:text-(length:--font-size-26) ${
                 dark ? "text-white" : "text-[#0B1536]"
               }`}
             >
@@ -173,8 +164,6 @@ const SettingsPage = () => {
             dark={dark}
             accent={accent}
             onAppearanceChange={updateAppearance}
-            textScaling={textScaling}
-            onTextScalingChange={setTextScaling}
           />
         </div>
         <footer

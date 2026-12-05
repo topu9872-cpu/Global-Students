@@ -42,8 +42,17 @@ const appearanceBootstrap = `try {
       )
     );
   });
-  root.style.fontSize = preferences.fontSize === "Small" ? "14px" :
-    preferences.fontSize === "Large" ? "18px" : "16px";
+  root.style.setProperty(
+    "--font-size-scale",
+    preferences.fontSize === "Small" ? "0.875" :
+      preferences.fontSize === "Large" ? "1.125" : "1"
+  );
+  root.style.setProperty(
+    "--text-scaling-factor",
+    preferences.textScaling === "90%" ? "0.9" :
+      preferences.textScaling === "110%" ? "1.1" :
+        preferences.textScaling === "125%" ? "1.25" : "1"
+  );
   root.classList.toggle("dark", dark);
   root.dataset.theme = dark ? "dark" : "light";
 } catch {}`;

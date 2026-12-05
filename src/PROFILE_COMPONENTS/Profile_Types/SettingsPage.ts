@@ -9,11 +9,13 @@ export type GeneralSettings = {
 };
 
 export type ThemeMode = "light" | "dark" | "system";
+export type TextScaling = "90%" | "Normal" | "110%" | "125%";
 
 export type AppearancePreferences = {
   themeMode: ThemeMode;
   accentId: string;
   fontSize: string;
+  textScaling: TextScaling;
   eyeProtection: boolean;
   eyeWarmth: number;
   eyeSchedule: boolean;
@@ -88,6 +90,4 @@ export type SettingsPreferenceSectionsProps = {
   dark: boolean;
   accent: string;
   onAppearanceChange: (patch: Partial<AppearancePreferences>) => void;
-  textScaling: string;
-  onTextScalingChange: (value: string) => void;
 };

@@ -110,7 +110,7 @@ export default function LearningPlanGoalsTasks({
                   {goal.title}
                 </h4>
                 <div className="mt-1.5 flex items-center gap-3">
-                  <span className="shrink-0 text-[11px] text-(--text-secondary)">
+                  <span className="shrink-0 text-[length:var(--font-size-11)] text-(--text-secondary)">
                     Target: {goal.targetDate}
                   </span>
                   <div
@@ -210,7 +210,7 @@ export default function LearningPlanGoalsTasks({
                   <span>{task.dueDate}</span>
                 </div>
                 <span
-                  className={`px-2.5 py-0.5 rounded-md text-[11px] font-bold min-w-16 text-center ${
+                  className={`px-2.5 py-0.5 rounded-md text-[length:var(--font-size-11)] font-bold min-w-16 text-center ${
                     PRIORITY_STYLES[task.priority]
                   }`}
                 >

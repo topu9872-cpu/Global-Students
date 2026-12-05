@@ -220,13 +220,25 @@ export const AppearanceProvider = ({
 
     root.dataset.theme = dark ? "dark" : "light";
 
-    // Font size
-    root.style.fontSize =
+    root.style.removeProperty("font-size");
+    root.style.setProperty(
+      "--font-size-scale",
       preferences.fontSize === "Small"
-        ? "14px"
+        ? "0.875"
         : preferences.fontSize === "Large"
-          ? "18px"
-          : "16px";
+          ? "1.125"
+          : "1",
+    );
+    root.style.setProperty(
+      "--text-scaling-factor",
+      preferences.textScaling === "90%"
+        ? "0.9"
+        : preferences.textScaling === "110%"
+          ? "1.1"
+          : preferences.textScaling === "125%"
+            ? "1.25"
+            : "1",
+    );
 
     // Eye Protection
     root.style.setProperty(
@@ -241,6 +253,7 @@ export const AppearanceProvider = ({
     accentColor,
     accentSoft,
     preferences.fontSize,
+    preferences.textScaling,
     preferences.eyeWarmth,
     eyeActive,
   ]);

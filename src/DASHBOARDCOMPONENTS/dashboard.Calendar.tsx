@@ -26,13 +26,14 @@ const DashboardCalendar = () => {
   }, []);
 
   const weekAnchor = selectedDate;
+  const daysSinceMonday = (weekAnchor.getDay() + 6) % 7;
   const weekStart = new Date(
     weekAnchor.getFullYear(),
     weekAnchor.getMonth(),
-    weekAnchor.getDate() - 3,
+    weekAnchor.getDate() - daysSinceMonday,
   );
   const weekDays = Array.from(
-    { length: 7 },
+    { length: 21 },
     (_, index) =>
       new Date(
         weekStart.getFullYear(),
@@ -57,7 +58,7 @@ const DashboardCalendar = () => {
 
   return (
     <>
-        <div className="bg-(--card-bg) h-48 min-h-48 rounded-2xl p-4 border border-(--border-color) shadow-2xs flex flex-col justify-between">
+        <div className="bg-(--card-bg) h-full min-h-52 rounded-2xl p-4 border border-(--border-color) shadow-2xs flex flex-col justify-between">
         <div className="flex items-center justify-between">
           <div className="flex min-w-0 items-center gap-2">
             <CalendarIcon className="w-4 h-4 text-(--accent-color)" />
@@ -74,7 +75,7 @@ const DashboardCalendar = () => {
             >
               <ChevronLeft className="h-3.5 w-3.5" />
             </button>
-            <span className="text-[11px] font-semibold text-(--text-secondary)">
+            <span className="text-(length:--font-size-11) font-semibold text-(--text-secondary)">
               {compactMonthLabel}
             </span>
             <button
@@ -86,6 +87,17 @@ const DashboardCalendar = () => {
               <ChevronRight className="h-3.5 w-3.5" />
             </button>
           </div>
+        </div>
+
+        <div
+          aria-hidden="true"
+          className="grid grid-cols-7 gap-1 text-center text-(length:--font-size-10) font-medium text-(--text-secondary)"
+        >
+          {weekDays.slice(0, 7).map((date) => (
+            <span key={`weekday-${date.getDay()}`}>
+              {date.toLocaleDateString("en-US", { weekday: "short" })}
+            </span>
+          ))}
         </div>
 
         <div className="grid grid-cols-7 gap-1 text-center">
@@ -108,9 +120,6 @@ const DashboardCalendar = () => {
                 onClick={() => setSelectedDate(date)}
                 className="flex flex-col items-center rounded-xl py-1 transition-colors hover:bg-(--accent-soft)"
               >
-                <span className="mb-1 text-[10px] font-medium text-(--text-secondary)">
-                  {date.toLocaleDateString("en-US", { weekday: "short" })}
-                </span>
                 <span
                   className={`flex h-7 w-7 items-center justify-center rounded-full text-xs font-bold ${
                     isSelected

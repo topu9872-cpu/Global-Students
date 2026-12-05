@@ -72,7 +72,7 @@ export default function CreatePlanScheduleReview({
                   Study Days
                 </h3>
               </div>
-              <span className="rounded-full bg-(--accent-soft) px-2 py-0.5 text-[11px] font-semibold text-(--accent-color)">
+              <span className="rounded-full bg-(--accent-soft) px-2 py-0.5 text-[length:var(--font-size-11)] font-semibold text-(--accent-color)">
                 {formData.studyDays.length} of 7 selected
               </span>
             </div>
@@ -107,7 +107,7 @@ export default function CreatePlanScheduleReview({
                     >
                       {active && <Check className="h-2.5 w-2.5 stroke-3" />}
                     </span>
-                    <span className="text-[10px] font-bold sm:text-xs">
+                    <span className="text-[length:var(--font-size-10)] font-bold sm:text-xs">
                       {d.day}
                     </span>
                   </button>
@@ -124,7 +124,7 @@ export default function CreatePlanScheduleReview({
                           Daily Study Hours
                         </h3>
                       </div>
-                      <p className="mb-2 mt-0.5 text-[11px] text-(--text-secondary)">
+                      <p className="mb-2 mt-0.5 text-[length:var(--font-size-11)] text-(--text-secondary)">
                         How many hours per day?
                       </p>
 
@@ -158,7 +158,7 @@ export default function CreatePlanScheduleReview({
                           Preferred Study Time
                         </h3>
                       </div>
-                      <p className="mb-2 mt-0.5 text-[11px] text-(--text-secondary)">
+                      <p className="mb-2 mt-0.5 text-[length:var(--font-size-11)] text-(--text-secondary)">
                         Your ideal study time
                       </p>
                       <div className="relative">
@@ -193,7 +193,7 @@ export default function CreatePlanScheduleReview({
                           Break Duration
                         </h3>
                       </div>
-                      <p className="mb-2 mt-0.5 text-[11px] text-(--text-secondary)">
+                      <p className="mb-2 mt-0.5 text-[length:var(--font-size-11)] text-(--text-secondary)">
                         Break between study sessions
                       </p>
                       <select
@@ -225,7 +225,7 @@ export default function CreatePlanScheduleReview({
                             Reminder Settings
                           </h3>
                         </div>
-                        <p className="mt-0.5 text-[11px] text-(--text-secondary)">
+                        <p className="mt-0.5 text-[length:var(--font-size-11)] text-(--text-secondary)">
                           Get notified about your study plan
                         </p>
                       </div>
@@ -368,7 +368,7 @@ export default function CreatePlanScheduleReview({
                       <button
                         type="button"
                         onClick={() => setStep(1)}
-                        className="inline-flex items-center gap-1 rounded-lg border border-(--border-color) bg-(--card-bg) px-2 py-1 text-[11px] font-semibold text-(--text-primary) transition hover:border-(--accent-color) hover:text-(--accent-color) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--accent-color)"
+                        className="inline-flex items-center gap-1 rounded-lg border border-(--border-color) bg-(--card-bg) px-2 py-1 text-[length:var(--font-size-11)] font-semibold text-(--text-primary) transition hover:border-(--accent-color) hover:text-(--accent-color) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--accent-color)"
                       >
                         <Pencil className="h-3 w-3 text-(--accent-color)" />
                         Edit
@@ -377,7 +377,7 @@ export default function CreatePlanScheduleReview({
 
                     <div className="grid grid-cols-2 gap-x-3 gap-y-2">
                       <div className="min-w-0">
-                        <span className="block text-[10px] font-medium text-(--text-secondary)">
+                        <span className="block text-[length:var(--font-size-10)] font-medium text-(--text-secondary)">
                           Name
                         </span>
                         <span className="mt-0.5 block wrap-break-word text-xs font-semibold text-(--text-primary)">
@@ -386,17 +386,17 @@ export default function CreatePlanScheduleReview({
                       </div>
 
                       <div className="min-w-0">
-                        <span className="block text-[10px] font-medium text-(--text-secondary)">
+                        <span className="block text-[length:var(--font-size-10)] font-medium text-(--text-secondary)">
                           Type
                         </span>
-                        <span className="mt-0.5 inline-flex w-fit items-center gap-1 rounded-full bg-(--accent-soft) px-2 py-0.5 text-[11px] font-semibold text-(--accent-color)">
+                        <span className="mt-0.5 inline-flex w-fit items-center gap-1 rounded-full bg-(--accent-soft) px-2 py-0.5 text-[length:var(--font-size-11)] font-semibold text-(--accent-color)">
                           <GraduationCap className="h-3 w-3" />
                           {formData.planType}
                         </span>
                       </div>
 
                       <div className="min-w-0">
-                        <span className="block text-[10px] font-medium text-(--text-secondary)">
+                        <span className="block text-[length:var(--font-size-10)] font-medium text-(--text-secondary)">
                           Goal
                         </span>
                         <span className="mt-0.5 block wrap-break-word text-xs font-semibold text-(--text-primary)">
@@ -405,7 +405,7 @@ export default function CreatePlanScheduleReview({
                       </div>
 
                       <div className="min-w-0">
-                        <span className="block text-[10px] font-medium text-(--text-secondary)">
+                        <span className="block text-[length:var(--font-size-10)] font-medium text-(--text-secondary)">
                           Target
                         </span>
                         <span className="mt-0.5 flex items-start gap-1 text-xs font-semibold text-(--text-primary)">
@@ -435,13 +435,13 @@ export default function CreatePlanScheduleReview({
                         {formData.selectedSubjects.slice(0, 3).map((subj) => (
                           <span
                             key={subj.subjectId}
-                            className="rounded-full border border-(--border-color) bg-(--card-bg) px-2.5 py-1 text-[11px] font-semibold text-(--text-primary)"
+                            className="rounded-full border border-(--border-color) bg-(--card-bg) px-2.5 py-1 text-[length:var(--font-size-11)] font-semibold text-(--text-primary)"
                           >
                             {subj.name}
                           </span>
                         ))}
                         {formData.selectedSubjects.length > 3 && (
-                          <span className="rounded-full bg-(--accent-soft) px-2.5 py-1 text-[11px] font-semibold text-(--accent-color)">
+                          <span className="rounded-full bg-(--accent-soft) px-2.5 py-1 text-[length:var(--font-size-11)] font-semibold text-(--accent-color)">
                             +{formData.selectedSubjects.length - 3} more
                           </span>
                         )}
@@ -473,7 +473,7 @@ export default function CreatePlanScheduleReview({
                       <span>{formatStudyDaysSummary()}</span>
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-(--text-secondary)">
+                    <div className="flex flex-wrap items-center gap-1.5 text-[length:var(--font-size-11)] text-(--text-secondary)">
                       <Sun className="h-3.5 w-3.5 shrink-0 text-(--accent-color)" />
                       <span>{formData.preferredStudyTime}</span>
                       <span>·</span>

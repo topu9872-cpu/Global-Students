@@ -142,7 +142,7 @@ const StatsColumn = () => {
         <Link
           href={stat.href}
           key={stat.id}
-          className="group flex h-16 min-w-0 cursor-pointer items-center justify-between gap-1.5 rounded-xl border border-(--border-color) bg-(--card-bg) p-2 shadow-2xs transition-all hover:-translate-y-0.5 hover:border-(--accent-color)/40 hover:bg-(--accent-soft) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--accent-color)"
+          className="group flex min-h-16 min-w-0 cursor-pointer items-center justify-between gap-1.5 rounded-xl border border-(--border-color) bg-(--card-bg) p-2 shadow-2xs transition-all hover:-translate-y-0.5 hover:border-(--accent-color)/40 hover:bg-(--accent-soft) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--accent-color)"
         >
           <div className="flex min-w-0 items-center gap-2">
             <div
@@ -151,13 +151,13 @@ const StatsColumn = () => {
               <stat.icon className="h-4 w-4" />
             </div>
             <div className="min-w-0">
-              <p className="truncate text-[10px] font-semibold text-(--text-secondary)">
+              <p className="truncate text-[length:var(--font-size-10)] font-semibold text-(--text-secondary)">
                 {stat.label}
               </p>
               <p className="mt-0.5 text-base font-bold leading-tight text-(--text-primary)">
                 {stat.value}
               </p>
-              <p className="mt-0.5 truncate text-[9px] font-semibold text-(--accent-color)">
+              <p className="mt-0.5 truncate text-[length:var(--font-size-9)] font-semibold text-(--accent-color)">
                 {stat.trend}
               </p>
             </div>
@@ -176,7 +176,7 @@ const StatsColumn = () => {
         onMouseLeave={() => setIsAdvertisementHovered(false)}
       >
         <div className="flex items-center justify-between">
-          <span className="text-[9px] font-bold uppercase tracking-[0.14em] text-(--text-secondary)">
+          <span className="text-[length:var(--font-size-9)] font-bold uppercase tracking-[0.14em] text-(--text-secondary)">
             Featured · {activeAdvertisement + 1} of {advertisements.length}
           </span>
           <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-(--accent-soft) text-(--accent-color)">
@@ -187,10 +187,10 @@ const StatsColumn = () => {
           key={activeAdvertisement}
           className="mt-2 motion-safe:animate-[ad-content-enter_450ms_cubic-bezier(0.22,1,0.36,1)_both]"
         >
-          <h3 className="line-clamp-2 min-h-8 text-xs font-bold leading-4 text-(--text-primary)">
+          <h3 className="text-xs font-bold leading-tight text-(--text-primary)">
             {advertisement.title}
           </h3>
-          <p className="mt-1 line-clamp-2 min-h-8 text-[10px] leading-4 text-(--text-secondary)">
+          <p className="mt-1 text-[length:var(--font-size-10)] leading-tight text-(--text-secondary)">
             {advertisement.description}
           </p>
         </div>
@@ -198,7 +198,7 @@ const StatsColumn = () => {
           <Link
             key={activeAdvertisement}
             href={advertisement.href}
-            className="inline-flex min-w-0 items-center gap-1 truncate text-[10px] font-semibold text-(--accent-color) hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--accent-color) motion-safe:animate-[ad-content-enter_450ms_cubic-bezier(0.22,1,0.36,1)_both]"
+            className="inline-flex min-w-0 items-center gap-1 truncate text-[length:var(--font-size-10)] font-semibold text-(--accent-color) hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--accent-color) motion-safe:animate-[ad-content-enter_450ms_cubic-bezier(0.22,1,0.36,1)_both]"
           >
             {advertisement.linkText}
             <ArrowRight className="h-3 w-3" />

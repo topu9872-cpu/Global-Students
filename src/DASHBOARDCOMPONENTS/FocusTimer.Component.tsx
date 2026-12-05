@@ -151,7 +151,7 @@ const FocusTimer = ({
               : "Independent study"}
           </p>
         </div>
-        <span className="shrink-0 rounded-full bg-(--accent-soft) px-2.5 py-1 text-[11px] font-semibold text-(--accent-color)">
+        <span className="shrink-0 rounded-full bg-(--accent-soft) px-2.5 py-1 text-[length:var(--font-size-11)] font-semibold text-(--accent-color)">
           {snapshot.hydrated ? MODE_LABELS[snapshot.mode] : "Loading"}
         </span>
       </header>
@@ -211,7 +211,7 @@ const FocusTimer = ({
             </span>
             <span
               className={`mt-1 font-medium text-(--text-secondary) ${
-                isCompact ? "text-xs" : "text-[10px]"
+                isCompact ? "text-xs" : "text-[length:var(--font-size-10)]"
               }`}
             >
               Session {sessionNumber} of 4

@@ -505,7 +505,7 @@ const VideoPlayer = ({
             {hoverTime !== null && duration > 0 && (
               <>
                 <span
-                  className="pointer-events-none absolute bottom-full z-10 mb-1 -translate-x-1/2 whitespace-nowrap rounded bg-black/90 px-2 py-1 text-[11px] leading-tight text-white shadow"
+                  className="pointer-events-none absolute bottom-full z-10 mb-1 -translate-x-1/2 whitespace-nowrap rounded bg-black/90 px-2 py-1 text-[length:var(--font-size-11)] leading-tight text-white shadow"
                   style={{
                     left: `${Math.min(95, Math.max(5, (hoverTime / duration) * 100))}%`,
                   }}

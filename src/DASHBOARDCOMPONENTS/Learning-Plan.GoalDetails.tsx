@@ -422,7 +422,7 @@ export default async function LearningPlanDetails({
                     <p className="mt-0.5 text-xs leading-5 text-(--text-secondary)">
                       {activity.detail}
                     </p>
-                    <p className="mt-1 text-[11px] font-medium text-(--accent-color)">
+                    <p className="mt-1 text-[length:var(--font-size-11)] font-medium text-(--accent-color)">
                       {activity.date}
                     </p>
                   </div>

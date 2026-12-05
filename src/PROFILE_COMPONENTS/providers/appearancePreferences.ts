@@ -1,24 +1,25 @@
 import type { AppearanceProviderPreferences } from "@/PROFILE_COMPONENTS/Profile_Types/AppearanceProvider";
-import type { ThemeMode } from "@/PROFILE_COMPONENTS/Profile_Types/SettingsPage";
+import type {
+  TextScaling,
+  ThemeMode,
+} from "@/PROFILE_COMPONENTS/Profile_Types/SettingsPage";
 
 export const APPEARANCE_KEY = "global-students-appearance";
 
-
-
 export const ACCENTS = [
-{
-  id: "sky",
-  hex: "#0284C7",
-  lightHex: "#0284C7",
-  darkHex: "#38BDF8",
-  lightSoft: "#E0F2FE",
-  darkSoft: "#082F49",
-},
+  {
+    id: "sky",
+    hex: "#0284C7",
+    lightHex: "#0284C7",
+    darkHex: "#38BDF8",
+    lightSoft: "#E0F2FE",
+    darkSoft: "#082F49",
+  },
   {
     id: "blue",
     hex: "#1456F5",
     lightHex: "#1456F5",
-    darkHex: "#6688B8",
+    darkHex: "#7DA5FF",
     lightSoft: "#DBEAFE",
     darkSoft: "#1C293B",
   },
@@ -26,7 +27,7 @@ export const ACCENTS = [
     id: "pink",
     hex: "#EC4899",
     lightHex: "#EC4899",
-    darkHex: "#B47796",
+    darkHex: "#F472B6",
     lightSoft: "#FCE7F3",
     darkSoft: "#30202A",
   },
@@ -34,23 +35,23 @@ export const ACCENTS = [
     id: "purple",
     hex: "#8B5CF6",
     lightHex: "#8B5CF6",
-    darkHex: "#8A76B2",
+    darkHex: "#B69AFF",
     lightSoft: "#EDE9FE",
     darkSoft: "#292238",
   },
- {
-  id: "green",
-  hex: "#10B981",
-  lightHex: "#10B981",
-  darkHex: "#4FAD83",
-  lightSoft: "#D1FAE5",
-  darkSoft: "#1D2B22",
-},
+  {
+    id: "green",
+    hex: "#10B981",
+    lightHex: "#10B981",
+    darkHex: "#6EE7B7",
+    lightSoft: "#D1FAE5",
+    darkSoft: "#1D2B22",
+  },
   {
     id: "orange",
     hex: "#FB923C",
     lightHex: "#FB923C",
-    darkHex: "#B58A60",
+    darkHex: "#FDBA74",
     lightSoft: "#FFEDD5",
     darkSoft: "#30251B",
   },
@@ -123,12 +124,11 @@ export const LEARNING_PLAN_SESSION_COLORS = {
   },
 } as const;
 
-
-
 export const DEFAULT_APPEARANCE = {
   themeMode: "light",
   accentId: "blue",
   fontSize: "Normal",
+  textScaling: "Normal",
   eyeProtection: false,
   eyeWarmth: 40,
   eyeSchedule: false,
@@ -143,6 +143,12 @@ const isFontSize = (
   value: unknown,
 ): value is AppearanceProviderPreferences["fontSize"] =>
   value === "Small" || value === "Normal" || value === "Large";
+
+export const isTextScaling = (value: unknown): value is TextScaling =>
+  value === "90%" ||
+  value === "Normal" ||
+  value === "110%" ||
+  value === "125%";
 
 export const normalizeAppearancePreferences = (
   value: unknown,
@@ -162,6 +168,9 @@ export const normalizeAppearancePreferences = (
     fontSize: isFontSize(data.fontSize)
       ? data.fontSize
       : DEFAULT_APPEARANCE.fontSize,
+    textScaling: isTextScaling(data.textScaling)
+      ? data.textScaling
+      : DEFAULT_APPEARANCE.textScaling,
     eyeProtection:
       typeof data.eyeProtection === "boolean"
         ? data.eyeProtection

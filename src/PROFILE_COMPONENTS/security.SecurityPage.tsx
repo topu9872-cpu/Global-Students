@@ -45,7 +45,7 @@ const SecurityHeader: React.FC<SecurityHeaderProps> = ({ lastChecked }) => (
         <div className="text-xs font-bold text-emerald-700 leading-tight">
           Your account is secure
         </div>
-        <div className="mt-0.5 text-[11px] leading-tight text-(--text-secondary)">
+        <div className="mt-0.5 text-[length:var(--font-size-11)] leading-tight text-(--text-secondary)">
           Last checked: {lastChecked}
         </div>
       </div>
@@ -123,7 +123,7 @@ const PasswordAuthCard: React.FC<PasswordAuthCardProps> = ({
                 {recoveryEmail}
               </span>
               {isEmailVerified && (
-                <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-2 py-0.5 text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">
+                <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-2 py-0.5 text-[length:var(--font-size-11)] font-semibold text-emerald-600 dark:text-emerald-400">
                   <FiCheck className="w-3 h-3 stroke-[2.5]" />
                   Verified
                 </span>
