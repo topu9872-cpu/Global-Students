@@ -46,3 +46,10 @@ export interface PlanFormData {
     studySessionAlerts: boolean;
   };
 }
+
+export interface PlanEditGoal {
+  id: string;
+  title: string;
+  targetDate: string;
+  progress: number;
+}

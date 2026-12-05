@@ -2,10 +2,13 @@
 
 import React, { useState } from "react";
 import { ArrowLeft, ArrowRight, Check, Rocket, Sparkles } from "lucide-react";
+import { useRouter } from "next/navigation";
 import type {
   PlanFormData,
+  PlanEditGoal,
   SubjectOption,
 } from "@/DASHBOARDCOMPONENTS/Dashboard_Types.ts/CreatePlan";
+import { saveLearningGoalUpdate } from "./Learning-Plan.GoalChanges";
 import OneByOneBack from "@/COMPONENTS/Shere/One_by_one_back";
 import CreatePlanScheduleReview, {
   WEEK_DAYS,
@@ -14,19 +17,45 @@ import CreatePlanSetupStep, {
   AVAILABLE_SUBJECTS,
 } from "./Create-Plan.SetupStep";
 
-export default function CreateStudyPlanWizard() {
+type CreateStudyPlanWizardProps = {
+  editGoal?: PlanEditGoal | null;
+};
+
+function toDateInputValue(value: string) {
+  if (/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+    return value;
+  }
+
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) {
+    return value;
+  }
+
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
+export default function CreateStudyPlanWizard({
+  editGoal = null,
+}: CreateStudyPlanWizardProps) {
+  const router = useRouter();
   const [step, setStep] = useState<1 | 2>(1);
   const [subjectsList, setSubjectsList] =
     useState<SubjectOption[]>(AVAILABLE_SUBJECTS);
   const [isAddingSubject, setIsAddingSubject] = useState(false);
   const [customSubjectName, setCustomSubjectName] = useState("");
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState("");
 
   const [formData, setFormData] = useState<PlanFormData>({
-    planName: "",
+    planName: editGoal?.title ?? "",
     planType: "Academic",
     studyGoal: "",
-    targetCompletionDate: "",
+    targetCompletionDate: editGoal
+      ? toDateInputValue(editGoal.targetDate)
+      : "",
     description: "",
     selectedSubjects: [
       {
@@ -177,6 +206,33 @@ export default function CreateStudyPlanWizard() {
   };
 
   const handleFinalSubmit = () => {
+    if (editGoal) {
+      const title = formData.planName.trim();
+      const targetDate = formData.targetCompletionDate.trim();
+      if (!title || !targetDate) {
+        setSubmitError("Enter a plan name and target completion date.");
+        return;
+      }
+
+      setSubmitError("");
+      saveLearningGoalUpdate(editGoal.id, {
+        title,
+        targetDate,
+        progress: editGoal.progress,
+      });
+
+      const query = new URLSearchParams({
+        title,
+        targetDate,
+        progress: String(editGoal.progress),
+      });
+      router.push(
+        `/learning-plan/goals/${encodeURIComponent(editGoal.id)}?${query.toString()}`,
+      );
+      return;
+    }
+
+    setSubmitError("");
     setIsSubmitted(true);
   };
 
@@ -335,11 +391,16 @@ export default function CreateStudyPlanWizard() {
               className="px-7 py-3 rounded-full bg-(--accent-color) hover:brightness-90 text-white text-xs font-extrabold flex items-center gap-2 shadow-sm transition"
             >
               <Rocket className="w-4 h-4 text-white/80" />
-              Create My Plan
+              {editGoal ? "Save Changes" : "Create My Plan"}
               <ArrowRight className="w-4 h-4" />
             </button>
           )}
         </footer>
+        {submitError && (
+          <p className="mt-3 text-right text-sm font-medium text-red-600">
+            {submitError}
+          </p>
+        )}
       </main>
     </div>
   );
