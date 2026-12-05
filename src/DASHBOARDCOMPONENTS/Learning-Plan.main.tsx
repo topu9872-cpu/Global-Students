@@ -18,6 +18,7 @@ import {
   useCurrentDate,
   useLearningSchedule,
 } from "./Learning-Plan.ScheduleStore";
+import Link from "next/link";
 
 const WEEKDAYS = [
   "Monday",
@@ -191,13 +192,13 @@ export default function LearningPlannerPage({
             </div>
           </div>
           <div className="flex items-center gap-2">
-            <button
-              type="button"
+            <Link
+              href={'/create-plan'}
               className="inline-flex h-10 items-center gap-2 rounded-xl bg-(--accent-color) px-3 text-xs font-semibold text-white shadow-sm transition hover:brightness-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--accent-color) focus-visible:ring-offset-2 sm:px-4 sm:text-sm"
             >
               <Plus className="h-4 w-4" />
               Create New Plan
-            </button>
+            </Link>
             <button
               type="button"
               aria-haspopup="dialog"

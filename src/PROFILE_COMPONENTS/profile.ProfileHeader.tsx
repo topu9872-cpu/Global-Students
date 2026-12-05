@@ -121,7 +121,7 @@ const ProfileHeader = ({
           {/* Profile Content */}
           <div className="relative z-30 grid w-full grid-cols-1 gap-4 px-3 py-4 sm:gap-5 sm:px-6 sm:py-6 lg:grid-cols-[minmax(0,1fr)_14rem] lg:items-center lg:px-8">
             <div className="relative min-w-0 space-y-4 sm:space-y-5">
-              <div className="absolute left-0 top-0 z-40">
+              <div className="flex justify-start">
                 <OneByOneBack />
               </div>
 
