@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useMemo, useState, useSyncExternalStore } from "react";
+import Link from "next/link";
 import {
   ArrowRight,
   Calendar,
@@ -16,6 +17,11 @@ import type {
   TaskItem,
 } from "./Dashboard_Types.ts/Plan";
 import CircularProgress from "./Learning-Plan.CircularProgress";
+import {
+  getLearningGoalChangesSnapshot,
+  parseLearningGoalChangesSnapshot,
+  subscribeToLearningGoalChanges,
+} from "./Learning-Plan.GoalChanges";
 
 type LearningPlanGoalsTasksProps = {
   goals: LearningGoal[];
@@ -40,8 +46,29 @@ export default function LearningPlanGoalsTasks({
 }: LearningPlanGoalsTasksProps) {
   const [showAllGoals, setShowAllGoals] = useState(false);
   const [showAllTasks, setShowAllTasks] = useState(false);
-  const visibleGoals = showAllGoals ? goals : goals.slice(0, 2);
+  const goalChangesSnapshot = useSyncExternalStore(
+    subscribeToLearningGoalChanges,
+    () => getLearningGoalChangesSnapshot(goals.map((goal) => goal.id)),
+    () => "[]",
+  );
   const visibleTasks = showAllTasks ? tasks : tasks.slice(0, 2);
+  const goalChanges = useMemo(
+    () =>
+      new Map(
+        parseLearningGoalChangesSnapshot(goalChangesSnapshot).map((change) => [
+          change.id,
+          change,
+        ]),
+      ),
+    [goalChangesSnapshot],
+  );
+  const updatedGoals = goals
+    .filter((goal) => !goalChanges.get(goal.id)?.deleted)
+    .map((goal) => ({
+      ...goal,
+      ...goalChanges.get(goal.id)?.update,
+    }));
+  const visibleGoals = showAllGoals ? updatedGoals : updatedGoals.slice(0, 2);
 
   return (
     <section className="grid grid-cols-1 auto-rows-fr lg:grid-cols-12 items-stretch gap-6">
@@ -71,23 +98,23 @@ export default function LearningPlanGoalsTasks({
 
         <div className="mt-5 space-y-5">
           {visibleGoals.map((goal) => (
-            <div key={goal.id} className="flex items-center gap-4">
+            <div key={goal.id} className="flex items-center gap-3 sm:gap-4">
               <CircularProgress
                 key={`${goal.id}-${showAllGoals}`}
                 percentage={goal.progress}
                 color={goal.color}
                 trackColor={goal.trackColor}
               />
-              <div className="flex-1 min-w-0">
-                <h4 className="text-sm font-bold text-(--text-primary) truncate">
+              <div className="min-w-0 flex-1">
+                <h4 className="truncate text-sm font-bold text-(--text-primary)">
                   {goal.title}
                 </h4>
-                <div className="flex items-center gap-3 mt-1.5">
-                  <span className="text-[11px] text-(--text-secondary) shrink-0">
+                <div className="mt-1.5 flex items-center gap-3">
+                  <span className="shrink-0 text-[11px] text-(--text-secondary)">
                     Target: {goal.targetDate}
                   </span>
                   <div
-                    className="h-1.5 flex-1 rounded-full overflow-hidden"
+                    className="h-1.5 flex-1 overflow-hidden rounded-full"
                     style={{ backgroundColor: goal.trackColor }}
                   >
                     <div
@@ -101,6 +128,20 @@ export default function LearningPlanGoalsTasks({
                   </div>
                 </div>
               </div>
+              <Link
+                href={{
+                  pathname: `/learning-plan/goals/${encodeURIComponent(goal.id)}`,
+                  query: {
+                    title: goal.title,
+                    targetDate: goal.targetDate,
+                    progress: String(goal.progress),
+                  },
+                }}
+                className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-(--border-color) px-2.5 py-1.5 text-xs font-semibold text-(--text-secondary) transition hover:border-(--accent-color) hover:text-(--accent-color) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--accent-color)"
+              >
+                Details
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
             </div>
           ))}
         </div>
