@@ -16,12 +16,19 @@ import {
   Check,
   Settings,
   MessageCircle,
+  Crown,
+  ArrowRight,
+  Sparkles,
 } from "lucide-react";
+import Link from "next/link";
 
 import type {
   ChatSession,
   SidebarProps,
 } from "./Dashboard_Types.ts/MainDashbord";
+
+const SAMPLE_AI_USAGE_COUNT = 68;
+const SAMPLE_AI_USAGE_LIMIT = 100;
 
 const Sidebar = ({
   isCollapsed,
@@ -101,7 +108,7 @@ const Sidebar = ({
             type="button"
             onClick={() => handleSelectSession(session.id)}
             title={collapsed ? session.title : undefined}
-            className={`flex min-w-0 items-center gap-2.5 rounded-lg px-3 py-2.5 text-left text-sm ${
+            className={`flex min-w-0 items-center gap-2.5 rounded-lg px-3 py-2 text-left text-sm ${
               collapsed
                 ? "flex-1 justify-center px-0"
                 : editing
@@ -266,12 +273,12 @@ const Sidebar = ({
       </div>
 
       {/* New Chat */}
-      <div className="shrink-0 p-3">
+      <div className="shrink-0 p-2">
         <button
           type="button"
           onClick={handleNewChat}
           title={collapsed ? "New Study Chat" : undefined}
-          className={`flex w-full items-center gap-3 rounded-xl border border-(--border-color) bg-(--card-bg) px-3.5 py-3 text-sm font-semibold text-(--text-primary) shadow-sm transition hover:border-(--accent-color) hover:bg-(--accent-soft) hover:text-(--accent-color) ${
+          className={`flex w-full items-center gap-3 rounded-xl border border-(--border-color) bg-(--card-bg) px-3 py-2 text-sm font-semibold text-(--text-primary) shadow-sm transition hover:border-(--accent-color) hover:bg-(--accent-soft) hover:text-(--accent-color) ${
             collapsed ? "justify-center px-0" : ""
           }`}
         >
@@ -282,7 +289,7 @@ const Sidebar = ({
 
       {/* Chat History */}
       <div
-        className="min-h-0 flex-1 space-y-6 overflow-y-auto px-3 pb-4"
+        className="min-h-0 flex-1 space-y-4 overflow-y-auto px-2.5 pb-3"
         onClick={() => {
           if (openMenuId) setOpenMenuId(null);
         }}
@@ -302,9 +309,9 @@ const Sidebar = ({
           </section>
         )}
 
-        <section className="space-y-1">
+        <section className="space-y-0.5">
           {!collapsed && (
-            <p className="px-3 pb-2 pt-1 text-[10px] font-bold uppercase tracking-wider text-(--text-secondary)">
+            <p className="px-3 pb-1.5 pt-1 text-[10px] font-bold uppercase tracking-wider text-(--text-secondary)">
               Recent Chats
             </p>
           )}
@@ -323,6 +330,86 @@ const Sidebar = ({
             </div>
           ) : null}
         </section>
+      </div>
+
+      {/* AI Usage */}
+      <div className="shrink-0 px-2 pt-2">
+        {collapsed ? (
+          <div
+            title={`Sample AI usage: ${SAMPLE_AI_USAGE_COUNT} of ${SAMPLE_AI_USAGE_LIMIT} prompts`}
+            aria-label={`Sample AI usage: ${SAMPLE_AI_USAGE_COUNT} of ${SAMPLE_AI_USAGE_LIMIT} prompts`}
+            className="flex h-10 w-full items-center justify-center rounded-xl bg-(--accent-soft) text-(--accent-color)"
+          >
+            <Sparkles className="h-5 w-5" />
+          </div>
+        ) : (
+          <section
+            aria-label={`Sample AI usage, ${SAMPLE_AI_USAGE_COUNT} of ${SAMPLE_AI_USAGE_LIMIT} prompts`}
+            className="rounded-xl bg-(--accent-soft) p-2.5"
+          >
+            <div
+              aria-valuemax={100}
+              aria-valuemin={0}
+              aria-valuenow={SAMPLE_AI_USAGE_COUNT}
+              className="h-1.5 w-full overflow-hidden rounded-full bg-(--card-bg)"
+              role="progressbar"
+            >
+              <div
+                className="h-full rounded-full bg-(--accent-color)"
+                style={{
+                  width: `${(SAMPLE_AI_USAGE_COUNT / SAMPLE_AI_USAGE_LIMIT) * 100}%`,
+                }}
+              />
+            </div>
+          </section>
+        )}
+      </div>
+
+      {/* Premium Access */}
+      <div className="shrink-0 px-2 pt-2">
+        {collapsed ? (
+          <Link
+            href="/pricing"
+            title="Premium Access"
+            aria-label="Go to Premium Access"
+            className="flex h-10 w-full items-center justify-center rounded-xl bg-(--accent-soft) text-yellow-500 transition hover:bg-(--accent-color) hover:text-white"
+          >
+            <Crown className="h-5 w-5" />
+          </Link>
+        ) : (
+          <section className="rounded-xl border border-(--border-color) bg-(--accent-soft) p-2.5">
+            <div className="flex items-center gap-1.5">
+              <Crown className="h-4 w-4 shrink-0 fill-yellow-500 text-yellow-500" />
+              <h2 className="text-xs font-bold text-(--text-primary)">
+                Premium Access
+              </h2>
+            </div>
+            <p className="mt-1 text-[10px] leading-4 text-(--text-secondary)">
+              Unlock more features &amp; opportunities.
+            </p>
+            <ul className="mt-1 flex flex-wrap gap-x-2 gap-y-1 text-[10px] text-(--text-primary)">
+              <li className="flex items-center gap-1 whitespace-nowrap">
+                <Check className="h-3 w-3 shrink-0 text-(--accent-color)" />
+                Advanced AI Tools
+              </li>
+              <li className="flex items-center gap-1 whitespace-nowrap">
+                <Check className="h-3 w-3 shrink-0 text-(--accent-color)" />
+                Exclusive Resources
+              </li>
+              <li className="flex items-center gap-1 whitespace-nowrap">
+                <Check className="h-3 w-3 shrink-0 text-(--accent-color)" />
+                Priority Support
+              </li>
+            </ul>
+            <Link
+              href="/pricing"
+              className="mt-2 inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-yellow-500 px-3 py-1.5 text-[11px] font-bold text-white transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-500 focus-visible:ring-offset-2"
+            >
+              Go Premium
+              <ArrowRight className="h-3 w-3" />
+            </Link>
+          </section>
+        )}
       </div>
 
       {/* Bottom Settings */}

@@ -4,8 +4,6 @@ import {
   ArrowRight,
   Clock,
   Briefcase,
-  Crown,
-  Check,
   Globe,
 } from "lucide-react";
 import DashboardCalendar from "./dashboard.Calendar";
@@ -149,43 +147,6 @@ const BottomWidgets = () => {
 
 
 </div>
-
-
-      {/* Bottom Premium Access Banner */}
-      <div className="rounded-2xl border border-(--border-color) bg-(--accent-soft) px-5 py-4 text-(--text-primary) flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 shadow-sm">
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-          <div className="flex items-center gap-2.5 pr-4 lg:border-r border-(--accent-color)/30">
-            <Crown className="w-6 h-6 text-yellow-500 fill-yellow-500" />
-            <span className="font-bold text-yellow-500 text-base">
-              Premium Access
-            </span>
-          </div>
-
-          <span className="text-xs sm:text-sm text-(--text-secondary)">
-            Unlock more features &amp; opportunities.
-          </span>
-
-          <div className="flex flex-wrap items-center gap-4 text-xs text-(--text-primary)">
-            <span className="flex items-center gap-1.5">
-              <Check className="w-4 h-4 text-(--accent-color)" /> Advanced AI
-              Tools
-            </span>
-            <span className="flex items-center gap-1.5">
-              <Check className="w-4 h-4 text-(--accent-color)" /> Exclusive
-              Resources
-            </span>
-            <span className="flex items-center gap-1.5">
-              <Check className="w-4 h-4 text-(--accent-color)" /> Priority
-              Support
-            </span>
-          </div>
-        </div>
-
-        <button className="inline-flex w-full shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full bg-yellow-500 px-5 py-2.5 text-xs font-bold text-white transition-colors hover:opacity-90 sm:w-auto sm:text-sm">
-          Go Premium <ArrowRight className="w-4 h-4" />
-        </button>
-      </div>
-
     </div>
   );
 };

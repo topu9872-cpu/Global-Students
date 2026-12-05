@@ -1,8 +1,6 @@
 import {
   BookOpen,
   CalendarDays,
-  Check,
-  CheckCircle2,
   CircleDashed,
   Clock3,
   Flame,
@@ -185,9 +183,9 @@ export default async function LearningPlanDetails({
   ) {
     return (
       <main className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:py-8">
-        <div className="mb-6">
+        <header className="mb-6">
           <OneByOneBack />
-        </div>
+        </header>
         <section className="rounded-3xl border border-(--border-color) bg-(--card-bg) p-6 text-center shadow-sm sm:p-10">
           <h1 className="text-xl font-bold text-(--text-primary)">
             Goal details unavailable
@@ -213,20 +211,21 @@ export default async function LearningPlanDetails({
 
   return (
     <main className="mx-auto w-full max-w-7xl space-y-5 px-4 py-6 sm:px-6 lg:space-y-6 lg:py-8">
-      <OneByOneBack />
-
       <section className="overflow-hidden rounded-3xl border border-(--border-color) bg-(--card-bg) shadow-sm">
         <div className="grid gap-6 p-5 sm:p-7 lg:grid-cols-[minmax(0,1fr)_16rem] lg:items-center lg:p-8">
           <div className="min-w-0">
-            <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-(--accent-soft) px-3 py-1 text-xs font-semibold text-(--accent-color)">
-                  <Target className="h-3.5 w-3.5" />
-                  Learning goal
-                </span>
-                <span className="rounded-full border border-(--border-color) px-3 py-1 text-xs font-medium text-(--text-secondary)">
-                  {status}
-                </span>
+            <header className="mb-4 flex flex-wrap items-center justify-between gap-3">
+              <div className="flex flex-wrap items-center gap-3">
+                <OneByOneBack />
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-(--accent-soft) px-3 py-1 text-xs font-semibold text-(--accent-color)">
+                    <Target className="h-3.5 w-3.5" />
+                    Learning goal
+                  </span>
+                  <span className="rounded-full border border-(--border-color) px-3 py-1 text-xs font-medium text-(--text-secondary)">
+                    {status}
+                  </span>
+                </div>
               </div>
               <LearningPlanGoalDetailsActions
                 goalId={id}
@@ -234,7 +233,7 @@ export default async function LearningPlanDetails({
                 targetDate={targetDate}
                 progress={progress}
               />
-            </div>
+            </header>
             <h1 className="break-breake-word text-2xl font-extrabold tracking-tight text-(--text-primary) sm:text-3xl lg:text-4xl">
               {title}
             </h1>
@@ -327,61 +326,6 @@ export default async function LearningPlanDetails({
                 ))}
               </div>
             </div>
-          </section>
-
-          <section className="rounded-2xl border border-(--border-color) bg-(--card-bg) p-5 shadow-sm sm:p-6">
-            <div className="mb-5 flex items-center justify-between gap-3">
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="h-5 w-5 text-(--accent-color)" />
-                <h2 className="text-lg font-bold text-(--text-primary)">
-                  Milestones
-                </h2>
-              </div>
-              <span className="text-xs font-medium text-(--text-secondary)">
-                {completedMilestones}/4 complete
-              </span>
-            </div>
-            <ol className="space-y-4">
-              {content.milestones.map((milestone, index) => {
-                const completed = index < completedMilestones;
-                const active =
-                  !completed &&
-                  index === completedMilestones &&
-                  progress < 100;
-
-                return (
-                  <li key={milestone} className="flex items-start gap-3">
-                    <span
-                      className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full ${
-                        completed
-                          ? "bg-(--accent-color) text-white"
-                          : active
-                            ? "bg-(--accent-soft) text-(--accent-color)"
-                            : "border border-(--border-color) text-(--text-secondary)"
-                      }`}
-                    >
-                      {completed ? (
-                        <Check className="h-4 w-4" />
-                      ) : (
-                        <span className="text-xs font-bold">{index + 1}</span>
-                      )}
-                    </span>
-                    <div className="min-w-0 flex-1 border-b border-(--border-color) pb-3 last:border-0 last:pb-0">
-                      <p className="text-sm font-semibold text-(--text-primary)">
-                        {milestone}
-                      </p>
-                      <p className="mt-1 text-xs text-(--text-secondary)">
-                        {completed
-                          ? "Completed"
-                          : active
-                            ? "Currently in progress"
-                            : "Up next"}
-                      </p>
-                    </div>
-                  </li>
-                );
-              })}
-            </ol>
           </section>
 
           <section className="rounded-2xl border border-(--border-color) bg-(--card-bg) p-5 shadow-sm sm:p-6">
