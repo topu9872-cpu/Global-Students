@@ -11,9 +11,10 @@ export interface ResourceCategory {
 
 export interface FeaturedResource {
   id: string;
+  categoryId: string;
   tag: string;
   title: string;
+  description: string;
   date: string;
   views: string;
-  image: string;
 }

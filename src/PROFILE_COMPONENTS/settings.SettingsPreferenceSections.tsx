@@ -128,14 +128,9 @@ export const SettingsPreferenceSections = ({
             </div>
             </section>
 
-            <section className={`min-w-0 pt-2 ${dividerClass}`}>
-              <div className="flex flex-col gap-1 lg:flex-row lg:items-center lg:justify-between">
-                <div>
-                  <h3 className="text-sm font-bold">Font Size</h3>
-                  <p className="sr-only text-xs text-slate-400 lg:not-sr-only">
-                    Adjust text for comfortable reading
-                  </p>
-                </div>
+            <div className="grid min-w-0 grid-cols-2 gap-2">
+              <section className={`min-w-0 pt-2 ${dividerClass}`}>
+                <h3 className="mb-1 text-sm font-bold">Font Size</h3>
                 <SettingsDropdown
                   label="Font Size"
                   value={appearance.fontSize}
@@ -146,8 +141,22 @@ export const SettingsPreferenceSections = ({
                   }))}
                   className="w-full lg:w-32"
                 />
-              </div>
-            </section>
+              </section>
+
+              <section className={`min-w-0 pt-2 ${dividerClass}`}>
+                <h3 className="mb-1 text-sm font-bold">Text Scaling</h3>
+                <SettingsDropdown
+                  label="Text Scaling"
+                  value={textScaling}
+                  onChange={onTextScalingChange}
+                  options={["90%", "Normal", "110%", "125%"].map((size) => ({
+                    value: size,
+                    label: size,
+                  }))}
+                  className="w-full lg:w-32"
+                />
+              </section>
+            </div>
           </div>
 
           <div className="flex flex-col">
@@ -458,17 +467,6 @@ export const SettingsPreferenceSections = ({
               </label>
             ))}
           </div>
-          <Field label="Text Scaling" dark={dark} className="min-w-32.5">
-            <SettingsDropdown
-              label="Text Scaling"
-              value={textScaling}
-              onChange={onTextScalingChange}
-              options={["90%", "Normal", "110%", "125%"].map((size) => ({
-                value: size,
-                label: size,
-              }))}
-            />
-          </Field>
         </div>
       </Card>
     </>
