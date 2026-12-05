@@ -1,11 +1,18 @@
 "use client";
 
+"use client";
+
+import { useRouter } from "next/navigation";
 import { FaApple } from "react-icons/fa";
 import { FcGoogle } from "react-icons/fc";
 import { IoLogoFacebook } from "react-icons/io5";
 
+type SocialAuthButtonsProps = {
+  registration?: boolean;
+};
+
 const buttonClassName =
-  "flex h-9 cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-[#D5E1EC] bg-white text-xs font-medium text-[#1E293B] transition hover:bg-[#F7FAFC]";
+  "flex h-10 cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-[#D8E2EC] bg-white text-[11px] font-semibold text-[#27384a] transition hover:border-[#b9c8d7] hover:bg-[#f8fafc]";
 
 const providers = [
   {
@@ -17,7 +24,7 @@ const providers = [
   {
     name: "facebook",
     label: "Facebook",
-    logMessage: "GitHub OAuth",
+    logMessage: "Facebook OAuth",
     icon: <IoLogoFacebook className="h-5 w-5 text-blue-500" />,
   },
   {
@@ -41,14 +48,25 @@ const providers = [
   },
 ];
 
-const SocialAuthButtons = () => {
+const SocialAuthButtons = ({ registration = false }: SocialAuthButtonsProps) => {
+  const router = useRouter();
+
   return (
-    <div className="grid grid-cols-4 gap-2">
+    <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
       {providers.map((provider) => (
         <button
           key={provider.name}
           type="button"
-          onClick={() => console.log(provider.logMessage)}
+          onClick={() => {
+            if (
+              registration &&
+              ["facebook", "microsoft", "apple"].includes(provider.name)
+            ) {
+              router.push(`/social-register?provider=${provider.name}`);
+              return;
+            }
+            console.log(provider.logMessage);
+          }}
           className={buttonClassName}
         >
           {provider.icon}

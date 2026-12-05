@@ -1,25 +1,10 @@
 "use client";
 
 import { useState } from "react";
-
 import { useRouter } from "next/navigation";
-import {
-  GraduationCap,
-  Lock,
-  Eye,
-  EyeOff,
-  RefreshCw,
-  ArrowRight,
-  ArrowLeft,
-  CheckCircle2,
-  Circle,
-  ShieldCheck,
-} from "lucide-react";
-import FormLeftSide from "@/COMPONENTS/UI/FormLeftSide";
-import type {
-  AuthFormSubmitHandler,
-  PasswordRequirement,
-} from "@/COMPONENTS/Auth_Type";
+import { ArrowLeft, CheckCircle2, Circle, Eye, EyeOff, Lock, RefreshCw } from "lucide-react";
+import AuthShell from "@/COMPONENTS/Auth/AuthShell";
+import type { AuthFormSubmitHandler, PasswordRequirement } from "@/COMPONENTS/Auth_Type";
 
 const ResetPasswordPage = () => {
   const router = useRouter();
@@ -28,239 +13,109 @@ const ResetPasswordPage = () => {
   const [showNewPassword, setShowNewPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
-  // Dynamic status evaluation based on standard patterns
-  const meetsMinLength = newPassword.length >= 8;
-  const meetsCaseRequirement =
-    /[a-z]/.test(newPassword) && /[A-Z]/.test(newPassword);
-  const meetsNumberRequirement = /[0-9]/.test(newPassword);
-  const meetsSpecialRequirement = /[^A-Za-z0-9]/.test(newPassword);
-
   const passwordRequirements: PasswordRequirement[] = [
-    { label: "Minimum 8 characters", isMet: meetsMinLength },
-    {
-      label: "Includes uppercase & lowercase letters",
-      isMet: meetsCaseRequirement,
-    },
-    { label: "Includes a number", isMet: meetsNumberRequirement },
-    { label: "Include a special character", isMet: meetsSpecialRequirement },
+    { label: "At least 8 characters", isMet: newPassword.length >= 8 },
+    { label: "Uppercase and lowercase letters", isMet: /[a-z]/.test(newPassword) && /[A-Z]/.test(newPassword) },
+    { label: "At least one number", isMet: /[0-9]/.test(newPassword) },
+    { label: "At least one special character", isMet: /[^A-Za-z0-9]/.test(newPassword) },
   ];
 
-  const handleSubmit: AuthFormSubmitHandler = (e) => {
-    e.preventDefault();
-
+  const handleSubmit: AuthFormSubmitHandler = (event) => {
+    event.preventDefault();
     if (!passwordRequirements.every(({ isMet }) => isMet)) {
       alert("Please ensure your new password meets all security criteria.");
       return;
     }
-
     if (newPassword !== confirmPassword) {
       alert("Passwords do not match!");
       return;
     }
-
-    console.log("Password reset submitted successfully!");
+    router.push("/login");
   };
 
+  const inputClassName =
+    "h-10 w-full rounded-xl border border-[#d8e2ec] bg-[#fbfcfe] pl-10 pr-11 text-sm text-[#13263a] outline-none transition placeholder:text-[#97a4b2] focus:border-[#17324d] focus:bg-white focus:ring-4 focus:ring-[#17324d]/8 sm:h-11";
+
   return (
-    <main className="min-h-screen w-full bg-[#F2F7FC] flex items-center justify-center p-3 sm:p-6">
-      {/* Compact Split Container */}
-      <div className="w-full  bg-white rounded-2xl shadow-[0_12px_40px_rgba(11,53,88,0.08)] border border-[#E2ECF5] overflow-hidden grid grid-cols-1 md:grid-cols-12">
-        <FormLeftSide
-          imageUrl="/Gemini_Generated_Image_d0vdp4d0vdp4d0vd.jpg"
-          title="Reset Your Password"
-          description={
-            <>
-              Create a new password
-              <br />
-              to keep your account secure
-            </>
-          }
-          calloutClassName="relative -top-12 md:left-30 -rotate-10 md:-top-36 lg:left-70"
-          footerItems={[
-            {
-              key: "secure",
-              content: (
-                <>
-                  <ShieldCheck className="h-7 w-7 shrink-0 text-yellow-400" />
-                  <div className="flex flex-col text-[#0B3558]">
-                    <span className="text-sm font-extrabold sm:text-base">Secure</span>
-                    <span className="text-[10px] font-medium leading-tight text-[#35516D] sm:text-xs">
-                      Your Account
-                    </span>
-                  </div>
-                </>
-              ),
-            },
-            {
-              key: "strong",
-              content: (
-                <>
-                  <CheckCircle2 className="h-7 w-7 shrink-0 text-yellow-400" />
-                  <div className="flex flex-col text-[#0B3558]">
-                    <span className="text-sm font-extrabold sm:text-base">Strong</span>
-                    <span className="text-[10px] font-medium leading-tight text-[#35516D] sm:text-xs">
-                      Password
-                    </span>
-                  </div>
-                </>
-              ),
-            },
-            {
-              key: "protected",
-              content: (
-                <>
-                  <ShieldCheck className="h-7 w-7 shrink-0 text-yellow-400" />
-                  <div className="flex flex-col text-[#0B3558]">
-                    <span className="text-sm font-extrabold sm:text-base">Stay</span>
-                    <span className="text-[10px] font-medium leading-tight text-[#35516D] sm:text-xs">
-                      Protected
-                    </span>
-                  </div>
-                </>
-              ),
-            },
-          ]}
-        />
+    <AuthShell
+      title="Set a new password"
+      subtitle="Create a strong password to protect your account."
+      brandTagline="Keep your account secure"
+    >
+      <form onSubmit={handleSubmit} className="space-y-4">
+        <span className="relative block">
+          <Lock className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#7b8a9b]" />
+          <input
+            type={showNewPassword ? "text" : "password"}
+            required
+            placeholder="New password"
+            value={newPassword}
+            onChange={(event) => setNewPassword(event.target.value)}
+            className={inputClassName}
+          />
+          <button
+            type="button"
+            onClick={() => setShowNewPassword((visible) => !visible)}
+            aria-label="Toggle new password visibility"
+            className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#7b8a9b]"
+          >
+            {showNewPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+          </button>
+        </span>
 
-        {/* Right Side: Reset Password UI (Full width on mobile, 6 cols on desktop) */}
-        <div className="col-span-1 md:col-span-6 flex items-center justify-center p-5 sm:p-8">
-          <div className="w-full max-w-98">
-            {/* Mobile-only Header */}
-            <div className="flex md:hidden flex-col items-center text-center mb-4">
-              <div className="flex items-center gap-2 text-[#0B3558] mb-1">
-                <GraduationCap className="w-5 h-5" />
-                <span className="font-bold text-sm tracking-tight">
-                  Global Students
-                </span>
-              </div>
-              <p className="text-xs text-[#475E75]">
-                Complete password update to recover access.
-              </p>
+        <span className="relative block">
+          <Lock className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#7b8a9b]" />
+          <input
+            type={showConfirmPassword ? "text" : "password"}
+            required
+            placeholder="Confirm new password"
+            value={confirmPassword}
+            onChange={(event) => setConfirmPassword(event.target.value)}
+            className={inputClassName}
+          />
+          <button
+            type="button"
+            onClick={() => setShowConfirmPassword((visible) => !visible)}
+            aria-label="Toggle confirm password visibility"
+            className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#7b8a9b]"
+          >
+            {showConfirmPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+          </button>
+        </span>
+
+        <div className="grid gap-2 rounded-xl border border-[#e1e8ef] bg-[#f8fafc] p-4 sm:grid-cols-2">
+          {passwordRequirements.map((requirement) => (
+            <div key={requirement.label} className="flex items-center gap-2 text-xs">
+              {requirement.isMet ? (
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-[#4c8b62]" />
+              ) : (
+                <Circle className="h-4 w-4 shrink-0 text-[#a9b4bf]" />
+              )}
+              <span className={requirement.isMet ? "font-semibold text-[#31523b]" : "text-[#718093]"}>
+                {requirement.label}
+              </span>
             </div>
-
-            {/* Lock Badge Icon */}
-            <div className="flex justify-center mb-3">
-              <div className="relative w-14 h-14 rounded-full bg-[#E8F1FA] flex items-center justify-center text-[#0B3B60]">
-                <Lock className="w-6 h-6" />
-                <span className="w-4 h-4 rounded-full bg-[#0B3B60] text-white flex items-center justify-center absolute bottom-0 right-0 border-2 border-white">
-                  <RefreshCw className="w-2.5 h-2.5" />
-                </span>
-              </div>
-            </div>
-
-            {/* Title & Subtitle */}
-            <div className="text-center mb-5">
-              <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-[#0F2942]">
-                Create New Password
-              </h1>
-              <p className="text-xs sm:text-[13px] text-[#52657A] mt-1">
-                Your new password must be strong and secure.
-              </p>
-            </div>
-
-            {/* Reset Password Form */}
-            <form onSubmit={handleSubmit} className="space-y-3.5">
-              {/* New Password Input */}
-              <div className="relative">
-                <Lock className="w-4 h-4 text-[#475E75] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                <input
-                  type={showNewPassword ? "text" : "password"}
-                  required
-                  placeholder="New Password"
-                  value={newPassword}
-                  onChange={(e) => setNewPassword(e.target.value)}
-                  className="w-full h-10 pl-10 pr-10 rounded-lg border border-[#CBD9E6] bg-white text-xs sm:text-sm text-[#0F2942] placeholder:text-[#6B7F93] focus:outline-none focus:border-[#0B3B60] focus:ring-2 focus:ring-[#0B3B60]/20 transition"
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowNewPassword(!showNewPassword)}
-                  aria-label="Toggle password visibility"
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#475E75] hover:text-[#0F2942] cursor-pointer"
-                >
-                  {showNewPassword ? (
-                    <Eye className="w-4 h-4" />
-                  ) : (
-                    <EyeOff className="w-4 h-4" />
-                  )}
-                </button>
-              </div>
-
-              {/* Confirm New Password Input */}
-              <div className="relative">
-                <Lock className="w-4 h-4 text-[#475E75] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                <input
-                  type={showConfirmPassword ? "text" : "password"}
-                  required
-                  placeholder="Confirm New Password"
-                  value={confirmPassword}
-                  onChange={(e) => setConfirmPassword(e.target.value)}
-                  className="w-full h-10 pl-10 pr-10 rounded-lg border border-[#CBD9E6] bg-white text-xs sm:text-sm text-[#0F2942] placeholder:text-[#6B7F93] focus:outline-none focus:border-[#0B3B60] focus:ring-2 focus:ring-[#0B3B60]/20 transition"
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                  aria-label="Toggle confirm password visibility"
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#475E75] hover:text-[#0F2942] cursor-pointer"
-                >
-                  {showConfirmPassword ? (
-                    <Eye className="w-4 h-4" />
-                  ) : (
-                    <EyeOff className="w-4 h-4" />
-                  )}
-                </button>
-              </div>
-
-              {/* Password Requirements Checklist */}
-              <div className="bg-[#EEF4FB] rounded-xl px-4 py-3.5 space-y-2 border border-[#E2ECF5]/40 text-left">
-                {passwordRequirements.map((req, index) => (
-                  <div key={index} className="flex items-start gap-2.5">
-                    {req.isMet ? (
-                      <CheckCircle2 className="w-4 h-4 text-[#10B981] shrink-0 mt-0.5" />
-                    ) : (
-                      <Circle className="w-4 h-4 text-[#94A3B8] shrink-0 mt-0.5" />
-                    )}
-                    <span
-                      className={`text-xs ${
-                        req.isMet
-                          ? "text-[#0F2942] font-medium"
-                          : "text-[#52657A]"
-                      } leading-snug transition-colors`}
-                    >
-                      {req.label}
-                    </span>
-                  </div>
-                ))}
-              </div>
-
-              {/* Reset Password Callout Button */}
-              <button
-                type="submit"
-                className="w-full h-10 sm:h-11 rounded-xl bg-[#0B3B60] hover:bg-[#082D4A] active:scale-[0.99] text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm transition-all cursor-pointer"
-              >
-                <RefreshCw className="w-4 h-4 shrink-0" />
-                <span>Reset Password</span>
-                <ArrowRight className="w-4 h-4 shrink-0" />
-              </button>
-
-              {/* Divider */}
-              <div className="relative py-0.5 flex items-center justify-center">
-                <div className="w-full border-t border-[#E2ECF5]" />
-              </div>
-
-              {/* Go Back / Sign In Navigation Button */}
-              <button
-                type="button"
-                onClick={() => router.push("/login")}
-                className="w-full h-10 sm:h-11 rounded-xl border border-[#CBD9E6] bg-white hover:bg-[#F7FAFC] text-[#0F2942] font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition cursor-pointer"
-              >
-                <ArrowLeft className="w-4 h-4" />
-                <span>Back to Login</span>
-              </button>
-            </form>
-          </div>
+          ))}
         </div>
-      </div>
-    </main>
+
+        <button
+          type="submit"
+          className="flex h-10 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#17324d] text-sm font-bold text-white shadow-[0_10px_24px_rgba(23,50,77,0.16)] transition hover:bg-[#10283f] active:scale-[0.99] sm:h-11"
+        >
+          <RefreshCw className="h-4 w-4" />
+          Reset password
+        </button>
+
+        <button
+          type="button"
+          onClick={() => router.push("/login")}
+          className="flex h-10 w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#d8e2ec] bg-white text-sm font-bold text-[#35475a] transition hover:bg-[#f8fafc] sm:h-11"
+        >
+          <ArrowLeft className="h-4 w-4" />
+          Back to sign in
+        </button>
+      </form>
+    </AuthShell>
   );
 };
 

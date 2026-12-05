@@ -2,21 +2,10 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import {
-  GraduationCap,
-  Mail,
-  Lock,
-  Eye,
-  EyeOff,
-  LogIn,
-  ShieldCheck,
-  Star,
-} from "lucide-react";
-import FormLeftSide from "@/COMPONENTS/UI/FormLeftSide";
-import { MdTrackChanges } from "react-icons/md";
-import { FaRegPaperPlane } from "react-icons/fa";
-import type { AuthFormSubmitHandler } from "@/COMPONENTS/Auth_Type";
+import { Eye, EyeOff, Lock, LogIn, Mail } from "lucide-react";
+import AuthShell from "@/COMPONENTS/Auth/AuthShell";
 import SocialAuthButtons from "@/COMPONENTS/Auth/SocialAuthButtons";
+import type { AuthFormSubmitHandler } from "@/COMPONENTS/Auth_Type";
 
 const LoginPage = () => {
   const [email, setEmail] = useState("");
@@ -24,208 +13,99 @@ const LoginPage = () => {
   const [rememberMe, setRememberMe] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
 
-  const handleSubmit: AuthFormSubmitHandler = (e) => {
-    e.preventDefault();
-    console.log({
-      email,
-      password,
-      rememberMe,
-    });
+  const handleSubmit: AuthFormSubmitHandler = (event) => {
+    event.preventDefault();
+    console.log({ email, password, rememberMe });
   };
 
   return (
-    <main className="min-h-screen w-full bg-[#F2F7FC] flex items-center justify-center p-3 sm:p-6">
-      {/* Compact Split Container */}
-      <div className="w-full  bg-white rounded-2xl shadow-[0_12px_40px_rgba(11,53,88,0.08)] border border-[#E2ECF5] overflow-hidden grid grid-cols-1 md:grid-cols-12">
-        <FormLeftSide
-          imageUrl="\Gemini_Generated_Image_q5aixeq5aixeq5ai.jpg"
-          title="Welcome Back!"
-          description={
-            <>
-              Continue your learning journey
-              <br /> and achieve more together
-            </>
-          }
-          flightPath={{
-            containerClassName: "flex justify-center max-h-6 mx-w-6 ",
-            width: 220,
-            height: 100,
-          }}
-          calloutClassName="relative -top-12 md:left-30 -rotate-10 md:-top-36 lg:left-70"
-          footerItems={[
-            {
-              key: "track",
-              content: (
-                <>
-                  <MdTrackChanges className="h-7 w-7 shrink-0 text-yellow-400" />
-                  <div className="flex flex-col text-[#0B3558]">
-                    <span className="text-sm font-extrabold sm:text-base">
-                      Track
-                    </span>
-                    <span className="text-[10px] font-medium leading-tight text-[#35516D] sm:text-xs">
-                      Your Progress
-                    </span>
-                  </div>
-                </>
-              ),
-            },
-            {
-              key: "learn",
-              content: (
-                <>
-                  <FaRegPaperPlane className="h-7 w-7 shrink-0 text-yellow-400" />
-                  <div className="flex flex-col text-[#0B3558]">
-                    <span className="text-sm font-extrabold sm:text-base">
-                      Learn
-                    </span>
-                    <span className="text-[10px] font-medium leading-tight text-[#35516D] sm:text-xs">
-                      Globally
-                    </span>
-                  </div>
-                </>
-              ),
-            },
-            {
-              key: "unlock",
-              content: (
-                <>
-                  <Star className="h-7 w-7 shrink-0 fill-yellow-400 text-yellow-500" />
-                  <div className="flex flex-col text-[#0B3558]">
-                    <span className="text-sm font-extrabold sm:text-base">
-                      Unlock
-                    </span>
-                    <span className="text-[10px] font-medium leading-tight text-[#35516D] sm:text-xs">
-                      Your Potential
-                    </span>
-                  </div>
-                </>
-              ),
-            },
-          ]}
-        />
+    <AuthShell
+      title="Welcome back"
+      subtitle="Sign in to continue to your learning dashboard."
+      brandTagline="Your learning journey"
+    >
+      <form onSubmit={handleSubmit} className="space-y-3">
+        <label className="block">
+          <span className="mb-1.5 block text-sm font-semibold text-[#35475a]">
+            Email address
+          </span>
+          <span className="relative block">
+            <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#7b8a9b]" />
+            <input
+              type="email"
+              required
+              placeholder="you@example.com"
+              value={email}
+              onChange={(event) => setEmail(event.target.value)}
+              className="h-10 w-full rounded-xl border border-[#d8e2ec] bg-[#fbfcfe] pl-10 pr-4 text-sm text-[#13263a] outline-none transition placeholder:text-[#97a4b2] focus:border-[#17324d] focus:bg-white focus:ring-4 focus:ring-[#17324d]/8 sm:h-11"
+            />
+          </span>
+        </label>
 
-        {/* Right Side: Compact Responsive Login Form (Full width on mobile, 6 cols on desktop) */}
-        <div className="col-span-1 md:col-span-6 flex flex-col justify-between p-5 sm:p-8">
-          <div className="w-full max-w-95 mx-auto my-auto">
-            {/* Mobile-only Brand Header */}
-            <div className="flex md:hidden items-center justify-center gap-2 mb-3 text-[#0B3558]">
-              <GraduationCap className="w-6 h-6" />
-              <span className="font-bold text-base tracking-tight">
-                Global Students
-              </span>
-            </div>
+        <label className="block">
+          <span className="mb-1.5 block text-sm font-semibold text-[#35475a]">
+            Password
+          </span>
+          <span className="relative block">
+            <Lock className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#7b8a9b]" />
+            <input
+              type={showPassword ? "text" : "password"}
+              required
+              placeholder="Enter your password"
+              value={password}
+              onChange={(event) => setPassword(event.target.value)}
+              className="h-10 w-full rounded-xl border border-[#d8e2ec] bg-[#fbfcfe] pl-10 pr-11 text-sm text-[#13263a] outline-none transition placeholder:text-[#97a4b2] focus:border-[#17324d] focus:bg-white focus:ring-4 focus:ring-[#17324d]/8 sm:h-11"
+            />
+            <button
+              type="button"
+              onClick={() => setShowPassword((visible) => !visible)}
+              aria-label={showPassword ? "Hide password" : "Show password"}
+              className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#7b8a9b]"
+            >
+              {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+            </button>
+          </span>
+        </label>
 
-            {/* Header */}
-            <div className="mb-5 text-center md:text-left">
-              <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-[#0F2942]">
-                Login to Global Students
-              </h1>
-              <p className="text-xs sm:text-[13px] text-[#52657A] mt-1">
-                Access your dashboard and continue learning
-              </p>
-            </div>
-
-            {/* Form */}
-            <form onSubmit={handleSubmit} className="space-y-3">
-              {/* Email Address */}
-              <div className="relative">
-                <Mail className="w-4 h-4 text-[#475E75] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                <input
-                  type="email"
-                  required
-                  placeholder="Email Address"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  className="w-full h-10 pl-10 pr-3.5 rounded-lg border border-[#CBD9E6] bg-white text-xs sm:text-sm text-[#0F2942] placeholder:text-[#6B7F93] focus:outline-none focus:border-[#0B3558] focus:ring-2 focus:ring-[#0B3558]/15 transition"
-                />
-              </div>
-
-              {/* Password */}
-              <div className="relative">
-                <Lock className="w-4 h-4 text-[#475E75] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                <input
-                  type={showPassword ? "text" : "password"}
-                  required
-                  placeholder="Password"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  className="w-full h-10 pl-10 pr-10 rounded-lg border border-[#CBD9E6] bg-white text-xs sm:text-sm text-[#0F2942] placeholder:text-[#6B7F93] focus:outline-none focus:border-[#0B3558] focus:ring-2 focus:ring-[#0B3558]/15 transition"
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword(!showPassword)}
-                  aria-label="Toggle password visibility"
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#475E75] hover:text-[#0F2942] cursor-pointer"
-                >
-                  {showPassword ? (
-                    <Eye className="w-4 h-4" />
-                  ) : (
-                    <EyeOff className="w-4 h-4" />
-                  )}
-                </button>
-              </div>
-
-              {/* Remember Me & Forgot Password */}
-              <div className="flex items-center justify-between pt-0.5 text-xs">
-                <label className="flex items-center gap-2 cursor-pointer select-none text-[#33495E]">
-                  <input
-                    type="checkbox"
-                    checked={rememberMe}
-                    onChange={(e) => setRememberMe(e.target.checked)}
-                    className="w-3.5 h-3.5 rounded border-[#B8C9D9] text-[#0B3558] focus:ring-[#0B3558]"
-                  />
-                  <span>Remember me</span>
-                </label>
-
-                <Link
-                  href="/forgot-password"
-                  className="text-[#1D63DC] hover:underline font-medium"
-                >
-                  Forgot password?
-                </Link>
-              </div>
-
-              {/* Submit Button */}
-              <button
-                type="submit"
-                className="w-full h-10 mt-2 rounded-lg bg-[#0B3B60] hover:bg-[#082D4A] active:scale-[0.99] text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm transition-all cursor-pointer"
-              >
-                <LogIn className="w-4 h-4" />
-                <span>Login</span>
-              </button>
-            </form>
-
-            {/* Divider */}
-            <div className="relative my-5 flex items-center justify-center">
-              <div className="w-full border-t border-[#D8E2EC]" />
-              <span className="bg-white px-2.5 text-[11px] font-medium text-[#475E75] whitespace-nowrap">
-                or continue with
-              </span>
-              <div className="w-full border-t border-[#D8E2EC]" />
-            </div>
-
-            {/* Social Auth Buttons */}
-            <SocialAuthButtons />
-            {/* Top Register Link */}
-            <div className="flex items-center justify-center gap-1.5 text-xs text-[#475E75] my-2">
-              <span>Don&apos;t have an account?</span>
-              <Link
-                href="/register"
-                className="text-[#1D63DC] hover:underline font-semibold inline-flex items-center gap-0.5"
-              >
-                <span>Register</span>
-                <span aria-hidden="true">→</span>
-              </Link>
-            </div>
-            {/* Security Note */}
-            <div className="flex items-center justify-center gap-1.5 text-xs text-[#52657A] mt-5">
-              <ShieldCheck className="w-4 h-4 text-[#0B3B60] shrink-0" />
-              <span>Your data is safe and secure</span>
-            </div>
-          </div>
+        <div className="flex items-center justify-between text-sm">
+          <label className="flex cursor-pointer items-center gap-2 text-[#5d6e80]">
+            <input
+              type="checkbox"
+              checked={rememberMe}
+              onChange={(event) => setRememberMe(event.target.checked)}
+              className="h-4 w-4 rounded border-[#b9c7d4] accent-[#17324d]"
+            />
+            Remember me
+          </label>
+          <Link href="/forgot-password" className="font-semibold text-[#255c92] hover:underline">
+            Forgot password?
+          </Link>
         </div>
+
+        <button
+          type="submit"
+          className="flex h-10 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#17324d] text-sm font-bold text-white shadow-[0_10px_24px_rgba(23,50,77,0.16)] transition hover:bg-[#10283f] active:scale-[0.99] sm:h-11"
+        >
+          <LogIn className="h-4 w-4" />
+          Sign in
+        </button>
+      </form>
+
+      <div className="my-5 flex items-center gap-3">
+        <div className="h-px flex-1 bg-[#e4eaf1]" />
+        <span className="text-xs font-medium text-[#8a97a6]">or continue with</span>
+        <div className="h-px flex-1 bg-[#e4eaf1]" />
       </div>
-    </main>
+
+      <SocialAuthButtons />
+
+      <p className="mt-6 text-center text-sm text-[#66778a]">
+        New to Global Students?{" "}
+        <Link href="/register" className="font-bold text-[#255c92] hover:underline">
+          Create an account
+        </Link>
+      </p>
+    </AuthShell>
   );
 };
 

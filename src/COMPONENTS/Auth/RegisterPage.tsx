@@ -3,23 +3,19 @@
 import { useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import {
-  User,
-  GraduationCap,
   Building2,
-  Mail,
-  Lock,
+  ChevronDown,
   Eye,
   EyeOff,
+  GraduationCap,
+  Lock,
+  Mail,
   Smartphone,
-  ChevronDown,
+  User,
   UserPlus,
-  ArrowRight,
-  CheckCircle2,
-  Globe2,
-  Star,
-  UsersRound,
 } from "lucide-react";
-import FormLeftSide from "@/COMPONENTS/UI/FormLeftSide";
+import AuthShell from "@/COMPONENTS/Auth/AuthShell";
+import SocialAuthButtons from "@/COMPONENTS/Auth/SocialAuthButtons";
 import {
   COUNTRIES,
   getCountryNames,
@@ -27,7 +23,6 @@ import {
   subscribeToCountryNames,
 } from "@/COMPONENTS/UI/CountryCodeSelect";
 import type { AuthFormSubmitHandler, Role } from "@/COMPONENTS/Auth_Type";
-import SocialAuthButtons from "@/COMPONENTS/Auth/SocialAuthButtons";
 
 const SignUpPage = () => {
   const [role, setRole] = useState<Role>("student");
@@ -39,16 +34,16 @@ const SignUpPage = () => {
   const [agreed, setAgreed] = useState(false);
   const [country, setCountry] = useState("");
   const [countryCode, setCountryCode] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const countryNames = useSyncExternalStore(
     subscribeToCountryNames,
     getCountryNames,
     getServerCountryNames,
   );
-  const [showPassword, setShowPassword] = useState(false);
-  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
-  const handleSubmit: AuthFormSubmitHandler = (e) => {
-    e.preventDefault();
+  const handleSubmit: AuthFormSubmitHandler = (event) => {
+    event.preventDefault();
     if (password !== confirmPassword) {
       alert("Passwords do not match!");
       return;
@@ -63,341 +58,177 @@ const SignUpPage = () => {
     });
   };
 
+  const inputClassName =
+    "h-10 w-full rounded-xl border border-[#d8e2ec] bg-[#fbfcfe] px-3.5 text-sm text-[#13263a] outline-none transition placeholder:text-[#97a4b2] focus:border-[#17324d] focus:bg-white focus:ring-4 focus:ring-[#17324d]/8 sm:h-11";
+
   return (
-    <main className="min-h-screen w-full bg-[#F2F7FC] flex items-center justify-center p-3 sm:p-6">
-      {/* Compact Split Container (Max 960px wide) */}
-      <div className="w-full bg-white rounded-2xl shadow-[0_12px_40px_rgba(11,53,88,0.08)] border border-[#E2ECF5] overflow-hidden grid grid-cols-1 md:grid-cols-12">
-        <FormLeftSide
-          imageUrl="/Gemini_Generated_Image_uq9bgtuq9bgtuq9b.jpg"
-          title="Join Global Students"
-          description={
-            <>
-              Start your learning journey
-              <br /> and build a brighter future.
-            </>
-          }
-          calloutClassName="relative -top-12 md:left-30 -rotate-10 md:-top-36 lg:left-70"
-          footerItemClassName="flex flex-col items-center gap-1 px-1 text-center"
-          footerItems={[
-            {
-              key: "students",
-              content: (
-                <>
-                  <div className="flex items-center gap-1 text-[#0B3558]">
-                    <UsersRound className="h-4 w-4 shrink-0" />
-                    <span className="text-sm font-extrabold sm:text-base">
-                      1M+
-                    </span>
-                  </div>
-                  <span className="text-[10px] font-medium leading-tight text-[#35516D] sm:text-xs">
-                    Students
-                  </span>
-                </>
-              ),
-            },
-            {
-              key: "countries",
-              content: (
-                <>
-                  <div className="flex items-center gap-1 text-[#0B3558]">
-                    <Globe2 className="h-4 w-4 shrink-0" />
-                    <span className="text-sm font-extrabold sm:text-base">
-                      120+
-                    </span>
-                  </div>
-                  <span className="text-[10px] font-medium leading-tight text-[#35516D] sm:text-xs">
-                    Countries
-                  </span>
-                </>
-              ),
-            },
-            {
-              key: "rating",
-              content: (
-                <>
-                  <div className="flex items-center gap-1 text-[#0B3558]">
-                    <Star className="h-4 w-4 shrink-0 fill-[#E6B538] text-[#E6B538]" />
-                    <span className="text-sm font-extrabold sm:text-base">
-                      4.8/5
-                    </span>
-                  </div>
-                  <span className="text-[10px] font-medium leading-tight text-[#35516D] sm:text-xs">
-                    User Rating
-                  </span>
-                </>
-              ),
-            },
-          ]}
-        >
-          <ul className=" -mt-20 gap-y-3 text-[11px] font-semibold text-[#456585] sm:text-xs lg:text-sm">
-            {[
-              "Access Premium Features",
-              "Track Your Progress",
-              "Get AI Learning Support",
-              "Join a Global Community",
-            ].map((feature) => (
-              <li key={feature} className="flex items-start gap-1.5">
-                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 fill-[#aab510] text-white" />
-                <span>{feature}</span>
-              </li>
-            ))}
-          </ul>
-        </FormLeftSide>
-
-        {/* Right Side: Compact Responsive Form (Full width on mobile, 7 cols on desktop) */}
-        <div className="col-span-1 flex items-center justify-center p-5 sm:p-8 md:col-span-6 lg:col-span-6">
-          <div className="w-full max-w-98">
-            {/* Mobile-only Brand Header */}
-            <div className="flex md:hidden items-center justify-center gap-2 mb-3 text-[#0B3558]">
-              <GraduationCap className="w-6 h-6" />
-              <span className="font-bold text-base tracking-tight">
-                Global Students
-              </span>
-            </div>
-
-            {/* Header */}
-            <div className="text-center mb-4">
-              <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-[#0F2942]">
-                Create Your Account
-              </h1>
-              <p className="text-xs sm:text-[13px] text-[#52657A] mt-0.5">
-                Join thousands of students worldwide
-              </p>
-            </div>
-
-            {/* Role Selector Tabs */}
-            <div className="grid grid-cols-3 gap-1.5 sm:gap-2 mb-4">
-              <button
-                type="button"
-                onClick={() => setRole("student")}
-                className={`flex items-center justify-center gap-1.5 py-2 px-2 rounded-full text-xs font-medium transition-all border cursor-pointer ${
-                  role === "student"
-                    ? "bg-[#0B3558] text-white border-[#0B3558] shadow-xs"
-                    : "bg-white text-[#1E3A5F] border-[#D5E1EC] hover:border-[#0B3558]/40"
-                }`}
-              >
-                <User className="w-3.5 h-3.5 shrink-0" />
-                <span>Student</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setRole("educator")}
-                className={`flex items-center justify-center gap-1.5 py-2 px-2 rounded-full text-xs font-medium transition-all border cursor-pointer ${
-                  role === "educator"
-                    ? "bg-[#0B3558] text-white border-[#0B3558] shadow-xs"
-                    : "bg-white text-[#1E3A5F] border-[#D5E1EC] hover:border-[#0B3558]/40"
-                }`}
-              >
-                <GraduationCap className="w-3.5 h-3.5 shrink-0" />
-                <span>Educator</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setRole("institution")}
-                className={`flex items-center justify-center gap-1.5 py-2 px-2 rounded-full text-xs font-medium transition-all border cursor-pointer ${
-                  role === "institution"
-                    ? "bg-[#0B3558] text-white border-[#0B3558] shadow-xs"
-                    : "bg-white text-[#1E3A5F] border-[#D5E1EC] hover:border-[#0B3558]/40"
-                }`}
-              >
-                <Building2 className="w-3.5 h-3.5 shrink-0" />
-                <span>Institution</span>
-              </button>
-            </div>
-
-            {/* Form */}
-            <form onSubmit={handleSubmit} className="space-y-2.5">
-              {/* Full Name */}
-              <div className="relative">
-                <User className="w-4 h-4 text-[#475E75] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                <input
-                  type="text"
-                  required
-                  placeholder="Full Name"
-                  value={fullName}
-                  onChange={(e) => setFullName(e.target.value)}
-                  className="w-full h-10 pl-10 pr-3.5 rounded-lg border border-[#CBD9E6] bg-white text-xs sm:text-sm text-[#0F2942] placeholder:text-[#6B7F93] focus:outline-none focus:border-[#0B3558] focus:ring-2 focus:ring-[#0B3558]/15 transition"
-                />
-              </div>
-
-              {/* Email Address */}
-              <div className="relative">
-                <Mail className="w-4 h-4 text-[#475E75] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                <input
-                  type="email"
-                  required
-                  placeholder="Email Address"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  className="w-full h-10 pl-10 pr-3.5 rounded-lg border border-[#CBD9E6] bg-white text-xs sm:text-sm text-[#0F2942] placeholder:text-[#6B7F93] focus:outline-none focus:border-[#0B3558] focus:ring-2 focus:ring-[#0B3558]/15 transition"
-                />
-              </div>
-
-              {/* Password */}
-              <div className="relative">
-                <Lock className="w-4 h-4 text-[#475E75] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                <input
-                  type={showPassword ? "text" : "password"}
-                  required
-                  placeholder="Password"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  className="w-full h-10 pl-10 pr-10 rounded-lg border border-[#CBD9E6] bg-white text-xs sm:text-sm text-[#0F2942] placeholder:text-[#6B7F93] focus:outline-none focus:border-[#0B3558] focus:ring-2 focus:ring-[#0B3558]/15 transition"
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword(!showPassword)}
-                  aria-label="Toggle password visibility"
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#475E75] hover:text-[#0F2942] cursor-pointer"
-                >
-                  {showPassword ? (
-                    <Eye className="w-4 h-4" />
-                  ) : (
-                    <EyeOff className="w-4 h-4" />
-                  )}
-                </button>
-              </div>
-
-              {/* Confirm Password */}
-              <div className="relative">
-                <Lock className="w-4 h-4 text-[#475E75] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                <input
-                  type={showConfirmPassword ? "text" : "password"}
-                  required
-                  placeholder="Confirm Password"
-                  value={confirmPassword}
-                  onChange={(e) => setConfirmPassword(e.target.value)}
-                  className="w-full h-10 pl-10 pr-10 rounded-lg border border-[#CBD9E6] bg-white text-xs sm:text-sm text-[#0F2942] placeholder:text-[#6B7F93] focus:outline-none focus:border-[#0B3558] focus:ring-2 focus:ring-[#0B3558]/15 transition"
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                  aria-label="Toggle confirm password visibility"
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#475E75] hover:text-[#0F2942] cursor-pointer"
-                >
-                  {showConfirmPassword ? (
-                    <Eye className="w-4 h-4" />
-                  ) : (
-                    <EyeOff className="w-4 h-4" />
-                  )}
-                </button>
-              </div>
-
-              {/* Phone Number Input Group */}
-              <div className="flex h-10 overflow-hidden rounded-lg border border-[#CBD9E6] bg-white transition focus-within:border-[#0B3558] focus-within:ring-2 focus-within:ring-[#0B3558]/15">
-                {/* Phone Icon */}
-                <div className="hidden xs:flex sm:flex items-center justify-center border-r border-[#CBD9E6] px-2.5 text-[#475E75]">
-                  <Smartphone className="h-4 w-4" />
-                </div>
-
-                {/* Country Code + Real Flag */}
-                <div className="relative flex shrink-0 items-center gap-1.5 border-r border-[#CBD9E6] bg-[#FAFBFD] px-2">
-                  <span className={`fi fi-${country.toLowerCase()}`} />
-
-                  <select
-                    aria-label="Country code"
-                    value={country}
-                    onChange={(e) => {
-                      const selected = COUNTRIES.find(
-                        (c) => c.country === e.target.value,
-                      );
-
-                      if (selected) {
-                        setCountry(selected.country);
-                        setCountryCode(selected.code);
-                      }
-                    }}
-                    className="max-w-19 cursor-pointer appearance-none bg-transparent pr-4 text-xs font-medium text-[#0F2942] focus:outline-none sm:text-sm"
-                  >
-                    <option value="" disabled>
-                      Select
-                    </option>
-                    {COUNTRIES.map((c) => (
-                      <option key={c.country} value={c.country}>
-                        {countryNames[c.country] || c.country} ({c.code})
-                      </option>
-                    ))}
-                  </select>
-
-                  <ChevronDown className="pointer-events-none absolute right-1 h-3 w-3 text-[#52657A]" />
-                </div>
-
-                {/* Phone Number */}
-                <input
-                  type="tel"
-                  placeholder="Phone (Optional)"
-                  value={phone}
-                  onChange={(e) => setPhone(e.target.value)}
-                  className="w-full min-w-0 px-3 text-xs text-[#0F2942] placeholder:text-[#6B7F93] focus:outline-none sm:text-sm"
-                />
-              </div>
-
-              {/* Terms & Privacy Checkbox */}
-              <label className="flex items-start gap-2 pt-1 cursor-pointer select-none">
-                <input
-                  type="checkbox"
-                  required
-                  checked={agreed}
-                  onChange={(e) => setAgreed(e.target.checked)}
-                  className="w-3.5 h-3.5 mt-0.5 rounded border-[#B8C9D9] text-[#0B3558] focus:ring-[#0B3558] shrink-0"
-                />
-                <span className="text-[11px] sm:text-xs text-[#33495E] leading-snug">
-                  I agree to the{" "}
-                  <Link
-                    href="/terms"
-                    className="text-[#1D63DC] hover:underline font-medium"
-                  >
-                    Terms of Service
-                  </Link>{" "}
-                  and{" "}
-                  <Link
-                    href="/privacy"
-                    className="text-[#1D63DC] hover:underline font-medium"
-                  >
-                    Privacy Policy
-                  </Link>
-                </span>
-              </label>
-
-              {/* Submit Button */}
-              <button
-                type="submit"
-                className="w-full h-10 mt-1.5 rounded-lg bg-[#0B3B60] hover:bg-[#082D4A] active:scale-[0.99] text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow-sm transition-all cursor-pointer"
-              >
-                <UserPlus className="w-4 h-4" />
-                <span>Create Account</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
-            </form>
-
-            {/* Divider */}
-            <div className="relative my-4 flex items-center justify-center">
-              <div className="w-full border-t border-[#D8E2EC]" />
-              <span className="bg-white px-2.5 text-[11px] font-medium text-[#475E75] whitespace-nowrap">
-                or continue with
-              </span>
-              <div className="w-full border-t border-[#D8E2EC]" />
-            </div>
-
-            {/* Social Auth Buttons */}
-            <SocialAuthButtons />
-
-            {/* Footer Link */}
-            <p className="text-center text-xs text-[#33495E] mt-4">
-              Already have an account?{" "}
-              <Link
-                href="/login"
-                className="text-[#1D63DC] hover:underline font-semibold"
-              >
-                Login
-              </Link>
-            </p>
-          </div>
-        </div>
+    <AuthShell
+      size="md"
+      title="Create your account"
+      subtitle="Choose your role and join the Global Students community."
+      brandTagline="Join a global community"
+    >
+      <div className="mb-4 grid grid-cols-3 gap-2">
+        {[
+          { value: "student" as Role, label: "Student", icon: User },
+          { value: "educator" as Role, label: "Educator", icon: GraduationCap },
+          { value: "institution" as Role, label: "Institution", icon: Building2 },
+        ].map(({ value, label, icon: Icon }) => (
+          <button
+            key={value}
+            type="button"
+            onClick={() => setRole(value)}
+            className={`flex h-10 cursor-pointer items-center justify-center gap-1.5 rounded-xl border text-xs font-bold transition sm:text-sm ${
+              role === value
+                ? "border-[#17324d] bg-[#17324d] text-white"
+                : "border-[#d8e2ec] bg-white text-[#526479] hover:border-[#b7c6d5]"
+            }`}
+          >
+            <Icon className="h-4 w-4" />
+            {label}
+          </button>
+        ))}
       </div>
-    </main>
+
+      <form onSubmit={handleSubmit} className="space-y-3">
+        <span className="relative block">
+          <User className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#7b8a9b]" />
+          <input
+            type="text"
+            required
+            placeholder="Full name"
+            value={fullName}
+            onChange={(event) => setFullName(event.target.value)}
+            className={`${inputClassName} pl-10`}
+          />
+        </span>
+
+        <span className="relative block">
+          <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#7b8a9b]" />
+          <input
+            type="email"
+            required
+            placeholder="Email address"
+            value={email}
+            onChange={(event) => setEmail(event.target.value)}
+            className={`${inputClassName} pl-10`}
+          />
+        </span>
+
+        <div className="grid gap-3 sm:grid-cols-2">
+          <span className="relative block">
+            <Lock className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#7b8a9b]" />
+            <input
+              type={showPassword ? "text" : "password"}
+              required
+              placeholder="Password"
+              value={password}
+              onChange={(event) => setPassword(event.target.value)}
+              className={`${inputClassName} pl-10 pr-10`}
+            />
+            <button
+              type="button"
+              onClick={() => setShowPassword((visible) => !visible)}
+              aria-label="Toggle password visibility"
+              className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#7b8a9b]"
+            >
+              {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+            </button>
+          </span>
+          <span className="relative block">
+            <Lock className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#7b8a9b]" />
+            <input
+              type={showConfirmPassword ? "text" : "password"}
+              required
+              placeholder="Confirm password"
+              value={confirmPassword}
+              onChange={(event) => setConfirmPassword(event.target.value)}
+              className={`${inputClassName} pl-10 pr-10`}
+            />
+            <button
+              type="button"
+              onClick={() => setShowConfirmPassword((visible) => !visible)}
+              aria-label="Toggle confirm password visibility"
+              className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#7b8a9b]"
+            >
+              {showConfirmPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+            </button>
+          </span>
+        </div>
+
+        <div className="flex h-11 overflow-hidden rounded-xl border border-[#d8e2ec] bg-[#fbfcfe]">
+          <div className="relative flex min-w-28 items-center border-r border-[#d8e2ec] px-2.5">
+            <span className={`fi fi-${country.toLowerCase()}`} />
+            <select
+              aria-label="Country code"
+              value={country}
+              onChange={(event) => {
+                const selected = COUNTRIES.find((item) => item.country === event.target.value);
+                if (selected) {
+                  setCountry(selected.country);
+                  setCountryCode(selected.code);
+                }
+              }}
+              className="ml-2 min-w-0 cursor-pointer appearance-none bg-transparent pr-5 text-sm text-[#13263a] outline-none"
+            >
+              <option value="" disabled>Code</option>
+              {COUNTRIES.map((item) => (
+                <option key={item.country} value={item.country}>
+                  {countryNames[item.country] || item.country} ({item.code})
+                </option>
+              ))}
+            </select>
+            <ChevronDown className="pointer-events-none absolute right-2 h-3.5 w-3.5 text-[#7b8a9b]" />
+          </div>
+          <span className="relative flex-1">
+            <Smartphone className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#7b8a9b]" />
+            <input
+              type="tel"
+              placeholder="Phone number (optional)"
+              value={phone}
+              onChange={(event) => setPhone(event.target.value)}
+              className="h-full w-full pl-10 pr-3 text-sm text-[#13263a] outline-none"
+            />
+          </span>
+        </div>
+
+        <label className="flex cursor-pointer items-start gap-2 pt-1 text-xs leading-5 text-[#5d6e80]">
+          <input
+            type="checkbox"
+            required
+            checked={agreed}
+            onChange={(event) => setAgreed(event.target.checked)}
+            className="mt-0.5 h-4 w-4 shrink-0 rounded border-[#b9c7d4] accent-[#17324d]"
+          />
+          <span>
+            I agree to the{" "}
+            <Link href="/terms" className="font-semibold text-[#255c92] hover:underline">Terms</Link>{" "}
+            and{" "}
+            <Link href="/privacy" className="font-semibold text-[#255c92] hover:underline">Privacy Policy</Link>
+          </span>
+        </label>
+
+        <button
+          type="submit"
+          className="flex h-10 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#17324d] text-sm font-bold text-white shadow-[0_10px_24px_rgba(23,50,77,0.16)] transition hover:bg-[#10283f] active:scale-[0.99] sm:h-11"
+        >
+          <UserPlus className="h-4 w-4" />
+          Create account
+        </button>
+      </form>
+
+      <div className="my-5 flex items-center gap-3">
+        <div className="h-px flex-1 bg-[#e4eaf1]" />
+        <span className="text-xs font-medium text-[#8a97a6]">or continue with</span>
+        <div className="h-px flex-1 bg-[#e4eaf1]" />
+      </div>
+      <SocialAuthButtons registration />
+
+      <p className="mt-6 text-center text-sm text-[#66778a]">
+        Already have an account?{" "}
+        <Link href="/login" className="font-bold text-[#255c92] hover:underline">Sign in</Link>
+      </p>
+    </AuthShell>
   );
 };
 
