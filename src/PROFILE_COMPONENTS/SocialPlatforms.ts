@@ -30,7 +30,7 @@ import {
   SiX,
   SiYoutube,
 } from "react-icons/si";
-import type { SocialPlatform } from "./Profile_Types/ProfilePage";
+import type { SocialPlatform } from "../DASHBOARDCOMPONENTS/Dashboard_Types.ts/Profile_Types/ProfilePage";
 import { FiGlobe } from "react-icons/fi";
 import { FaLinkedin } from "react-icons/fa";
 

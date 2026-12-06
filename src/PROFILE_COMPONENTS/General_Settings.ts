@@ -1,7 +1,7 @@
 import type {
   DateFormat,
   GeneralSettings,
-} from "@/PROFILE_COMPONENTS/Profile_Types/SettingsPage";
+} from "@/DASHBOARDCOMPONENTS/Dashboard_Types.ts/Profile_Types/SettingsPage";
 
 export const GENERAL_SETTINGS_KEY = "global-students-general-settings";
 export const COUNTRY_CODES =

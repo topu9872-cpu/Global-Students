@@ -18,7 +18,7 @@ import type {
   DevicesSessionsCardProps,
   PasswordAuthCardProps,
   SecurityHeaderProps,
-} from "@/PROFILE_COMPONENTS/Profile_Types/SecurityPage";
+} from "@/DASHBOARDCOMPONENTS/Dashboard_Types.ts/Profile_Types/SecurityPage";
 
 const SecurityHeader: React.FC<SecurityHeaderProps> = ({ lastChecked }) => (
   <div className="flex flex-col justify-between gap-4 rounded-2xl border border-(--border-color) bg-(--card-bg) p-5 shadow-sm sm:flex-row sm:items-center sm:p-6">

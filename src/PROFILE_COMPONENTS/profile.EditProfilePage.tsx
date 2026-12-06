@@ -20,7 +20,7 @@ import type {
   EditProfileTabId,
   ProfileFieldUpdater,
   ProfileForm,
-} from "@/PROFILE_COMPONENTS/Profile_Types/EditProfilePage";
+} from "@/DASHBOARDCOMPONENTS/Dashboard_Types.ts/Profile_Types/EditProfilePage";
 import {
   getProfileSnapshot,
   parseProfileSocialLinks,

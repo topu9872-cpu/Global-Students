@@ -25,7 +25,7 @@ import type {
   CustomTooltipProps,
   LearningStatsCardProps,
   Profile,
-} from "@/PROFILE_COMPONENTS/Profile_Types/ProfilePage";
+} from "@/DASHBOARDCOMPONENTS/Dashboard_Types.ts/Profile_Types/ProfilePage";
 import { heaserStats } from "./profile.ProfileHeader";
 import { AiFillFire } from "react-icons/ai";
 

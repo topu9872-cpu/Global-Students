@@ -21,7 +21,7 @@ import type {
   SocialLinkItem,
   SocialLinksCardProps,
   ProfileSocialLink,
-} from "@/PROFILE_COMPONENTS/Profile_Types/ProfilePage";
+} from "@/DASHBOARDCOMPONENTS/Dashboard_Types.ts/Profile_Types/ProfilePage";
 import {
   getProfileSnapshot,
   parseStoredProfileSocialLinks,

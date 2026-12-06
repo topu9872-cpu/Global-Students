@@ -77,13 +77,13 @@ const OpportunityDetailsPage = () => {
           <div className="space-y-5 lg:col-span-8">
             {/* Hero Summary Card */}
             <section className="rounded-2xl border border-(--border-color) bg-(--card-bg) p-5 shadow-xs transition-colors sm:p-6">
-              <Link
-                href="/opportunities"
+              <button
+            onClick={() => window.history.back()}
                 className="inline-flex items-center gap-2 rounded-full border border-(--border-color) bg-(--page-bg) px-4 py-1.5 text-xs font-semibold text-(--text-secondary) transition hover:border-(--accent-color) hover:text-(--accent-color) sm:text-sm"
               >
                 <ArrowLeft className="h-4 w-4" />
                 <span>Back to Opportunities</span>
-              </Link>
+              </button>
 
               <div className="mt-5 grid grid-cols-1 gap-6 md:grid-cols-12 md:items-center">
                 {/* Left Visual Banner */}

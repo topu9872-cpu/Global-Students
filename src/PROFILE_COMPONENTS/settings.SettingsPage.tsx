@@ -18,7 +18,7 @@ import {
 import type {
   AppearancePreferences,
   GeneralSettings,
-} from "@/PROFILE_COMPONENTS/Profile_Types/SettingsPage";
+} from "@/DASHBOARDCOMPONENTS/Dashboard_Types.ts/Profile_Types/SettingsPage";
 import { GeneralSettingsSection } from "@/PROFILE_COMPONENTS/settings.SettingsSections";
 import { SettingsPreferenceSections } from "@/PROFILE_COMPONENTS/settings.SettingsPreferenceSections";
 

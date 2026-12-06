@@ -2,7 +2,7 @@
 "use client";
 
 import { useEffect, useState, useSyncExternalStore } from "react";
-import type { AppearanceProviderProps } from "@/PROFILE_COMPONENTS/Profile_Types/AppearanceProvider";
+import type { AppearanceProviderProps } from "@/DASHBOARDCOMPONENTS/Dashboard_Types.ts/Profile_Types/AppearanceProvider";
 import {
   ACCENTS,
   APPEARANCE_KEY,

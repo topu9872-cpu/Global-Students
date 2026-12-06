@@ -18,7 +18,7 @@ import type {
   SettingsLabelProps,
   SettingsToggleProps,
   ThemePreviewProps,
-} from "@/PROFILE_COMPONENTS/Profile_Types/SettingsPage";
+} from "@/DASHBOARDCOMPONENTS/Dashboard_Types.ts/Profile_Types/SettingsPage";
 import {
   COUNTRY_OPTIONS,
   DATE_FORMATS,

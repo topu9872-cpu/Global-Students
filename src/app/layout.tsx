@@ -22,11 +22,18 @@ const appearanceBootstrap = `try {
   const preferences = JSON.parse(localStorage.getItem("${APPEARANCE_KEY}") || "{}") || {};
   const dark = preferences.themeMode === "dark" ||
     (preferences.themeMode === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
-  const accent = ${JSON.stringify(ACCENTS)}.find((item) => item.id === preferences.accentId)?.hex || "#1456F5";
+  const accent = ${JSON.stringify(ACCENTS)}.find((item) => item.id === preferences.accentId);
+  const accentColor = dark
+    ? accent?.darkHex || "#38BDF8"
+    : accent?.lightHex || "#1456F5";
+  const accentSoft = dark
+    ? accent?.darkSoft || "#1C293B"
+    : accent?.lightSoft || "#DBEAFE";
   const sessionColors = ${JSON.stringify(LEARNING_PLAN_SESSION_COLORS)};
   const root = document.documentElement;
   Object.entries({
-    "--accent-color": accent,
+    "--accent-color": accentColor,
+    "--accent-soft": accentSoft,
     "--page-bg": dark ? "#020617" : "#EEF3FC",
     "--card-bg": dark ? "#0f172a" : "#F7FAFF",
     "--text-primary": dark ? "#ffffff" : "#0B1536",

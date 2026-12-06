@@ -1,4 +1,4 @@
-import type { ProfileSocialLink } from "@/PROFILE_COMPONENTS/Profile_Types/ProfilePage";
+import type { ProfileSocialLink } from "@/DASHBOARDCOMPONENTS/Dashboard_Types.ts/Profile_Types/ProfilePage";
 
 export const PROFILE_STORAGE_KEY = "global-students:profile:v1";
 export const PROFILE_UPDATED_EVENT = "global-students:profile-change";

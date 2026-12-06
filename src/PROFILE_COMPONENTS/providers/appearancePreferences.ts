@@ -1,8 +1,8 @@
-import type { AppearanceProviderPreferences } from "@/PROFILE_COMPONENTS/Profile_Types/AppearanceProvider";
+import type { AppearanceProviderPreferences } from "@/DASHBOARDCOMPONENTS/Dashboard_Types.ts/Profile_Types/AppearanceProvider";
 import type {
   TextScaling,
   ThemeMode,
-} from "@/PROFILE_COMPONENTS/Profile_Types/SettingsPage";
+} from "@/DASHBOARDCOMPONENTS/Dashboard_Types.ts/Profile_Types/SettingsPage";
 
 export const APPEARANCE_KEY = "global-students-appearance";
 

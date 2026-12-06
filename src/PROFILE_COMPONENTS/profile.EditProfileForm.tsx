@@ -25,8 +25,8 @@ import type {
   EditProfileTab,
   EditProfileFormProps,
   ProfileEditFieldProps,
-} from "@/PROFILE_COMPONENTS/Profile_Types/EditProfilePage";
-import type { ProfileSocialLink } from "@/PROFILE_COMPONENTS/Profile_Types/ProfilePage";
+} from "@/DASHBOARDCOMPONENTS/Dashboard_Types.ts/Profile_Types/EditProfilePage";
+import type { ProfileSocialLink } from "@/DASHBOARDCOMPONENTS/Dashboard_Types.ts/Profile_Types/ProfilePage";
 import {
   COUNTRIES,
   getCountryNames,

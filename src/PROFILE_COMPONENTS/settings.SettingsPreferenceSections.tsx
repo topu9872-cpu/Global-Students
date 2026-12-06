@@ -15,7 +15,7 @@ import {
   ACCENTS,
   isTextScaling,
 } from "@/PROFILE_COMPONENTS/providers/appearancePreferences";
-import type { SettingsPreferenceSectionsProps } from "@/PROFILE_COMPONENTS/Profile_Types/SettingsPage";
+import type { SettingsPreferenceSectionsProps } from "@/DASHBOARDCOMPONENTS/Dashboard_Types.ts/Profile_Types/SettingsPage";
 import {
   SettingsCard as Card,
   SettingsDropdown,

@@ -15,7 +15,7 @@ import { AiFillHome } from "react-icons/ai";
 import { FaPencil, FaShield } from "react-icons/fa6";
 import { IoSettingsSharp } from "react-icons/io5";
 import { MdAccessTimeFilled } from "react-icons/md";
-import type { ProfileHeaderProps } from "@/PROFILE_COMPONENTS/Profile_Types/ProfilePage";
+import type { ProfileHeaderProps } from "@/DASHBOARDCOMPONENTS/Dashboard_Types.ts/Profile_Types/ProfilePage";
 import OneByOneBack from "@/COMPONENTS/Shere/One_by_one_back";
 
 export const heaserStats = [

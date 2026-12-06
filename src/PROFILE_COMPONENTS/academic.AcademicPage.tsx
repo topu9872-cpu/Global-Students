@@ -16,7 +16,7 @@ import type {
   AcademicHistoryItem,
   AcademicInfo,
   AcademicInformationCardProps,
-} from "@/PROFILE_COMPONENTS/Profile_Types/AcademicPage";
+} from "@/DASHBOARDCOMPONENTS/Dashboard_Types.ts/Profile_Types/AcademicPage";
 
 const AcademicInformationCard: React.FC<AcademicInformationCardProps> = ({
   info,
