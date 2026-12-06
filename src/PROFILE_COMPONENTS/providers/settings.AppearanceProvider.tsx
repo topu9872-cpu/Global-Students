@@ -1,8 +1,18 @@
 
 "use client";
 
-import { useEffect, useState, useSyncExternalStore } from "react";
-import type { AppearanceProviderProps } from "@/DASHBOARDCOMPONENTS/Dashboard_Types.ts/Profile_Types/AppearanceProvider";
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+  useSyncExternalStore,
+} from "react";
+import type {
+  AppearanceContextValue,
+  AppearanceProviderProps,
+} from "@/DASHBOARDCOMPONENTS/Dashboard_Types.ts/Profile_Types/AppearanceProvider";
 import {
   ACCENTS,
   APPEARANCE_KEY,
@@ -15,6 +25,16 @@ import {
 const subscribeToHydration = () => () => {};
 const getClientSnapshot = () => true;
 const getServerSnapshot = () => false;
+
+const AppearanceContext = createContext<AppearanceContextValue | null>(null);
+
+export const useAppearance = () => {
+  const context = useContext(AppearanceContext);
+  if (!context) {
+    throw new Error("useAppearance must be used within AppearanceProvider");
+  }
+  return context;
+};
 
 export const useHydrated = () =>
   useSyncExternalStore(
@@ -157,6 +177,11 @@ export const AppearanceProvider = ({
     ? accent.darkSoft
     : accent.lightSoft;
 
+  const appearanceValue = useMemo(
+    () => ({ preferences, dark, accentColor, accentSoft }),
+    [preferences, dark, accentColor, accentSoft],
+  );
+
   // Eye Protection schedule
   const scheduled =
     preferences.eyeSchedule &&
@@ -260,7 +285,9 @@ export const AppearanceProvider = ({
 
   return (
     <>
-      {children}
+      <AppearanceContext.Provider value={appearanceValue}>
+        {children}
+      </AppearanceContext.Provider>
 
       {/* Eye Protection Overlay */}
       {loaded && eyeActive && (

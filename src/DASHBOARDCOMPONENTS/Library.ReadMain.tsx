@@ -30,6 +30,8 @@ import type {
   ReaderTheme,
   ReadingWidth,
 } from "./Dashboard_Types.ts/Profile_Types/Library";
+import { useAppearance } from "@/PROFILE_COMPONENTS/providers/settings.AppearanceProvider";
+import { useReaderAppearancePreferences } from "@/PROFILE_COMPONENTS/providers/readerAppearancePreferences";
 
 const CHAPTERS: Chapter[] = [
   {
@@ -132,11 +134,26 @@ export default function FullPageReader() {
   const [isFullscreen, setIsFullscreen] = useState<boolean>(false);
 
   // Reading Settings
-  const [theme, setTheme] = useState<ReaderTheme>("light");
-  const [fontSize, setFontSize] = useState<number>(17);
-  const [fontFamily, setFontFamily] = useState<FontFamily>("sans");
-  const [lineHeight, setLineHeight] = useState<number>(1.75);
-  const [readingWidth, setReadingWidth] = useState<ReadingWidth>("medium");
+  const { dark: globalDark } = useAppearance();
+  const { preferences, updatePreferences } = useReaderAppearancePreferences();
+  const {
+    useGlobalAppearance,
+    pageBackground: theme,
+    fontSize,
+    fontFamily,
+    lineHeight,
+    readingWidth,
+  } = preferences;
+
+  const setTheme = (pageBackground: ReaderTheme) =>
+    updatePreferences({ pageBackground });
+  const setFontFamily = (value: FontFamily) =>
+    updatePreferences({ fontFamily: value });
+  const setFontSize = (value: number) => updatePreferences({ fontSize: value });
+  const setLineHeight = (value: number) =>
+    updatePreferences({ lineHeight: value });
+  const setReadingWidth = (value: ReadingWidth) =>
+    updatePreferences({ readingWidth: value });
 
   // Text Selection & Study Tools
   const [selectedText, setSelectedText] = useState<string>(
@@ -225,7 +242,7 @@ export default function FullPageReader() {
 
   // Theme & Typography Style Mappings
   const themeClasses = {
-    light: {
+    white: {
       shell: "bg-[#F4F8FA] text-[#0F2937]",
       bar: "bg-white border-slate-200/90 text-[#0F2937]",
       sidebar: "bg-[#F8FBFD] border-slate-200/80",
@@ -233,7 +250,7 @@ export default function FullPageReader() {
       muted: "text-slate-500",
       subtleCard: "bg-[#F4F8FA] border-slate-200/80",
     },
-    "eye-care": {
+    sepia: {
       shell: "bg-[#EFECE4] text-[#242926]",
       bar: "bg-[#F7F4EC] border-[#DFD9CA] text-[#242926]",
       sidebar: "bg-[#F4F0E6] border-[#DFD9CA]",
@@ -251,11 +268,63 @@ export default function FullPageReader() {
     },
   }[theme];
 
-  const fontClass = {
-    sans: "font-sans",
-    serif: "font-serif",
-    mono: "font-mono",
-  }[fontFamily];
+  const fontFamilyStyles: Record<FontFamily, string> = {
+    sans: "Arial, Helvetica, sans-serif",
+    serif: 'Georgia, "Times New Roman", serif',
+    verdana: "Verdana, Geneva, sans-serif",
+  };
+
+  const localPageColors = {
+    white: {
+      background: "#FFFFFF",
+      text: "#1F2937",
+      border: "#E2E8F0",
+      highlight: "#EFF6FF",
+      formula: "#F1F5F9",
+    },
+    sepia: {
+      background: "#FAF7F0",
+      text: "#242926",
+      border: "#DFD9CA",
+      highlight: "#ECE5D5",
+      formula: "#EEE8DB",
+    },
+    dark: {
+      background: "#13232E",
+      text: "#F1F5F9",
+      border: "#334155",
+      highlight: "#203544",
+      formula: "#203544",
+    },
+  }[theme];
+
+  const readingCanvasStyle: React.CSSProperties = useGlobalAppearance
+    ? {
+        backgroundColor: "var(--card-bg)",
+        color: "var(--text-primary)",
+        borderColor: "var(--border-color)",
+        colorScheme: globalDark ? "dark" : "light",
+        fontFamily: fontFamilyStyles[fontFamily],
+      }
+    : {
+        backgroundColor: localPageColors.background,
+        color: localPageColors.text,
+        borderColor: localPageColors.border,
+        fontFamily: fontFamilyStyles[fontFamily],
+      };
+
+  const highlightedPassageStyle: React.CSSProperties = useGlobalAppearance
+    ? {
+        backgroundColor:
+          "color-mix(in srgb, var(--accent-color) 12%, var(--card-bg))",
+        color: "var(--text-primary)",
+        borderLeftColor: "var(--accent-color)",
+      }
+    : {
+        backgroundColor: localPageColors.highlight,
+        color: localPageColors.text,
+        borderLeftColor: localPageColors.border,
+      };
 
   const widthClass = {
     narrow: "max-w-xl",
@@ -277,7 +346,7 @@ export default function FullPageReader() {
           <button
             type="button"
             onClick={() => window.history.back()}
-            className="inline-flex items-center gap-1.5 rounded-md border border-slate-200/80 bg-transparent px-2.5 py-1.5 text-xs font-medium text-teal-800 transition-colors hover:bg-teal-50/70 dark:text-teal-300"
+            className="inline-flex items-center gap-1.5 rounded-md border border-slate-200/80 bg-transparent px-2.5 py-1.5 text-xs font-medium text-teal-800 transition-colors hover:bg-teal-50/70"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             <span className="hidden sm:inline">Back to Library</span>
@@ -370,18 +439,24 @@ export default function FullPageReader() {
           <button
             type="button"
             onClick={() =>
-              setTheme((prev) =>
-                prev === "light"
-                  ? "eye-care"
-                  : prev === "eye-care"
+              setTheme(
+                theme === "white"
+                  ? "sepia"
+                  : theme === "sepia"
                     ? "dark"
-                    : "light",
+                    : "white",
               )
             }
             className="inline-flex items-center gap-1.5 rounded-md border border-slate-200/80 px-2.5 py-1.5 text-xs font-medium transition-colors hover:bg-slate-100/70"
           >
             <Sun className="h-3.5 w-3.5" />
-            <span className="hidden lg:inline capitalize">{theme}</span>
+            <span className="hidden lg:inline">
+              {theme === "sepia"
+                ? "Warm Sepia"
+                : theme === "white"
+                  ? "White"
+                  : "Dark"}
+            </span>
           </button>
 
           {/* Fullscreen */}
@@ -469,18 +544,41 @@ export default function FullPageReader() {
             </div>
 
             <div className="space-y-4 text-xs">
+              <label className="flex items-center justify-between gap-3 rounded-md border border-slate-200/80 p-2.5">
+                <span>
+                  <span className="block font-medium">
+                    Use Global Appearance
+                  </span>
+                  <span className={`mt-0.5 block ${themeClasses.muted}`}>
+                    Apply the app’s light or dark mode to the reading page only.
+                  </span>
+                </span>
+                <input
+                  type="checkbox"
+                  role="switch"
+                  checked={useGlobalAppearance}
+                  onChange={(event) =>
+                    updatePreferences({
+                      useGlobalAppearance: event.target.checked,
+                    })
+                  }
+                  aria-label="Use Global Appearance"
+                  className="h-4 w-4 shrink-0 accent-teal-700"
+                />
+              </label>
+
               {/* Theme Selector */}
               <div>
                 <label
                   className={`mb-1.5 block font-medium ${themeClasses.muted}`}
                 >
-                  Surface Theme
+                  Page Background
                 </label>
                 <div className="grid grid-cols-3 gap-1.5">
                   {(
                     [
-                      { id: "light", label: "Light" },
-                      { id: "eye-care", label: "Eye Care" },
+                      { id: "white", label: "White" },
+                      { id: "sepia", label: "Warm Sepia" },
                       { id: "dark", label: "Dark" },
                     ] as const
                   ).map((item) => (
@@ -488,16 +586,23 @@ export default function FullPageReader() {
                       key={item.id}
                       type="button"
                       onClick={() => setTheme(item.id)}
+                      disabled={useGlobalAppearance}
                       className={`rounded-md border py-1.5 font-medium transition-colors ${
                         theme === item.id
                           ? "border-teal-700 bg-teal-800 text-white"
                           : "border-slate-200/80 hover:border-teal-700/40"
-                      }`}
+                      } ${useGlobalAppearance ? "cursor-not-allowed opacity-50" : ""}`}
                     >
                       {item.label}
                     </button>
                   ))}
                 </div>
+                {useGlobalAppearance && (
+                  <p className={`mt-1.5 ${themeClasses.muted}`}>
+                    Your saved page background returns when global appearance is
+                    off.
+                  </p>
+                )}
               </div>
 
               {/* Font Family */}
@@ -510,9 +615,9 @@ export default function FullPageReader() {
                 <div className="grid grid-cols-3 gap-1.5">
                   {(
                     [
-                      { id: "sans", label: "Swiss Sans" },
-                      { id: "serif", label: "Editorial" },
-                      { id: "mono", label: "Mono" },
+                      { id: "sans", label: "Sans" },
+                      { id: "serif", label: "Serif" },
+                      { id: "verdana", label: "Verdana" },
                     ] as const
                   ).map((f) => (
                     <button
@@ -540,14 +645,14 @@ export default function FullPageReader() {
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
-                    onClick={() => setFontSize((s) => Math.max(14, s - 1))}
+                    onClick={() => setFontSize(Math.max(14, fontSize - 1))}
                     className="flex-1 rounded border border-slate-200/80 py-1 font-medium hover:bg-slate-100/60"
                   >
                     A-
                   </button>
                   <button
                     type="button"
-                    onClick={() => setFontSize((s) => Math.min(22, s + 1))}
+                    onClick={() => setFontSize(Math.min(22, fontSize + 1))}
                     className="flex-1 rounded border border-slate-200/80 py-1 font-medium hover:bg-slate-100/60"
                   >
                     A+
@@ -759,7 +864,8 @@ export default function FullPageReader() {
           {/* Page Canvas */}
           <article
             onMouseUp={handleTextSelection}
-            className={`mx-auto flex w-full flex-1 flex-col justify-between rounded-xl border px-6 py-10 sm:px-12 sm:py-12 ${widthClass} ${fontClass} ${themeClasses.canvas}`}
+            style={readingCanvasStyle}
+            className={`mx-auto flex w-full flex-1 flex-col justify-between rounded-xl border px-6 py-10 sm:px-12 sm:py-12 ${widthClass} ${themeClasses.canvas}`}
           >
             <div>
               <div className="mb-2 text-xs font-semibold uppercase tracking-widest text-teal-700">
@@ -787,7 +893,20 @@ export default function FullPageReader() {
                   2.1 The Nature of Light
                 </h3>
 
-                <div className="inline-flex items-center gap-1 rounded-lg border border-slate-200/90 bg-white px-1.5 py-1 text-xs font-medium text-slate-700 shadow-sm">
+                <div
+                  style={{
+                    backgroundColor: useGlobalAppearance
+                      ? "var(--card-bg)"
+                      : localPageColors.formula,
+                    color: useGlobalAppearance
+                      ? "var(--text-primary)"
+                      : localPageColors.text,
+                    borderColor: useGlobalAppearance
+                      ? "var(--border-color)"
+                      : localPageColors.border,
+                  }}
+                  className="inline-flex items-center gap-1 rounded-lg border px-1.5 py-1 text-xs font-medium shadow-sm"
+                >
                   <button
                     type="button"
                     onClick={handleAddHighlight}
@@ -819,8 +938,12 @@ export default function FullPageReader() {
 
               {/* Active Highlighted Passage */}
               <p
-                style={{ fontSize: `${fontSize}px`, lineHeight }}
-                className="mt-3 rounded-md border-l-2 border-teal-700 bg-sky-100/70 px-3 py-2 text-[#0F2937]"
+                style={{
+                  fontSize: `${fontSize}px`,
+                  lineHeight,
+                  ...highlightedPassageStyle,
+                }}
+                className="mt-3 rounded-md border-l-2 px-3 py-2"
               >
                 The nature of light bridges classical electromagnetism and
                 quantum mechanics. When observed through diffraction slits,
@@ -836,7 +959,17 @@ export default function FullPageReader() {
                 Albert Einstein proposed in 1905 that each photon carries an
                 energy directly proportional to its oscillation frequency,
                 expressed as{" "}
-                <span className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-sm text-teal-900">
+                <span
+                  style={{
+                    backgroundColor: useGlobalAppearance
+                      ? "var(--border-color)"
+                      : localPageColors.formula,
+                    color: useGlobalAppearance
+                      ? "var(--text-primary)"
+                      : localPageColors.text,
+                  }}
+                  className="rounded px-1.5 py-0.5 font-mono text-sm"
+                >
                   E = hν
                 </span>
                 , where <em>h</em> denotes Planck’s constant. Increasing the

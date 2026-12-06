@@ -8,10 +8,10 @@ export const APPEARANCE_KEY = "global-students-appearance";
 
 export const ACCENTS = [
   {
-    id: "sky",
+    id: "Ocean Blue",
     hex: "#0284C7",
-    lightHex: "#0284C7",
-    darkHex: "#38BDF8",
+    lightHex: "#2a6f97",
+    darkHex: "#0077b6",
     lightSoft: "#E0F2FE",
     darkSoft: "#082F49",
   },

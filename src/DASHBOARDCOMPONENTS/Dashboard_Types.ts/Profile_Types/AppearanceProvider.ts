@@ -16,3 +16,10 @@ export type AppearanceProviderPreferences = {
 export type AppearanceProviderProps = {
   children: ReactNode;
 };
+
+export type AppearanceContextValue = {
+  preferences: AppearanceProviderPreferences;
+  dark: boolean;
+  accentColor: string;
+  accentSoft: string;
+};

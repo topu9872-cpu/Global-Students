@@ -16,8 +16,8 @@ export interface LibraryResource {
 }
 
 
-export type ReaderTheme = 'light' | 'eye-care' | 'dark';
-export type FontFamily = 'sans' | 'serif' | 'mono';
+export type ReaderTheme = "white" | "sepia" | "dark";
+export type FontFamily = "sans" | "serif" | "verdana";
 export type ReadingWidth = 'narrow' | 'medium' | 'wide';
 
 export interface Chapter {

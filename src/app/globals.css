@@ -44,7 +44,7 @@
 }
 
 .dark {
-  --stat-courses: #93c5fd;
+  --stat-courses: #00b4d8;
   --stat-learning: var(--accent-color);
   --stat-achievements: #fcd34d;
 
@@ -57,7 +57,7 @@
   --border-color: #263449;
 
   /* Dark Sky Accent */
-  --accent-color: #38BDF8;
+  --accent-color: #2a6f97;
   --accent-soft: #082F49;
 }
 
