@@ -269,14 +269,14 @@ const StatCards = ({ metrics }: StatCardsProps) => {
                   {metric.value}
                 </span>
 
-                <span className="inline-flex items-center gap-0.5 rounded-full bg-(--accent-soft) px-2 py-0.5 text-[length:var(--font-size-11)] font-semibold text-(--accent-color)">
+                <span className="inline-flex items-center gap-0.5 rounded-full bg-(--accent-soft) px-2 py-0.5 ext-(length:--font-size-11) font-semibold text-(--accent-color)">
                   <TrendingUp className="w-3 h-3" />
                   {metric.trend}
                 </span>
               </div>
 
               {metric.subtext && (
-                <p className="text-[length:var(--font-size-10)] text-(--text-secondary)">
+                <p className="text-(length:--font-size-10) text-(--text-secondary)">
                   {metric.subtext}
                 </p>
               )}
