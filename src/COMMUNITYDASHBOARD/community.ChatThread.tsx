@@ -14,6 +14,7 @@ import {
 import { ChatMessage } from "./Types/chat";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 
 interface ChatThreadProps {
   recipientName: string;
@@ -50,47 +51,55 @@ export function ChatThread({
   let newDividerRendered = false;
 
   const router = useRouter();
-
+  const recipientId = messages.map((m) => m.id);
   return (
     <div className="flex flex-col h-screen bg-[#F7FAFC] text-slate-900">
       {/* Top Chat Header */}
       <header className="h-16 shrink-0 bg-white border-b border-slate-200/80 px-4 sm:px-6 flex items-center justify-between">
         <div className="flex items-center gap-3 min-w-0">
+          {/* Back Button */}
           <button
             type="button"
             onClick={() => router.back()}
             aria-label="Back to messages"
-            className="p-1.5 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors"
+            className="shrink-0 p-1.5 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
           </button>
 
-          <img
-            src={recipientAvatar}
-            alt={recipientName}
-            className="w-9 h-9 rounded-full object-cover shrink-0 bg-slate-200"
-          />
+          {/* Recipient Info */}
+          <Link
+            href={`/community/members/${recipientId}`}
+            className="flex items-center gap-3 min-w-0 group"
+          >
+            <Image
+              width={60}
+              height={60}
+              src={recipientAvatar}
+              alt={recipientName}
+              className="w-9 h-9 rounded-full object-cover shrink-0 bg-slate-200"
+            />
 
-          <div className="min-w-0">
-            <Link
-              href={`/community/messages/nember/${messages.map((m) => m.id)}`}
-              className="text-sm font-bold text-slate-900 truncate"
-            >
-              {recipientName}
-            </Link>
-            <div className="flex items-center gap-1.5 text-xs text-slate-500 truncate">
-              <span>{recipientRole}</span>
-              {isOnline && (
-                <>
-                  <span>·</span>
-                  <span className="inline-flex items-center gap-1 text-[#25855A] font-medium">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#25855A]" />
-                    Online
-                  </span>
-                </>
-              )}
+            <div className="min-w-0">
+              <p className="text-sm font-bold text-slate-900 truncate group-hover:text-teal-700 transition-colors">
+                {recipientName}
+              </p>
+
+              <div className="flex items-center gap-1.5 text-xs text-slate-500">
+                <span className="truncate">{recipientRole}</span>
+
+                {isOnline && (
+                  <>
+                    <span>·</span>
+                    <span className="inline-flex items-center gap-1 text-[#25855A] font-medium shrink-0">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#25855A]" />
+                      Online
+                    </span>
+                  </>
+                )}
+              </div>
             </div>
-          </div>
+          </Link>
         </div>
 
         <button

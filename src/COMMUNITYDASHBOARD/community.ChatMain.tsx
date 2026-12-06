@@ -104,7 +104,6 @@ export default function DirectChatPage() {
       recipientAvatar="https://i.pravatar.cc/150?u=sarah1"
       messages={messages}
       onSendMessage={handleSendMessage}
-      
     />
   );
 }
