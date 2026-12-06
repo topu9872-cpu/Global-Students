@@ -7,6 +7,7 @@ import {
   Globe,
 } from "lucide-react";
 import DashboardCalendar from "./dashboard.Calendar";
+import Link from "next/link";
 
 const BottomWidgets = () => {
   const scrollBars = [15, 25, 40, 55, 72, 88, 100];
@@ -127,7 +128,7 @@ const BottomWidgets = () => {
     <Globe className="h-9 w-9 text-(--accent-color)/20" />
   </div>
 
-  <div className="mt-4">
+  <div>
     <h3 className="text-sm font-bold text-(--text-primary)">
       Global Opportunities
     </h3>
@@ -136,13 +137,12 @@ const BottomWidgets = () => {
     </p>
   </div>
 
-  <button
-    type="button"
-    className="mt-4 flex w-fit items-center gap-2 rounded-lg bg-(--accent-color) px-3 py-2 text-xs font-semibold text-white transition-opacity hover:opacity-90"
+  <Link href={'/opportunities'}
+    className="flex mb-8 w-fit items-center gap-2 rounded-lg bg-(--accent-color) px-3 py-2 text-xs font-semibold text-white transition-opacity hover:opacity-90"
   >
     Explore Now
     <ArrowRight className="h-3.5 w-3.5" />
-  </button>
+  </Link>
 </div>
 
 

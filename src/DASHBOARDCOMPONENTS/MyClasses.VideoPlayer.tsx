@@ -8,6 +8,7 @@ import {
   Play,
   RotateCcw,
   RotateCw,
+  Repeat2,
   Volume2,
   VolumeX,
 } from "lucide-react";
@@ -34,7 +35,7 @@ interface YouTubeApi {
     options: {
       events: {
         onReady: (event: { target: YouTubePlayer }) => void;
-        onStateChange: (event: { data: number }) => void;
+        onStateChange: (event: { data: number; target: YouTubePlayer }) => void;
         onError: (event: { data: number }) => void;
       };
     },
@@ -95,10 +96,7 @@ const formatTime = (seconds: number): string => {
   return `${minutes}:${remainingSeconds.toString().padStart(2, "0")}`;
 };
 
-const formatRemainingTime = (
-  currentTime: number,
-  duration: number,
-): string => {
+const formatRemainingTime = (currentTime: number, duration: number): string => {
   const remaining = Math.max(0, duration - currentTime);
   return remaining > 0 ? `-${formatTime(remaining)}` : "0:00";
 };
@@ -126,96 +124,7 @@ export const courseModuleData: ModuleData = {
   moduleTitle: "Module 11: Database Fundamentals, Keys & ER Diagrams",
   moduleDuration: "1 h 28 m",
   deadline: "1d : 3h",
-  lessons: [
-    {
-      id: "text-11",
-      number: "",
-      title: "Text Instructions : Module 11",
-      type: "text",
-      completed: true,
-    },
-    {
-      id: "11-1",
-      number: "11-1",
-      title: "Database: Data vs Information",
-      duration: "5 min",
-      type: "video",
-      completed: true,
-    },
-    {
-      id: "11-2",
-      number: "11-2",
-      title: "Why File Systems Fail",
-      duration: "9 min",
-      type: "video",
-      completed: true,
-    },
-    {
-      id: "11-3",
-      number: "11-3",
-      title: "Types of Database Models",
-      duration: "7 min",
-      type: "video",
-      completed: true,
-    },
-    {
-      id: "11-4",
-      number: "11-4",
-      title: "The Anatomy Of A Table (Relation)",
-      duration: "6 min",
-      type: "video",
-      completed: false,
-      isCurrent: true,
-    },
-    {
-      id: "11-5",
-      number: "11-5",
-      title: "Primary Keys & Foreign Keys Explained",
-      duration: "11 min",
-      type: "video",
-      completed: false,
-    },
-    {
-      id: "11-6",
-      number: "11-6",
-      title: "Candidate, Composite & Super Keys",
-      duration: "8 min",
-      type: "video",
-      completed: false,
-    },
-    {
-      id: "11-7",
-      number: "11-7",
-      title: "Introduction to ER Diagrams",
-      duration: "10 min",
-      type: "video",
-      completed: false,
-    },
-    {
-      id: "11-8",
-      number: "11-8",
-      title: "Cardinality: One-to-One, One-to-Many, Many-to-Many",
-      duration: "12 min",
-      type: "video",
-      completed: false,
-    },
-    {
-      id: "11-9",
-      number: "11-9",
-      title: "Database Normalization (1NF, 2NF, 3NF)",
-      duration: "14 min",
-      type: "video",
-      completed: false,
-    },
-    {
-      id: "11-10",
-      number: "11-10",
-      title: "Module 11 Summary & Quiz Prep",
-      duration: "6 min",
-      type: "video",
-      completed: false,
-    },
-  ],
+  lessons: [],
 };
 
 interface VideoPlayerProps {
@@ -225,6 +134,8 @@ interface VideoPlayerProps {
   autoplay?: boolean;
   playbackRate?: number;
   quality?: string;
+  onEnded?: () => void;
+  onTimeUpdate?: (time: number) => void;
 }
 
 export interface SidebarVideoOption {
@@ -253,23 +164,39 @@ const VideoPlayer = ({
   autoplay = false,
   playbackRate = 1,
   quality = "hd1080",
+  onEnded,
+  onTimeUpdate,
 }: VideoPlayerProps) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const iframeRef = useRef<HTMLIFrameElement>(null);
   const playerRef = useRef<YouTubePlayer | null>(null);
   const isSeekingRef = useRef(false);
   const pendingSeekTimeRef = useRef<number | null>(null);
+  const onEndedRef = useRef(onEnded);
+  const onTimeUpdateRef = useRef(onTimeUpdate);
+  const lastReportedSecondRef = useRef(-1);
+  const loopRestartPendingRef = useRef(false);
   const [isPlayerReady, setIsPlayerReady] = useState(false);
   const [isPlaying, setIsPlaying] = useState(autoplay);
   const [isMuted, setIsMuted] = useState(false);
+  const isLoopingRef = useRef(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
+  const [isLooping, setIsLooping] = useState(false);
   const [hoverTime, setHoverTime] = useState<number | null>(null);
   const [isTimeReadoutHovered, setIsTimeReadoutHovered] = useState(false);
   const [isRemainingTimePinned, setIsRemainingTimePinned] = useState(false);
   const [playerError, setPlayerError] = useState("");
   const videoEmbedUrl = `https://www.youtube.com/embed/${encodeURIComponent(videoId)}?controls=0&playsinline=1&rel=0&autoplay=${autoplay ? 1 : 0}&enablejsapi=1&vq=${encodeURIComponent(quality)}`;
+
+  useEffect(() => {
+    onEndedRef.current = onEnded;
+  }, [onEnded]);
+
+  useEffect(() => {
+    onTimeUpdateRef.current = onTimeUpdate;
+  }, [onTimeUpdate]);
 
   useEffect(() => {
     let isCancelled = false;
@@ -291,10 +218,21 @@ const VideoPlayer = ({
               if (!isCancelled) {
                 setIsMuted(target.isMuted());
                 setIsPlayerReady(true);
+                if (autoplay) target.playVideo();
               }
             },
-            onStateChange: ({ data }) => {
-              if (!isCancelled) setIsPlaying(data === 1);
+            onStateChange: ({ data, target }) => {
+              if (isCancelled) return;
+              setIsPlaying(data === 1);
+              if (data === 0 && isLoopingRef.current) {
+                if (loopRestartPendingRef.current) return;
+                loopRestartPendingRef.current = true;
+                target.seekTo(0, true);
+                target.playVideo();
+                setCurrentTime(0);
+              } else if (data === 0) {
+                onEndedRef.current?.();
+              }
             },
             onError: ({ data }) => {
               if (!isCancelled) {
@@ -337,12 +275,32 @@ const VideoPlayer = ({
       if (playerDuration > 0) setDuration(playerDuration);
       if (!isSeekingRef.current) {
         const time = player.getCurrentTime();
-        if (Number.isFinite(time)) setCurrentTime(time);
+        if (Number.isFinite(time)) {
+          setCurrentTime(time);
+          const currentSecond = Math.floor(time);
+          if (currentSecond !== lastReportedSecondRef.current) {
+            lastReportedSecondRef.current = currentSecond;
+            onTimeUpdateRef.current?.(time);
+          }
+          if (loopRestartPendingRef.current && time < playerDuration - 1) {
+            loopRestartPendingRef.current = false;
+          } else if (
+            isLoopingRef.current &&
+            !loopRestartPendingRef.current &&
+            playerDuration > 0 &&
+            time >= playerDuration - 0.5
+          ) {
+            loopRestartPendingRef.current = true;
+            player.seekTo(0, true);
+            player.playVideo();
+            setCurrentTime(0);
+          }
+        }
       }
     }, 250);
 
     return () => window.clearInterval(intervalId);
-  }, [isPlayerReady]);
+  }, [isLooping, isPlayerReady]);
 
   useEffect(() => {
     const handleFullscreenChange = () => {
@@ -378,11 +336,20 @@ const VideoPlayer = ({
 
   const seekTo = (time: number) => {
     setCurrentTime(time);
+    lastReportedSecondRef.current = Math.floor(time);
+    onTimeUpdateRef.current?.(time);
     playerRef.current?.seekTo(time, true);
   };
 
   const skipBy = (seconds: number) => {
     seekTo(Math.min(duration, Math.max(0, currentTime + seconds)));
+  };
+
+  const toggleLoop = () => {
+    const nextLooping = !isLoopingRef.current;
+    isLoopingRef.current = nextLooping;
+    loopRestartPendingRef.current = false;
+    setIsLooping(nextLooping);
   };
 
   const toggleFullscreen = async () => {
@@ -458,7 +425,7 @@ const VideoPlayer = ({
   return (
     <div
       ref={containerRef}
-      className="relative aspect-video w-full overflow-hidden rounded-md border border-(--border-color) bg-black fullscreen:aspect-auto fullscreen:h-screen fullscreen:w-screen fullscreen:rounded-none"
+      className="relative aspect-video min-w-0 w-full overflow-hidden rounded-md border border-(--border-color) bg-black fullscreen:aspect-auto fullscreen:h-screen fullscreen:w-screen fullscreen:rounded-none"
     >
       <iframe
         key={`${videoId}-${quality}`}
@@ -505,7 +472,7 @@ const VideoPlayer = ({
             {hoverTime !== null && duration > 0 && (
               <>
                 <span
-                  className="pointer-events-none absolute bottom-full z-10 mb-1 -translate-x-1/2 whitespace-nowrap rounded bg-black/90 px-2 py-1 text-[length:var(--font-size-11)] leading-tight text-white shadow"
+                  className="pointer-events-none absolute bottom-full z-10 mb-1 -translate-x-1/2 whitespace-nowrap rounded bg-black/90 px-2 py-1 text-(length:--font-size-11) leading-tight text-white shadow"
                   style={{
                     left: `${Math.min(95, Math.max(5, (hoverTime / duration) * 100))}%`,
                   }}
@@ -594,6 +561,20 @@ const VideoPlayer = ({
             >
               <RotateCw className="h-3.5 w-3.5" />
               <span>10s</span>
+            </button>
+            <button
+              type="button"
+              onClick={toggleLoop}
+              aria-label={isLooping ? "Disable video loop" : "Enable video loop"}
+              aria-pressed={isLooping}
+              title={isLooping ? "Loop is on" : "Loop video"}
+              className={`flex items-center rounded-md border px-2.5 py-1 text-sm font-bold transition-colors ${
+                isLooping
+                  ? "border-(--accent-color) bg-(--accent-color) text-white"
+                  : "border-white/30 bg-white/10 text-white hover:bg-white/20"
+              }`}
+            >
+              <Repeat2 className="h-4 w-4" />
             </button>
             <button
               type="button"
