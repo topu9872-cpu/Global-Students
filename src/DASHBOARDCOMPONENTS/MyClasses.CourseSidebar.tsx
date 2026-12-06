@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { ChevronDown, PlayCircle } from "lucide-react";
-import type { ModuleData } from "./Dashboard_Types.ts/MyClassesDetails";
+import type { ModuleData } from "./Dashboard_Types.ts/MyClasses.Details";
 import type { SidebarVideoOption } from "./MyClasses.VideoPlayer";
 
 interface CourseSidebarProps {

@@ -14,7 +14,7 @@ import {
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import type { KeyboardEvent, PointerEvent } from "react";
-import type { ModuleData } from "./Dashboard_Types.ts/MyClassesDetails";
+import type { ModuleData } from "./Dashboard_Types.ts/MyClasses.Details";
 
 interface YouTubePlayer {
   destroy: () => void;

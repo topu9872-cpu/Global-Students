@@ -1,6 +1,8 @@
+import OpportunityDetailsPage from "@/DASHBOARDCOMPONENTS/Opportunity.DetailsMain";
+
 const Page = () => {
   return (
-    <div></div>
+    <div><OpportunityDetailsPage/></div>
   );
 };
 
