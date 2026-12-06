@@ -9,6 +9,7 @@ import {
   Bookmark,
   PenLine,
 } from 'lucide-react';
+import Link from 'next/link';
 
 interface LeftSidebarProps {
   activeNav: string;
@@ -17,11 +18,11 @@ interface LeftSidebarProps {
 
 export function LeftSidebar({ activeNav, onSelectNav }: LeftSidebarProps) {
   const communityLinks = [
-    { name: 'Feed', icon: FileText },
-    { name: 'Questions', icon: HelpCircle },
-    { name: 'Study Groups', icon: Users },
-    { name: 'Messages', icon: MessageSquare, badge: 3 },
-    { name: 'Bookmarks', icon: Bookmark },
+    { name: 'Feed', href:'/community', icon: FileText },
+    { name: 'Questions',href:'/community/questions', icon: HelpCircle },
+    { name: 'Study Groups', href:'/community/groups', icon: Users },
+    { name: 'Messages', href:'/community/messages', icon: MessageSquare, badge: 3 },
+    { name: 'Bookmarks',href:'/community/bookmarks', icon: Bookmark },
   ];
 
   const activityLinks = [
@@ -42,7 +43,7 @@ export function LeftSidebar({ activeNav, onSelectNav }: LeftSidebarProps) {
             const Icon = item.icon;
             const isActive = activeNav === item.name;
             return (
-              <button
+              <Link href={item.href}
                 key={item.name}
                 onClick={() => onSelectNav(item.name)}
                 className={`w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
@@ -60,7 +61,7 @@ export function LeftSidebar({ activeNav, onSelectNav }: LeftSidebarProps) {
                     {item.badge}
                   </span>
                 )}
-              </button>
+              </Link>
             );
           })}
         </nav>
