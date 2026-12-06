@@ -1,4 +1,3 @@
-
 "use client";
 
 import {
@@ -9,10 +8,12 @@ import {
   useState,
   useSyncExternalStore,
 } from "react";
+
 import type {
   AppearanceContextValue,
   AppearanceProviderProps,
 } from "@/DASHBOARDCOMPONENTS/Dashboard_Types.ts/Profile_Types/AppearanceProvider";
+
 import {
   ACCENTS,
   APPEARANCE_KEY,
@@ -26,13 +27,18 @@ const subscribeToHydration = () => () => {};
 const getClientSnapshot = () => true;
 const getServerSnapshot = () => false;
 
-const AppearanceContext = createContext<AppearanceContextValue | null>(null);
+const AppearanceContext =
+  createContext<AppearanceContextValue | null>(null);
 
 export const useAppearance = () => {
   const context = useContext(AppearanceContext);
+
   if (!context) {
-    throw new Error("useAppearance must be used within AppearanceProvider");
+    throw new Error(
+      "useAppearance must be used within AppearanceProvider",
+    );
   }
+
   return context;
 };
 
@@ -43,8 +49,13 @@ export const useHydrated = () =>
     getServerSnapshot,
   );
 
-const isWithinEyeSchedule = (time: string, start: string, end: string) => {
+const isWithinEyeSchedule = (
+  time: string,
+  start: string,
+  end: string,
+) => {
   if (start === end) return true;
+
   return start < end
     ? time >= start && time < end
     : time >= start || time < end;
@@ -54,7 +65,11 @@ const getInitialPreferences = () => {
   try {
     return readAppearancePreferences();
   } catch (error) {
-    console.error("Failed to load appearance preferences:", error);
+    console.error(
+      "Failed to load appearance preferences:",
+      error,
+    );
+
     return normalizeAppearancePreferences(DEFAULT_APPEARANCE);
   }
 };
@@ -62,9 +77,12 @@ const getInitialPreferences = () => {
 export const AppearanceProvider = ({
   children,
 }: AppearanceProviderProps) => {
-  const [preferences, setPreferences] = useState(getInitialPreferences);
+  const [preferences, setPreferences] = useState(
+    getInitialPreferences,
+  );
 
   const loaded = useHydrated();
+
   const [systemDark, setSystemDark] = useState(false);
   const [currentTime, setCurrentTime] = useState("");
 
@@ -74,7 +92,7 @@ export const AppearanceProvider = ({
 
     localStorage.setItem(
       APPEARANCE_KEY,
-      JSON.stringify(preferences)
+      JSON.stringify(preferences),
     );
   }, [preferences, loaded]);
 
@@ -93,16 +111,22 @@ export const AppearanceProvider = ({
     };
 
     const syncStorage = (event: StorageEvent) => {
-      if (event.key !== APPEARANCE_KEY || !event.newValue) {
+      if (
+        event.key !== APPEARANCE_KEY ||
+        !event.newValue
+      ) {
         return;
       }
 
       try {
         const data: unknown = JSON.parse(event.newValue);
+
         setPreferences((current) =>
           normalizeAppearancePreferences({
             ...current,
-            ...(typeof data === "object" && data !== null ? data : {}),
+            ...(typeof data === "object" && data !== null
+              ? data
+              : {}),
           }),
         );
       } catch {
@@ -112,7 +136,7 @@ export const AppearanceProvider = ({
 
     window.addEventListener(
       "global-students:appearance-change",
-      syncPreferences
+      syncPreferences,
     );
 
     window.addEventListener("storage", syncStorage);
@@ -120,23 +144,30 @@ export const AppearanceProvider = ({
     return () => {
       window.removeEventListener(
         "global-students:appearance-change",
-        syncPreferences
+        syncPreferences,
       );
 
-      window.removeEventListener("storage", syncStorage);
+      window.removeEventListener(
+        "storage",
+        syncStorage,
+      );
     };
   }, []);
 
   // Detect system theme
   useEffect(() => {
-    const media = window.matchMedia("(prefers-color-scheme: dark)");
+    const media = window.matchMedia(
+      "(prefers-color-scheme: dark)",
+    );
 
     const update = () => setSystemDark(media.matches);
 
     update();
+
     media.addEventListener("change", update);
 
-    return () => media.removeEventListener("change", update);
+    return () =>
+      media.removeEventListener("change", update);
   }, []);
 
   // Update local time for Eye Protection schedule
@@ -146,8 +177,8 @@ export const AppearanceProvider = ({
 
       setCurrentTime(
         `${String(now.getHours()).padStart(2, "0")}:${String(
-          now.getMinutes()
-        ).padStart(2, "0")}`
+          now.getMinutes(),
+        ).padStart(2, "0")}`,
       );
     };
 
@@ -163,23 +194,45 @@ export const AppearanceProvider = ({
     preferences.themeMode === "dark" ||
     (preferences.themeMode === "system" && systemDark);
 
-  // Get selected accent
   const accent =
     ACCENTS.find((item) => item.id === preferences.accentId) ??
     ACCENTS[0];
 
-  // Theme-aware accent colors
-  const accentColor = dark
-    ? accent.darkHex
-    : accent.lightHex;
+  const hasCustomAccent = accent.id !== "none";
 
-  const accentSoft = dark
-    ? accent.darkSoft
-    : accent.lightSoft;
+  const accentColor = hasCustomAccent
+    ? dark
+      ? accent.darkHex
+      : accent.lightHex
+    : "";
+
+  const accentSoft = hasCustomAccent
+    ? dark
+      ? accent.darkSoft
+      : accent.lightSoft
+    : "";
+
+ const iconColor = hasCustomAccent
+  ? accentColor
+  : dark
+    ? "#FFFFFF"
+    : "#0B1536";
 
   const appearanceValue = useMemo(
-    () => ({ preferences, dark, accentColor, accentSoft }),
-    [preferences, dark, accentColor, accentSoft],
+    () => ({
+      preferences,
+      dark,
+      accentColor,
+      accentSoft,
+      iconColor,
+    }),
+    [
+      preferences,
+      dark,
+      accentColor,
+      accentSoft,
+      iconColor,
+    ],
   );
 
   // Eye Protection schedule
@@ -191,7 +244,9 @@ export const AppearanceProvider = ({
       preferences.eyeStart,
       preferences.eyeEnd,
     );
-  const eyeActive = preferences.eyeProtection || Boolean(scheduled);
+
+  const eyeActive =
+    preferences.eyeProtection || Boolean(scheduled);
 
   // Apply settings globally
   useEffect(() => {
@@ -202,42 +257,58 @@ export const AppearanceProvider = ({
     // Background and text colors
     root.style.setProperty(
       "--page-bg",
-      dark ? "#020617" : "#EEF3FC"
+      dark ? "#020617" : "#EEF3FC",
     );
 
     root.style.setProperty(
       "--card-bg",
-      dark ? "#0f172a" : "#F7FAFF"
+      dark ? "#0F172A" : "#F7FAFF",
     );
 
     root.style.setProperty(
       "--text-primary",
-      dark ? "#ffffff" : "#0B1536"
+      dark ? "#FFFFFF" : "#0B1536",
     );
 
     root.style.setProperty(
       "--text-secondary",
-      dark ? "#cbd5e1" : "#546488"
+      dark ? "#CBD5E1" : "#546488",
     );
 
     root.style.setProperty(
       "--border-color",
-      dark ? "#334155" : "#e2e8f0"
+      dark ? "#334155" : "#E2E8F0",
     );
 
-    // Dynamic accent colors
-    root.style.setProperty("--accent-color", accentColor);
-    root.style.setProperty("--accent-soft", accentSoft);
-    root.style.setProperty("--stat-learning", accentColor);
+    root.style.setProperty("--icon-color", iconColor);
 
-    Object.entries(LEARNING_PLAN_SESSION_COLORS).forEach(([colorName, palettes]) => {
-      const palette = dark ? palettes.dark : palettes.light;
-      Object.entries(palette).forEach(([property, color]) => {
-        root.style.setProperty(
-          `--learning-plan-session-${colorName}-${property}`,
-          color,
-        );
-      });
+    // Dynamic accent colors
+    if (hasCustomAccent) {
+      root.style.setProperty("--accent-color", accentColor);
+      root.style.setProperty("--accent-soft", accentSoft);
+      root.style.setProperty("--stat-learning", accentColor);
+    } else {
+      root.style.removeProperty("--accent-color");
+      root.style.removeProperty("--accent-soft");
+      root.style.removeProperty("--stat-learning");
+    }
+
+    // Learning plan session colors
+    Object.entries(
+      LEARNING_PLAN_SESSION_COLORS,
+    ).forEach(([colorName, palettes]) => {
+      const palette = dark
+        ? palettes.dark
+        : palettes.light;
+
+      Object.entries(palette).forEach(
+        ([property, color]) => {
+          root.style.setProperty(
+            `--learning-plan-session-${colorName}-${property}`,
+            color,
+          );
+        },
+      );
     });
 
     // Theme class
@@ -245,7 +316,9 @@ export const AppearanceProvider = ({
 
     root.dataset.theme = dark ? "dark" : "light";
 
+    // Font size
     root.style.removeProperty("font-size");
+
     root.style.setProperty(
       "--font-size-scale",
       preferences.fontSize === "Small"
@@ -254,6 +327,8 @@ export const AppearanceProvider = ({
           ? "1.125"
           : "1",
     );
+
+    // Text scaling
     root.style.setProperty(
       "--text-scaling-factor",
       preferences.textScaling === "90%"
@@ -270,11 +345,13 @@ export const AppearanceProvider = ({
       "--eye-warmth",
       eyeActive
         ? String(preferences.eyeWarmth / 100)
-        : "0"
+        : "0",
     );
   }, [
     loaded,
     dark,
+    iconColor,
+    hasCustomAccent,
     accentColor,
     accentSoft,
     preferences.fontSize,
@@ -285,7 +362,9 @@ export const AppearanceProvider = ({
 
   return (
     <>
-      <AppearanceContext.Provider value={appearanceValue}>
+      <AppearanceContext.Provider
+        value={appearanceValue}
+      >
         {children}
       </AppearanceContext.Provider>
 
@@ -298,7 +377,9 @@ export const AppearanceProvider = ({
             backgroundColor: `rgba(255, 165, 60, ${
               (preferences.eyeWarmth / 100) * 0.22
             })`,
-            mixBlendMode: dark ? "screen" : "multiply",
+            mixBlendMode: dark
+              ? "screen"
+              : "multiply",
           }}
         />
       )}
@@ -307,7 +388,11 @@ export const AppearanceProvider = ({
       <div
         id="appearance-controller"
         hidden
-        data-preferences={loaded ? JSON.stringify(preferences) : undefined}
+        data-preferences={
+          loaded
+            ? JSON.stringify(preferences)
+            : undefined
+        }
       />
     </>
   );

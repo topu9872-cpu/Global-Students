@@ -63,8 +63,7 @@ export const ResourceList = ({
                 onOpenResource(resource);
               }
             }}
-            className="group flex flex-col justify-between gap-4 border-b border-(--border-color) px-3 py-4 transition-colors hover:bg-(--accent-soft) focus:outline-none focus-visible:bg-(--accent-soft) sm:flex-row sm:items-center"
-          >
+className="group flex flex-col justify-between gap-4 border-b border-(--border-color) px-3 py-4 transition-colors hover:bg-(--accent-soft) dark:hover:bg-transparent focus:outline-none focus-visible:bg-(--accent-soft) dark:focus-visible:bg-transparent sm:flex-row sm:items-center"          >
             <div className="flex min-w-0 flex-1 items-center gap-4">
               <div
                 className={`flex h-14 w-11 shrink-0 items-center justify-center rounded border px-1 text-center text-[9px] font-semibold leading-tight ${resource.coverBg} ${resource.coverTextColor}`}
@@ -131,7 +130,7 @@ export const ResourceList = ({
                   }}
                   aria-label={`${tooltipLabel}: ${resource.title}`}
                   aria-pressed={isSaved}
-                  className={`inline-flex h-8 w-8 items-center justify-center rounded-md border transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-(--accent-color) ${
+                  className={`inline-flex cursor-pointer h-8 w-8 items-center justify-center rounded-md border transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-(--accent-color) ${
                     isSaved
                       ? "border-(--accent-color) bg-(--accent-soft) text-(--accent-color)"
                       : "border-transparent bg-transparent text-(--text-secondary) hover:border-(--border-color) hover:bg-(--card-bg) hover:text-(--text-primary)"
@@ -151,14 +150,7 @@ export const ResourceList = ({
                 </span>
               </div>
 
-              <button
-                type="button"
-                onClick={(event) => event.stopPropagation()}
-                aria-label={`More options for ${resource.title}`}
-                className="inline-flex h-8 w-8 items-center justify-center rounded-md text-(--text-secondary) transition-colors hover:bg-(--card-bg) hover:text-(--text-primary)"
-              >
-                <MoreHorizontal className="h-4 w-4" />
-              </button>
+             
             </div>
           </div>
         );

@@ -105,7 +105,11 @@ export const LibraryPage = () => {
   const [isAddFormOpen, setIsAddFormOpen] = useState(false);
   const [savedIds, setSavedIds] = useState<Set<string>>(
     () =>
-      new Set(LIBRARY_RESOURCES.filter((resource) => resource.initialSaved).map((resource) => resource.id)),
+      new Set(
+        LIBRARY_RESOURCES.filter((resource) => resource.initialSaved).map(
+          (resource) => resource.id,
+        ),
+      ),
   );
   const [activeReaderItem, setActiveReaderItem] =
     useState<LibraryResource | null>(null);
@@ -366,21 +370,6 @@ export const LibraryPage = () => {
                 className="min-h-0 flex-1 bg-white"
               />
             </section>
-          </div>
-        )}
-
-        {activeReaderItem && (
-          <div className="fixed bottom-4 right-4 z-40 flex items-center gap-4 rounded-lg border border-(--border-color) bg-(--card-bg) px-4 py-3 text-sm text-(--text-primary) shadow-lg">
-            <span>
-              Opening <strong>{activeReaderItem.title}</strong> in Reader...
-            </span>
-            <button
-              type="button"
-              onClick={() => setActiveReaderItem(null)}
-              className="text-xs text-(--accent-color) hover:underline"
-            >
-              Dismiss
-            </button>
           </div>
         )}
       </main>

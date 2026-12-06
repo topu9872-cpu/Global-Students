@@ -8,10 +8,18 @@ export const APPEARANCE_KEY = "global-students-appearance";
 
 export const ACCENTS = [
   {
+    id: "none",
+    hex: "transparent",
+    lightHex: "transparent",
+    darkHex: "transparent",
+    lightSoft: "transparent",
+    darkSoft: "transparent",
+  },
+  {
     id: "Ocean Blue",
     hex: "#0284C7",
-    lightHex: "#2a6f97",
-    darkHex: "#0077b6",
+    lightHex: "#2A6F97",
+    darkHex: "#0077B6",
     lightSoft: "#E0F2FE",
     darkSoft: "#082F49",
   },
@@ -19,7 +27,7 @@ export const ACCENTS = [
     id: "blue",
     hex: "#1456F5",
     lightHex: "#1456F5",
-    darkHex: "#7DA5FF",
+    darkHex: "#090c9b",
     lightSoft: "#DBEAFE",
     darkSoft: "#1C293B",
   },
@@ -46,14 +54,6 @@ export const ACCENTS = [
     darkHex: "#6EE7B7",
     lightSoft: "#D1FAE5",
     darkSoft: "#1D2B22",
-  },
-  {
-    id: "orange",
-    hex: "#FB923C",
-    lightHex: "#FB923C",
-    darkHex: "#FDBA74",
-    lightSoft: "#FFEDD5",
-    darkSoft: "#30251B",
   },
 ] as const;
 
@@ -106,22 +106,6 @@ export const LEARNING_PLAN_SESSION_COLORS = {
       muted: "#BBA9DC",
     },
   },
-  orange: {
-    light: {
-      dot: "#EA580C",
-      background: "#FFF7ED",
-      border: "#FED7AA",
-      text: "#C2410C",
-      muted: "#9A3412",
-    },
-    dark: {
-      dot: "#D9945C",
-      background: "#39291E",
-      border: "#79563B",
-      text: "#F0D1B3",
-      muted: "#D6B38F",
-    },
-  },
 } as const;
 
 export const DEFAULT_APPEARANCE = {
@@ -145,10 +129,7 @@ const isFontSize = (
   value === "Small" || value === "Normal" || value === "Large";
 
 export const isTextScaling = (value: unknown): value is TextScaling =>
-  value === "90%" ||
-  value === "Normal" ||
-  value === "110%" ||
-  value === "125%";
+  value === "90%" || value === "Normal" || value === "110%" || value === "125%";
 
 export const normalizeAppearancePreferences = (
   value: unknown,
