@@ -1,9 +1,13 @@
-import OpportunitiesPage from "@/ADMINDASHBOARD/opportunities.main";
+import { LazyLoader } from "@/COMPONENTS/Shere/LazyLoder";
+
+const OpportunitiesPage = LazyLoader(
+  () => import("@/ADMINDASHBOARD/opportunities.main"),
+);
 
 const Page = () => {
   return (
     <div>
-      <OpportunitiesPage/>
+      <OpportunitiesPage />
     </div>
   );
 };

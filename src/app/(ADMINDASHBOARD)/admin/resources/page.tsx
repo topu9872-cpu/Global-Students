@@ -1,9 +1,13 @@
-import ResourcesPage from "@/ADMINDASHBOARD/resources.main";
+import { LazyLoader } from "@/COMPONENTS/Shere/LazyLoder";
+
+const ResourcesPage = LazyLoader(
+  () => import("@/ADMINDASHBOARD/resources.main"),
+);
 
 const Page = () => {
   return (
     <div>
-      <ResourcesPage/>
+      <ResourcesPage />
     </div>
   );
 };

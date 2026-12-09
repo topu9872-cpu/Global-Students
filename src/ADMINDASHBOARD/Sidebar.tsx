@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -18,17 +17,6 @@ import {
   X,
 } from "lucide-react";
 
-export const NAVIGATION_ITEMS = [
-  { name: "Overview", icon: LayoutDashboard, href: "/admin" },
-  { name: "Users", icon: Users, href: "/admin/users" },
-  { name: "Institutions", icon: Building2, href: "/admin/institutions" },
-  { name: "Learning Resources", icon: BookOpen, href: "/admin/resources" },
-  { name: "Opportunities", icon: BriefcaseBusiness, href: "/admin/opportunities" },
-  { name: "Subscriptions", icon: Wallet, href: "/admin/subscriptions" },
-  { name: "Reports", icon: FileText, href: "/admin/reports" },
-  { name: "System Monitoring", icon: Activity, href: "/admin/monitoring" },
-] as const;
-
 export function Sidebar() {
   const pathname = usePathname();
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -39,6 +27,36 @@ export function Sidebar() {
   };
 
   const closeSidebar = () => setSidebarOpen(false);
+  const user = {
+    role: "admin",
+  };
+
+  const NAVIGATION_ITEMS = [
+    { name: "Overview", icon: LayoutDashboard, href: "/admin" },
+    { name: "Users", icon: Users, href: "/admin/users" },
+    { name: "Institutions", icon: Building2, href: "/admin/institutions" },
+    { name: "Learning Resources", icon: BookOpen, href: "/admin/resources" },
+    {
+      name: "Opportunities",
+      icon: BriefcaseBusiness,
+      href: "/admin/opportunities",
+    },
+    ...(user.role === "admin"
+      ? [
+          {
+            name: "Subscriptions",
+            icon: Wallet,
+            href: "/admin/subscriptions",
+          },
+          {
+            name: "System Monitoring",
+            icon: Activity,
+            href: "/admin/monitoring",
+          },
+        ]
+      : []),
+    { name: "Reports", icon: FileText, href: "/admin/reports" },
+  ] as const;
 
   return (
     <>
@@ -54,9 +72,7 @@ export function Sidebar() {
             <Menu size={22} />
           </button>
 
-          <span className="font-bold text-[#073B3A]">
-            Global Students
-          </span>
+          <span className="font-bold text-[#073B3A]">Global Students</span>
         </div>
 
         <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#C8E5DE] text-xs font-bold text-[#073B3A]">
@@ -132,11 +148,11 @@ export function Sidebar() {
         {/* Bottom Section */}
         <div className="border-t border-white/10 p-4">
           <Link
-            href="/admin/settings"
+            href="/settings"
             onClick={closeSidebar}
-            aria-current={isActive("/admin/settings") ? "page" : undefined}
+            aria-current={isActive("/settings")}
             className={`flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition ${
-              isActive("/admin/settings")
+              isActive("/settings")
                 ? "bg-white font-semibold text-[#073B3A]"
                 : "text-teal-50/75 hover:bg-white/10 hover:text-white"
             }`}
@@ -144,22 +160,6 @@ export function Sidebar() {
             <Settings size={18} />
             Settings
           </Link>
-
-          {/* Admin Profile */}
-          <div className="mt-4 flex items-center gap-3 rounded-xl bg-white/10 p-3">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#C8E5DE] font-bold text-[#073B3A]">
-              A
-            </div>
-
-            <div className="overflow-hidden">
-              <p className="truncate text-sm font-semibold">
-                Platform Admin
-              </p>
-              <p className="truncate text-xs text-teal-100/60">
-                Super Admin
-              </p>
-            </div>
-          </div>
         </div>
       </aside>
     </>

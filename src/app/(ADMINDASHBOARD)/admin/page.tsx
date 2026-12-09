@@ -1,9 +1,13 @@
-import AdminDashboard from "@/ADMINDASHBOARD/dashboard.main";
+import { LazyLoader } from "@/COMPONENTS/Shere/LazyLoder";
+
+const AdminDashboard = LazyLoader(
+  () => import("@/ADMINDASHBOARD/dashboard.main"),
+);
 
 const AdminPage = () => {
   return (
     <div>
-      <AdminDashboard/>
+      <AdminDashboard />
     </div>
   );
 };

@@ -1,9 +1,11 @@
-import UsersPage from "@/ADMINDASHBOARD/users.main";
+import { LazyLoader } from "@/COMPONENTS/Shere/LazyLoder";
+
+const UsersPage = LazyLoader(() => import("@/ADMINDASHBOARD/users.main"));
 
 const Page = () => {
   return (
     <div>
-     <UsersPage/> 
+      <UsersPage />
     </div>
   );
 };
