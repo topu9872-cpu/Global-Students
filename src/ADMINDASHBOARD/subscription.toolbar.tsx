@@ -1,6 +1,6 @@
 
 import { Download, Plus, Search } from "lucide-react";
-import { BillingCycle, SubscriptionStatus } from "./types/subscriptions";
+import { BillingCycle, SubscriptionStatus } from "./types/Subscriptions";
 
 
 interface SubscriptionToolbarProps {

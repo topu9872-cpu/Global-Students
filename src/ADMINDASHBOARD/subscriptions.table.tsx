@@ -1,6 +1,6 @@
 
 import { Edit2, Trash2 } from "lucide-react";
-import { SubscriptionPlan } from "./types/subscriptions";
+import { SubscriptionPlan } from "./types/Subscriptions";
 
 interface SubscriptionsTableProps {
   plans: SubscriptionPlan[];

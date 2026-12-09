@@ -6,7 +6,7 @@ import {
   BillingCycle,
   SubscriptionPlan,
   SubscriptionStatus,
-} from "./types/subscriptions";
+} from "./types/Subscriptions";
 import SubscriptionStats from "./subscription.stats";
 import SubscriptionToolbar from "./subscription.toolbar";
 import SubscriptionsTable from "./subscriptions.table";
