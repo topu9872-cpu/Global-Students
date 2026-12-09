@@ -8,7 +8,7 @@ import {
   ChevronLeft,
   ChevronRight,
 } from "lucide-react";
-import { Institution, InstitutionStatus } from "./types/institution";
+import { Institution, InstitutionStatus } from "./types/Institution";
 
 
 interface InstitutionsTableProps {

@@ -5,7 +5,7 @@ import {
   Download,
   RotateCcw,
 } from "lucide-react";
-import { InstitutionStatus, InstitutionType } from "./types/institution";
+import { InstitutionStatus, InstitutionType } from "./types/Institution";
 
 
 interface InstitutionToolbarProps {

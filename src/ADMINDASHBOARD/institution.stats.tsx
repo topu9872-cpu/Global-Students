@@ -5,7 +5,7 @@ import {
   Clock3,
   Ban,
 } from "lucide-react";
-import { Institution } from "./types/institution";
+import { Institution } from "./types/Institution";
 
 interface InstitutionStatsProps {
   institutions: Institution[];

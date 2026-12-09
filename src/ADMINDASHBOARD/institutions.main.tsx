@@ -8,7 +8,7 @@ import type {
   InstitutionFormData,
   InstitutionStatus,
   InstitutionType,
-} from "./types/institution";
+} from "./types/Institution";
 import { InstitutionStats } from "./institution.stats";
 import { InstitutionToolbar } from "./institution.toolbar";
 import { InstitutionsTable } from "./institutions.table";

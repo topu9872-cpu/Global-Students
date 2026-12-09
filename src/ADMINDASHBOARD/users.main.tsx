@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { X, CheckCircle2 } from "lucide-react";
-import { User, UserFormData, UserRole, UserStatus } from "./types/users";
+import { User, UserFormData, UserRole, UserStatus } from "./types/Users";
 import UserStats from "./user.stats";
 import UserToolbar from "./users.toolbar";
 import UsersTable from "./users.table";

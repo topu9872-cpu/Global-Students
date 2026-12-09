@@ -8,7 +8,7 @@ import {
   UserCheck,
   UserX,
 } from "lucide-react";
-import { User, UserStatus } from "./types/users";
+import { User, UserStatus } from "./types/Users";
 
 
 interface UsersTableProps {

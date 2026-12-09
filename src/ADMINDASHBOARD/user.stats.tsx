@@ -5,7 +5,7 @@ import {
   Clock,
   UserX,
 } from "lucide-react";
-import { User } from "./types/users";
+import { User } from "./types/Users";
 
 
 interface UserStatsProps {
