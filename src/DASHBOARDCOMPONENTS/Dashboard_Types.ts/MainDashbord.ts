@@ -2,10 +2,18 @@ import type { LucideIcon } from "lucide-react";
 
 export interface ChatMessage {
   id: string;
-  role: "assistant" | "user";
+  role: "assistant" | "student";
   content: string;
   timestamp: string;
 }
+
+export type UserRole = "student" | "teacher" | "institution";
+
+export interface QuickAction {
+  label: string;
+  icon: LucideIcon;
+  prompt: string;
+};
 
 export interface ChatSession {
   id: string;

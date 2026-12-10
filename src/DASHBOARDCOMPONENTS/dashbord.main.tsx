@@ -8,7 +8,7 @@ import type {
 import Sidebar from "./dashboard.Sidebar";
 import { useDashboardSidebar } from "./Dashboard_Sidebar_Context";
 import AIStudyAssistant from "./dashbord.AIStudyAssistant";
-import StatsColumn from "./dashboard.StatsColumn";
+import StatsColumn from "../COMPONENTS/Shere/dashboard.RightSideBar";
 import BottomWidgets from "./dashboard.BottomWidgets";
 
 const initialSessions: ChatSession[] = [

@@ -15,24 +15,18 @@ export const ACCENTS = [
     lightSoft: "transparent",
     darkSoft: "transparent",
   },
+
   {
-    id: "Ocean Blue",
-    hex: "#0284C7",
-    lightHex: "#2A6F97",
-    darkHex: "#0077B6",
-    lightSoft: "#E0F2FE",
-    darkSoft: "#082F49",
-  },
-  {
-    id: "blue",
+    id: "Blue",
     hex: "#1456F5",
     lightHex: "#1456F5",
     darkHex: "#090c9b",
     lightSoft: "#DBEAFE",
     darkSoft: "#1C293B",
   },
+
   {
-    id: "pink",
+    id: "Pink",
     hex: "#EC4899",
     lightHex: "#EC4899",
     darkHex: "#F472B6",
@@ -40,7 +34,15 @@ export const ACCENTS = [
     darkSoft: "#30202A",
   },
   {
-    id: "purple",
+    id: "Teal",
+    hex: "#17464C",
+    lightHex: "#17464C",
+    darkHex: "#34777A",
+    lightSoft: "#E6F0EF",
+    darkSoft: "#193A3D",
+  },
+  {
+    id: "Purple",
     hex: "#8B5CF6",
     lightHex: "#8B5CF6",
     darkHex: "#B69AFF",
@@ -48,7 +50,7 @@ export const ACCENTS = [
     darkSoft: "#292238",
   },
   {
-    id: "green",
+    id: "Green",
     hex: "#10B981",
     lightHex: "#10B981",
     darkHex: "#6EE7B7",
