@@ -22,6 +22,34 @@ export interface Institution {
   joinedAt: string;
 }
 
+export interface InstitutionDocument {
+  id: string;
+  name: string;
+  type: string;
+  size: string;
+  url: string;
+  status: DocumentStatus;
+  uploadedAt: string;
+}
+
+export interface InstitutionDetails extends Institution {
+  registrationNumber?: string;
+  website?: string;
+  establishedYear?: number;
+  representativeName?: string;
+  representativePosition?: string;
+  representativeEmail?: string;
+  representativePhone?: string;
+  submittedAt?: string;
+  documents: InstitutionDocument[];
+}
+
+export type DocumentStatus =
+  | "Pending"
+  | "Approved"
+  | "Rejected"
+  | "Replacement Requested";
+
 export type InstitutionFormData = Pick<
   Institution,
   "name" | "email" | "type" | "country" | "city"

@@ -1,4 +1,3 @@
-
 import {
   Pencil,
   Trash2,
@@ -7,18 +6,18 @@ import {
   Ban,
   ChevronLeft,
   ChevronRight,
+  Eye,
 } from "lucide-react";
 import { Institution, InstitutionStatus } from "./types/Institution";
-
 
 interface InstitutionsTableProps {
   institutions: Institution[];
   page: number;
   pageSize: number;
   onPageChange: (page: number) => void;
-
+  onViewDetails: (institution: Institution) => void;
   onStatusChange: (id: string, status: InstitutionStatus) => void;
-  onDelete: (id: string) => void;
+  handleDeleteClick: (institution: Institution) => void;
 }
 
 const statusStyles: Record<InstitutionStatus, string> = {
@@ -32,9 +31,9 @@ export function InstitutionsTable({
   page,
   pageSize,
   onPageChange,
-
+  onViewDetails,
   onStatusChange,
-  onDelete,
+  handleDeleteClick,
 }: InstitutionsTableProps) {
   const totalPages = Math.ceil(institutions.length / pageSize);
   const start = (page - 1) * pageSize;
@@ -71,7 +70,10 @@ export function InstitutionsTable({
 
           <tbody className="divide-y divide-slate-100">
             {visibleInstitutions.map((institution) => (
-              <tr key={institution.id} className="transition hover:bg-slate-50/70">
+              <tr
+                key={institution.id}
+                className="transition hover:bg-slate-50/70"
+              >
                 <td className="px-5 py-4">
                   <div className="flex items-center gap-3">
                     <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#E8F3F0] font-bold text-[#073B3A]">
@@ -88,9 +90,7 @@ export function InstitutionsTable({
                   </div>
                 </td>
 
-                <td className="px-5 py-4 text-slate-600">
-                  {institution.type}
-                </td>
+                <td className="px-5 py-4 text-slate-600">{institution.type}</td>
 
                 <td className="px-5 py-4 text-slate-600">
                   {institution.city}, {institution.country}
@@ -114,7 +114,6 @@ export function InstitutionsTable({
 
                 <td className="px-5 py-4">
                   <div className="flex items-center justify-end gap-1">
-                   
                     {institution.status !== "Active" && (
                       <button
                         onClick={() => onStatusChange(institution.id, "Active")}
@@ -136,9 +135,17 @@ export function InstitutionsTable({
                         <Ban size={16} />
                       </button>
                     )}
-
+                    {/* View Details */}
                     <button
-                      onClick={() => onDelete(institution.id)}
+                      title="View user details"
+                      aria-label={`View details of ${institution.name}`}
+                      onClick={() => onViewDetails(institution)}
+                      className="rounded-lg p-2 text-slate-500 transition hover:bg-slate-100 hover:text-[#087B72]"
+                    >
+                      <Eye size={16} />
+                    </button>
+                    <button
+                      onClick={() => handleDeleteClick(institution)}
                       title="Delete institution"
                       className="rounded-lg p-2 text-red-500 hover:bg-red-50"
                     >
@@ -151,7 +158,10 @@ export function InstitutionsTable({
 
             {visibleInstitutions.length === 0 && (
               <tr>
-                <td colSpan={7} className="px-5 py-12 text-center text-slate-500">
+                <td
+                  colSpan={7}
+                  className="px-5 py-12 text-center text-slate-500"
+                >
                   <MoreHorizontal className="mx-auto mb-2" size={24} />
                   No institutions found.
                 </td>

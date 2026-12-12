@@ -18,8 +18,8 @@ export interface User {
   email: string;
   role: UserRole;
   status: UserStatus;
-  country: string;
-  joinedAt: string;
+  country?: string;
+  joinedAt?: string;
   date?:ReactNode
 }
 

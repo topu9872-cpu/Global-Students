@@ -95,22 +95,14 @@ export default function UsersTable({
                 {/* Actions */}
                 <td className="px-5 py-4">
                   <div className="flex items-center justify-end gap-1">
-                    {/* View Details */}
-                    <button
-                      title="View user details"
-                      aria-label={`View details of ${user.name}`}
-                      onClick={() => onViewDetails(user)}
-                      className="rounded-lg p-2 text-slate-500 transition hover:bg-slate-100 hover:text-[#087B72]"
-                    >
-                      <Eye size={16} />
-                    </button>
-
                     {/* Activate */}
                     {user.status !== "Active" && (
                       <button
                         title="Activate user"
                         aria-label={`Activate ${user.name}`}
-                        onClick={() => onStatusChange(user.id as string, "Active")}
+                        onClick={() =>
+                          onStatusChange(user.id as string, "Active")
+                        }
                         className="rounded-lg p-2 text-emerald-600 transition hover:bg-emerald-50"
                       >
                         <UserCheck size={16} />
@@ -122,13 +114,23 @@ export default function UsersTable({
                       <button
                         title="Suspend user"
                         aria-label={`Suspend ${user.name}`}
-                        onClick={() => onStatusChange(user.id as string, "Suspended")}
+                        onClick={() =>
+                          onStatusChange(user.id as string, "Suspended")
+                        }
                         className="rounded-lg p-2 text-amber-600 transition hover:bg-amber-50"
                       >
                         <ShieldCheck size={16} />
                       </button>
                     )}
-
+                    {/* View Details */}
+                    <button
+                      title="View user details"
+                      aria-label={`View details of ${user.name}`}
+                      onClick={() => onViewDetails(user)}
+                      className="rounded-lg p-2 text-slate-500 transition hover:bg-slate-100 hover:text-[#087B72]"
+                    >
+                      <Eye size={16} />
+                    </button>
                     <button
                       title="Delete user"
                       aria-label={`Delete ${user.name}`}
