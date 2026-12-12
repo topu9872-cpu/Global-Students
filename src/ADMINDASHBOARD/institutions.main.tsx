@@ -15,15 +15,86 @@ import {
 import InstitutionDetailsModal, {
   type InstitutionDetails,
 } from "./institution.detailsModal";
+import InstitutionDeleteModal from "./institutions.deleteModal";
 
 const INITIAL_INSTITUTIONS: Institution[] = [
-  { id: "INS-001", name: "Dhaka University", email: "info@du.ac.bd", type: "University", country: "Bangladesh", city: "Dhaka", students: 32000, status: "Active", joinedAt: "2026-01-12" },
-  { id: "INS-002", name: "North South University", email: "info@nsu.edu.bd", type: "University", country: "Bangladesh", city: "Dhaka", students: 18000, status: "Active", joinedAt: "2026-02-05" },
-  { id: "INS-003", name: "Rajshahi College", email: "contact@rc.edu.bd", type: "College", country: "Bangladesh", city: "Rajshahi", students: 12000, status: "Pending", joinedAt: "2026-03-18" },
-  { id: "INS-004", name: "Chittagong Grammar School", email: "info@cgs.edu.bd", type: "School", country: "Bangladesh", city: "Chattogram", students: 2500, status: "Active", joinedAt: "2026-04-10" },
-  { id: "INS-005", name: "Bangladesh Technical Training Center", email: "info@bttc.edu.bd", type: "Training Center", country: "Bangladesh", city: "Dhaka", students: 1800, status: "Suspended", joinedAt: "2026-05-22" },
-  { id: "INS-006", name: "BRAC University", email: "info@bracu.ac.bd", type: "University", country: "Bangladesh", city: "Dhaka", students: 15000, status: "Pending", joinedAt: "2026-06-14" },
-  { id: "INS-007", name: "Khulna Public College", email: "contact@kpc.edu.bd", type: "College", country: "Bangladesh", city: "Khulna", students: 4200, status: "Active", joinedAt: "2026-07-02" },
+  {
+    id: "INS-001",
+    name: "Dhaka University",
+    email: "info@du.ac.bd",
+    type: "University",
+    country: "Bangladesh",
+    city: "Dhaka",
+    students: 32000,
+    status: "Active",
+    joinedAt: "2026-01-12",
+  },
+  {
+    id: "INS-002",
+    name: "North South University",
+    email: "info@nsu.edu.bd",
+    type: "University",
+    country: "Bangladesh",
+    city: "Dhaka",
+    students: 18000,
+    status: "Active",
+    joinedAt: "2026-02-05",
+  },
+  {
+    id: "INS-003",
+    name: "Rajshahi College",
+    email: "contact@rc.edu.bd",
+    type: "College",
+    country: "Bangladesh",
+    city: "Rajshahi",
+    students: 12000,
+    status: "Pending",
+    joinedAt: "2026-03-18",
+  },
+  {
+    id: "INS-004",
+    name: "Chittagong Grammar School",
+    email: "info@cgs.edu.bd",
+    type: "School",
+    country: "Bangladesh",
+    city: "Chattogram",
+    students: 2500,
+    status: "Active",
+    joinedAt: "2026-04-10",
+  },
+  {
+    id: "INS-005",
+    name: "Bangladesh Technical Training Center",
+    email: "info@bttc.edu.bd",
+    type: "Training Center",
+    country: "Bangladesh",
+    city: "Dhaka",
+    students: 1800,
+    status: "Suspended",
+    joinedAt: "2026-05-22",
+  },
+  {
+    id: "INS-006",
+    name: "BRAC University",
+    email: "info@bracu.ac.bd",
+    type: "University",
+    country: "Bangladesh",
+    city: "Dhaka",
+    students: 15000,
+    status: "Pending",
+    joinedAt: "2026-06-14",
+  },
+  {
+    id: "INS-007",
+    name: "Khulna Public College",
+    email: "contact@kpc.edu.bd",
+    type: "College",
+    country: "Bangladesh",
+    city: "Khulna",
+    students: 4200,
+    status: "Active",
+    joinedAt: "2026-07-02",
+  },
 ];
 
 const EMPTY_FORM: InstitutionFormData = {
@@ -47,8 +118,18 @@ const TEXT_FIELDS: {
   type: "text" | "email";
   placeholder: string;
 }[] = [
-  { key: "name", label: "Institution Name", type: "text", placeholder: "Enter institution name" },
-  { key: "email", label: "Email Address", type: "email", placeholder: "institution@example.com" },
+  {
+    key: "name",
+    label: "Institution Name",
+    type: "text",
+    placeholder: "Enter institution name",
+  },
+  {
+    key: "email",
+    label: "Email Address",
+    type: "email",
+    placeholder: "institution@example.com",
+  },
   { key: "country", label: "Country", type: "text", placeholder: "Country" },
   { key: "city", label: "City", type: "text", placeholder: "City" },
 ];
@@ -69,7 +150,8 @@ const INPUT_CLASS =
   "w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm outline-none focus:border-[#073B3A]";
 
 export default function InstitutionsPage() {
-  const [institutions, setInstitutions] = useState<Institution[]>(INITIAL_INSTITUTIONS);
+  const [institutions, setInstitutions] =
+    useState<Institution[]>(INITIAL_INSTITUTIONS);
   const [search, setSearch] = useState("");
   const [type, setType] = useState("All");
   const [status, setStatus] = useState("All");
@@ -78,7 +160,9 @@ export default function InstitutionsPage() {
   const [modalOpen, setModalOpen] = useState(false);
   const [form, setForm] = useState<InstitutionFormData>(EMPTY_FORM);
   const [error, setError] = useState("");
-
+  const [deleteInstitution, setDeleteInstitution] =
+    useState<Institution | null>(null);
+  const [isDeleteOpen, setIsDeleteOpen] = useState(false);
   const [selectedInstitution, setSelectedInstitution] =
     useState<InstitutionDetails | null>(null);
   const [isDetailsOpen, setIsDetailsOpen] = useState(false);
@@ -109,6 +193,11 @@ export default function InstitutionsPage() {
     setError("");
   };
 
+  const closeDeleteModal = () => {
+    setIsDeleteOpen(false);
+    setDeleteInstitution(null);
+  };
+
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (
@@ -136,12 +225,20 @@ export default function InstitutionsPage() {
 
   const handleStatusChange = (id: string, newStatus: InstitutionStatus) => {
     setInstitutions((prev) =>
-      prev.map((item) => (item.id === id ? { ...item, status: newStatus } : item)),
+      prev.map((item) =>
+        item.id === id ? { ...item, status: newStatus } : item,
+      ),
     );
   };
 
-  const handleDelete = (id: string) => {
-    setInstitutions((prev) => prev.filter((item) => item.id !== id));
+  const handleDeleteClick = (institution: Institution) => {
+    setDeleteInstitution(institution);
+    setIsDeleteOpen(true);
+  };
+
+  const handleDelete = (id: string | number) => {
+    setInstitutions((prev) => prev.filter((item) => String(item.id) !== String(id)));
+    closeDeleteModal();
   };
 
   const handleExport = () => {
@@ -224,7 +321,7 @@ export default function InstitutionsPage() {
         />
 
         <InstitutionsTable
-          handleDeleteClick={(inst) => handleDelete(inst.id)}
+          handleDeleteClick={handleDeleteClick}
           institutions={filteredInstitutions}
           page={page}
           pageSize={pageSize}
@@ -234,6 +331,7 @@ export default function InstitutionsPage() {
         />
 
         <InstitutionDetailsModal
+        handleDeleteClick={handleDeleteClick}
           institution={selectedInstitution}
           isOpen={isDetailsOpen}
           onClose={() => setIsDetailsOpen(false)}
@@ -243,11 +341,23 @@ export default function InstitutionsPage() {
           onRequestChanges={(id, note) =>
             console.log("Changes requested:", id, note)
           }
-          onDocumentStatusChange={(institutionId, documentId, docStatus, note) =>
+          onDocumentStatusChange={(
+            institutionId,
+            documentId,
+            docStatus,
+            note,
+          ) =>
             console.log({ institutionId, documentId, status: docStatus, note })
           }
           canReview={true}
           canApprove={true}
+        />
+
+        <InstitutionDeleteModal
+          institution={deleteInstitution}
+          isOpen={isDeleteOpen}
+          onClose={closeDeleteModal}
+          handleDelete={handleDelete}
         />
       </main>
 

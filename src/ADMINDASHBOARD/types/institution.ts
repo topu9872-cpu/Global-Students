@@ -28,11 +28,12 @@ export interface InstitutionDocument {
   type: string;
   size: string;
   url: string;
-  status: DocumentStatus;
+  status: InstitutionStatus;
   uploadedAt: string;
 }
 
-export interface InstitutionDetails extends Institution {
+export interface InstitutionDetails extends Institution  {
+ 
   registrationNumber?: string;
   website?: string;
   establishedYear?: number;
@@ -44,11 +45,6 @@ export interface InstitutionDetails extends Institution {
   documents: InstitutionDocument[];
 }
 
-export type DocumentStatus =
-  | "Pending"
-  | "Approved"
-  | "Rejected"
-  | "Replacement Requested";
 
 export type InstitutionFormData = Pick<
   Institution,

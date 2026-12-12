@@ -1,7 +1,7 @@
 
 "use client";
 
-import { AlertTriangle, Trash2, X, UserRound, Mail } from "lucide-react";
+import { AlertTriangle, Trash2, X, Mail } from "lucide-react";
 import { User } from "./types/Users";
 
 

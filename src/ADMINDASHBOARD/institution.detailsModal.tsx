@@ -13,6 +13,7 @@ import {
   ShieldCheck,
   UserRound,
   ExternalLink,
+  Trash2,
 } from "lucide-react";
 import { Institution, InstitutionStatus } from "./types/Institution";
 
@@ -52,11 +53,12 @@ interface InstitutionDetailsModalProps {
   onApprove: (id: string, note: string) => void;
   onReject: (id: string, reason: string) => void;
   onRequestChanges: (id: string, note: string) => void;
+  handleDeleteClick: (institution: Institution) => void;
   onDocumentStatusChange: (
     institutionId: string,
     documentId: string,
     status: DocumentStatus,
-    note: string
+    note: string,
   ) => void;
   canReview?: boolean;
   canApprove?: boolean;
@@ -90,6 +92,7 @@ export default function InstitutionDetailsModal({
   onDocumentStatusChange,
   canReview = true,
   canApprove = true,
+  handleDeleteClick,
 }: InstitutionDetailsModalProps) {
   const [reviewNote, setReviewNote] = useState("");
   const [rejectionReason, setRejectionReason] = useState("");
@@ -106,7 +109,7 @@ export default function InstitutionDetailsModal({
     allowed: boolean,
     value: string,
     callback: (id: string, text: string) => void,
-    clear: (v: string) => void
+    clear: (v: string) => void,
   ) => {
     if (!allowed) return;
     callback(institution.id, value.trim());
@@ -115,7 +118,12 @@ export default function InstitutionDetailsModal({
 
   const handleDocReview = (status: DocumentStatus) => {
     if (!activeDoc || !canReview) return;
-    onDocumentStatusChange(institution.id, activeDoc.id, status, reviewNote.trim());
+    onDocumentStatusChange(
+      institution.id,
+      activeDoc.id,
+      status,
+      reviewNote.trim(),
+    );
     setActiveDoc(null);
     setReviewNote("");
   };
@@ -124,6 +132,7 @@ export default function InstitutionDetailsModal({
     ["Joined Date", institution.joinedAt],
     ["Total Students", institution.students],
     ["Submitted Date", institution.submittedAt],
+    ["Pending", institution.status],
   ] as const;
 
   const infoItems = [
@@ -183,21 +192,32 @@ export default function InstitutionDetailsModal({
                     {institution.name}
                   </h2>
                   <p className="mt-1 text-sm text-slate-500">
-                    {institution.type} · {institution.city}, {institution.country}
+                    {institution.type} · {institution.city},{" "}
+                    {institution.country}
                   </p>
                   <p className="mt-1 text-xs text-slate-400">
                     Institution ID: {institution.id}
                   </p>
                 </div>
               </div>
-              <span
-                className={`w-fit rounded-full px-3 py-1.5 text-xs font-semibold ${APP_STATUS_STYLES[institution.status]}`}
-              >
-                {institution.status}
-              </span>
+
+              <div className="flex gap-4">
+                <button
+                  onClick={() => handleDeleteClick(institution)}
+                  className="flex items-center gap-2 rounded-lg border border-red-200 px-4 py-2 text-sm font-medium text-red-600 transition hover:bg-red-50"
+                >
+                  <Trash2 size={16} />
+                  Delete
+                </button>
+                <span
+                  className={`flex items-center rounded-full px-3 py text-xs font-semibold ${APP_STATUS_STYLES[institution.status]}`}
+                >
+                  {institution.status}
+                </span>
+              </div>
             </div>
 
-            <div className="mt-6 grid gap-4 border-t border-slate-100 pt-5 sm:grid-cols-3">
+            <div className="mt-6 grid gap-4 border-t border-slate-100 pt-5 sm:grid-cols-4">
               {overviewItems.map(([label, value]) => (
                 <InfoItem key={label} label={label} value={value} />
               ))}
@@ -206,7 +226,10 @@ export default function InstitutionDetailsModal({
 
           {/* Institution Information */}
           <section className={CARD_CLASS}>
-            <SectionTitle icon={<School size={20} />} title="Institution Information" />
+            <SectionTitle
+              icon={<School size={20} />}
+              title="Institution Information"
+            />
             <div className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {infoItems.map(([label, value]) => (
                 <InfoItem key={label} label={label} value={value} />
@@ -231,7 +254,10 @@ export default function InstitutionDetailsModal({
           <section className={CARD_CLASS}>
             <div className="mb-5 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
               <div>
-                <SectionTitle icon={<FileText size={20} />} title="Submitted Documents" />
+                <SectionTitle
+                  icon={<FileText size={20} />}
+                  title="Submitted Documents"
+                />
                 <p className="mt-1 text-sm text-slate-500">
                   Review each document before approving the institution.
                 </p>
@@ -310,7 +336,10 @@ export default function InstitutionDetailsModal({
           {/* Verification Actions */}
           {institution.status === "Pending" && (
             <section className={CARD_CLASS}>
-              <SectionTitle icon={<ShieldCheck size={20} />} title="Verification Decision" />
+              <SectionTitle
+                icon={<ShieldCheck size={20} />}
+                title="Verification Decision"
+              />
 
               <label className="mb-2 mt-5 block text-sm font-medium text-slate-700">
                 Review Notes
@@ -325,7 +354,8 @@ export default function InstitutionDetailsModal({
 
               {!allDocsApproved && (
                 <p className="mt-2 text-xs text-amber-600">
-                  All documents must be approved before approving the institution.
+                  All documents must be approved before approving the
+                  institution.
                 </p>
               )}
 
@@ -338,7 +368,7 @@ export default function InstitutionDetailsModal({
                       canApprove && allDocsApproved,
                       reviewNote,
                       onApprove,
-                      setReviewNote
+                      setReviewNote,
                     )
                   }
                   className="flex items-center gap-2 rounded-lg bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-40"
@@ -355,7 +385,7 @@ export default function InstitutionDetailsModal({
                       canReview && Boolean(reviewNote.trim()),
                       reviewNote,
                       onRequestChanges,
-                      setReviewNote
+                      setReviewNote,
                     )
                   }
                   className="flex items-center gap-2 rounded-lg border border-amber-300 px-4 py-2.5 text-sm font-semibold text-amber-700 hover:bg-amber-50 disabled:opacity-40"
@@ -385,7 +415,7 @@ export default function InstitutionDetailsModal({
                         Boolean(rejectionReason.trim()),
                         rejectionReason,
                         onReject,
-                        setRejectionReason
+                        setRejectionReason,
                       )
                     }
                     className="mt-3 flex items-center gap-2 rounded-lg bg-red-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-red-700 disabled:opacity-40"
@@ -400,7 +430,10 @@ export default function InstitutionDetailsModal({
 
           {/* Account Management */}
           <section className={CARD_CLASS}>
-            <SectionTitle icon={<ShieldCheck size={20} />} title="Account Management" />
+            <SectionTitle
+              icon={<ShieldCheck size={20} />}
+              title="Account Management"
+            />
             <div className="mt-4 flex flex-wrap gap-3">
               {institution.status !== "Active" && (
                 <button
@@ -512,7 +545,13 @@ export default function InstitutionDetailsModal({
   );
 }
 
-function InfoItem({ label, value }: { label: string; value?: string | number }) {
+function InfoItem({
+  label,
+  value,
+}: {
+  label: string;
+  value?: string | number;
+}) {
   return (
     <div>
       <p className="text-xs text-slate-400">{label}</p>
@@ -523,7 +562,13 @@ function InfoItem({ label, value }: { label: string; value?: string | number }) 
   );
 }
 
-function SectionTitle({ icon, title }: { icon: React.ReactNode; title: string }) {
+function SectionTitle({
+  icon,
+  title,
+}: {
+  icon: React.ReactNode;
+  title: string;
+}) {
   return (
     <div className="flex items-center gap-2 text-[#087B72]">
       {icon}

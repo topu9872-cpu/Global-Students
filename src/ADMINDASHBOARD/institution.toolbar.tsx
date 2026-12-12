@@ -99,13 +99,6 @@ export function InstitutionToolbar({
             Export
           </button>
 
-          <button
-            onClick={onAdd}
-            className="flex items-center gap-2 rounded-lg bg-[#073B3A] px-4 py-2.5 text-sm font-medium text-white transition hover:bg-[#0B514E]"
-          >
-            <Plus size={17} />
-            Add Institution
-          </button>
         </div>
       </div>
     </div>
