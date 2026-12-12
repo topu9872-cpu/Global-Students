@@ -15,13 +15,12 @@ import {
     ChartNoAxesCombined,
     ShieldCheck,
     UserCheck,
-    BadgeCheck,
     CreditCard,
 } from "lucide-react";
 
 // Replace this with your authenticated user role
 const user = {
-    role:"institution",
+    role:"teacher",
 };
 
 const accentColor = "bg-(--accent-soft) text-(--accent-color)";

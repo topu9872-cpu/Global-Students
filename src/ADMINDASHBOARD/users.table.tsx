@@ -1,8 +1,7 @@
-
 import {
   ChevronLeft,
   ChevronRight,
-
+  Eye,
   ShieldCheck,
   Trash2,
   UserCheck,
@@ -10,14 +9,14 @@ import {
 } from "lucide-react";
 import { User, UserStatus } from "./types/Users";
 
-
 interface UsersTableProps {
   users: User[];
   page: number;
   pageSize: number;
   onPageChange: (page: number) => void;
   onStatusChange: (id: string, status: UserStatus) => void;
-  onDelete: (id: string) => void;
+  handleDeleteClick: (user: User) => void;
+  onViewDetails: (user: User) => void;
 }
 
 const statusStyles: Record<UserStatus, string> = {
@@ -31,23 +30,18 @@ export default function UsersTable({
   page,
   pageSize,
   onPageChange,
-
   onStatusChange,
-  onDelete,
+  handleDeleteClick,
+  onViewDetails,
 }: UsersTableProps) {
   const totalPages = Math.max(1, Math.ceil(users.length / pageSize));
 
-  const currentUsers = users.slice(
-    (page - 1) * pageSize,
-    page * pageSize
-  );
+  const currentUsers = users.slice((page - 1) * pageSize, page * pageSize);
 
   return (
     <section className="overflow-hidden rounded-xl border border-slate-200 bg-white">
-
       <div className="overflow-x-auto">
         <table className="w-full min-w-213 text-left text-sm">
-
           <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-400">
             <tr>
               <th className="px-5 py-4 font-medium">User</th>
@@ -60,12 +54,9 @@ export default function UsersTable({
           </thead>
 
           <tbody className="divide-y divide-slate-100">
-
             {currentUsers.map((user) => (
-              <tr
-                key={user.id}
-                className="transition hover:bg-slate-50"
-              >
+              <tr key={user.id} className="transition hover:bg-slate-50">
+                {/* User */}
                 <td className="px-5 py-4">
                   <div className="flex items-center gap-3">
                     <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#E8F2EF] font-semibold text-[#087B72]">
@@ -83,43 +74,56 @@ export default function UsersTable({
                   </div>
                 </td>
 
-                <td className="px-5 py-4 text-slate-600">
-                  {user.role}
-                </td>
+                {/* Role */}
+                <td className="px-5 py-4 text-slate-600">{user.role}</td>
 
-                <td className="px-5 py-4 text-slate-500">
-                  {user.country}
-                </td>
+                {/* Country */}
+                <td className="px-5 py-4 text-slate-500">{user.country}</td>
 
-                <td className="px-5 py-4 text-slate-500">
-                  {user.joinedAt}
-                </td>
+                {/* Joined Date */}
+                <td className="px-5 py-4 text-slate-500">{user.joinedAt}</td>
 
+                {/* Status */}
                 <td className="px-5 py-4">
-                  <span className={`rounded-full px-2.5 py-1 text-xs font-medium ${statusStyles[user.status]}`}>
+                  <span
+                    className={`rounded-full px-2.5 py-1 text-xs font-medium ${statusStyles[user.status]}`}
+                  >
                     {user.status}
                   </span>
                 </td>
 
+                {/* Actions */}
                 <td className="px-5 py-4">
                   <div className="flex items-center justify-end gap-1">
+                    {/* View Details */}
+                    <button
+                      title="View user details"
+                      aria-label={`View details of ${user.name}`}
+                      onClick={() => onViewDetails(user)}
+                      className="rounded-lg p-2 text-slate-500 transition hover:bg-slate-100 hover:text-[#087B72]"
+                    >
+                      <Eye size={16} />
+                    </button>
 
-                   
+                    {/* Activate */}
                     {user.status !== "Active" && (
                       <button
                         title="Activate user"
-                        onClick={() => onStatusChange(user.id, "Active")}
-                        className="rounded-lg p-2 text-emerald-600 hover:bg-emerald-50"
+                        aria-label={`Activate ${user.name}`}
+                        onClick={() => onStatusChange(user.id as string, "Active")}
+                        className="rounded-lg p-2 text-emerald-600 transition hover:bg-emerald-50"
                       >
                         <UserCheck size={16} />
                       </button>
                     )}
 
+                    {/* Suspend */}
                     {user.status !== "Suspended" && (
                       <button
                         title="Suspend user"
-                        onClick={() => onStatusChange(user.id, "Suspended")}
-                        className="rounded-lg p-2 text-amber-600 hover:bg-amber-50"
+                        aria-label={`Suspend ${user.name}`}
+                        onClick={() => onStatusChange(user.id as string, "Suspended")}
+                        className="rounded-lg p-2 text-amber-600 transition hover:bg-amber-50"
                       >
                         <ShieldCheck size={16} />
                       </button>
@@ -127,46 +131,44 @@ export default function UsersTable({
 
                     <button
                       title="Delete user"
-                      onClick={() => onDelete(user.id)}
-                      className="rounded-lg p-2 text-red-500 hover:bg-red-50"
+                      aria-label={`Delete ${user.name}`}
+                      onClick={() => handleDeleteClick(user)}
+                      className="rounded-lg p-2 text-red-500 transition hover:bg-red-50"
                     >
                       <Trash2 size={16} />
                     </button>
-
                   </div>
                 </td>
               </tr>
             ))}
 
+            {/* Empty State */}
             {currentUsers.length === 0 && (
               <tr>
                 <td colSpan={6} className="px-5 py-16 text-center">
                   <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-slate-100 text-slate-400">
                     <UserX size={22} />
                   </div>
+
                   <p className="mt-3 font-medium text-slate-600">
                     No users found
                   </p>
+
                   <p className="mt-1 text-xs text-slate-400">
                     Try changing your search or filters.
                   </p>
                 </td>
               </tr>
             )}
-
           </tbody>
         </table>
       </div>
 
       {/* Pagination */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 px-5 py-4">
-
         <p className="text-xs text-slate-400">
-          Showing{" "}
-          {users.length === 0 ? 0 : (page - 1) * pageSize + 1}
-          {" "}to{" "}
-          {Math.min(page * pageSize, users.length)}
-          {" "}of {users.length} users
+          Showing {users.length === 0 ? 0 : (page - 1) * pageSize + 1} to{" "}
+          {Math.min(page * pageSize, users.length)} of {users.length} users
         </p>
 
         <div className="flex items-center gap-2">
@@ -190,7 +192,6 @@ export default function UsersTable({
             <ChevronRight size={17} />
           </button>
         </div>
-
       </div>
     </section>
   );

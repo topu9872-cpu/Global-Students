@@ -5,15 +5,8 @@ import {
   Search, ArrowUpRight, Check, ShieldCheck,
   Trash2, ChevronLeft, ChevronRight, X,
 } from "lucide-react";
+import { User } from "./types/Users";
 
-export type User = {
-  id: number;
-  name: string;
-  email: string;
-  role: string;
-  status: "Active" | "Pending" | "Suspended";
-  date: string;
-};
 
 interface UserManagementProps {
   users: User[];
@@ -65,14 +58,6 @@ export function UserManagement({
     e.preventDefault();
     if (!newName.trim() || !newEmail.trim()) return;
 
-    const formattedDate = new Date().toLocaleDateString("en-US", {
-      month: "short", day: "2-digit", year: "numeric",
-    });
-
-    setUsers((prev) => [
-      { id: Date.now(), name: newName.trim(), email: newEmail.trim(), role: newRole, status: "Pending", date: formattedDate },
-      ...prev,
-    ]);
 
     setNewName("");
     setNewEmail("");
@@ -156,13 +141,13 @@ export function UserManagement({
                   <td className="px-5 py-4 text-xs text-slate-500">{user.date}</td>
                   <td className="px-5 py-4">
                     <div className="flex items-center gap-1">
-                      <button title="Approve user" onClick={() => updateStatus(user.id, "Active")} className="rounded p-1.5 text-emerald-700 hover:bg-emerald-50">
+                      <button title="Approve user" onClick={() => updateStatus(user.id as number, "Active")} className="rounded p-1.5 text-emerald-700 hover:bg-emerald-50">
                         <Check size={16} />
                       </button>
-                      <button title="Suspend user" onClick={() => updateStatus(user.id, "Suspended")} className="rounded p-1.5 text-amber-700 hover:bg-amber-50">
+                      <button title="Suspend user" onClick={() => updateStatus(user.id as number, "Suspended")} className="rounded p-1.5 text-amber-700 hover:bg-amber-50">
                         <ShieldCheck size={16} />
                       </button>
-                      <button title="Delete user" onClick={() => deleteUser(user.id)} className="rounded p-1.5 text-red-500 hover:bg-red-50">
+                      <button title="Delete user" onClick={() => deleteUser(user.id as number)} className="rounded p-1.5 text-red-500 hover:bg-red-50">
                         <Trash2 size={16} />
                       </button>
                     </div>

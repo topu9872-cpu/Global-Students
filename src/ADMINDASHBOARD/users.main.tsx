@@ -6,6 +6,8 @@ import { User, UserFormData, UserRole, UserStatus } from "./types/Users";
 import UserStats from "./user.stats";
 import UserToolbar from "./users.toolbar";
 import UsersTable from "./users.table";
+import UserDetailsModal from "./user.detailsModal";
+import DeleteUserModal from "./user.deleteModal";
 
 const initialUsers: User[] = [
   {
@@ -90,13 +92,15 @@ const emptyForm: UserFormData = {
 };
 
 export default function UsersPage() {
-  const [sidebarOpen, setSidebarOpen] = useState(false);
   const [users, setUsers] = useState<User[]>(initialUsers);
 
   const [search, setSearch] = useState("");
   const [role, setRole] = useState("All");
   const [status, setStatus] = useState("All");
-
+  const [deleteUser, setDeleteUser] = useState<User | null>(null);
+  const [isDeleteOpen, setIsDeleteOpen] = useState(false);
+  const [selectedUser, setSelectedUser] = useState<User | null>(null);
+  const [isDetailsOpen, setIsDetailsOpen] = useState<boolean>(false);
   const [page, setPage] = useState(1);
   const pageSize = 5;
 
@@ -130,7 +134,7 @@ export default function UsersPage() {
     e.preventDefault();
 
     const duplicateEmail = users.some(
-      (user) => user.email.toLowerCase() === form.email.toLowerCase()
+      (user) => user.email.toLowerCase() === form.email.toLowerCase(),
     );
 
     if (duplicateEmail) {
@@ -158,21 +162,22 @@ export default function UsersPage() {
 
   const handleStatusChange = (id: string, newStatus: UserStatus) => {
     setUsers((prev) =>
-      prev.map((user) => (user.id === id ? { ...user, status: newStatus } : user))
+      prev.map((user) =>
+        user.id === id ? { ...user, status: newStatus } : user,
+      ),
     );
     showToast(`User status changed to ${newStatus}.`);
   };
 
-  const handleDelete = (id: string) => {
-    const confirmed = window.confirm("Are you sure you want to delete this user?");
-    if (!confirmed) return;
-
-    setUsers((prev) => prev.filter((user) => user.id !== id));
-    showToast("User deleted successfully.");
-  };
-
   const handleExport = () => {
-    const headers = ["Name", "Email", "Role", "Status", "Country", "Joined Date"];
+    const headers = [
+      "Name",
+      "Email",
+      "Role",
+      "Status",
+      "Country",
+      "Joined Date",
+    ];
     const rows = filteredUsers.map((user) => [
       user.name,
       user.email,
@@ -184,11 +189,13 @@ export default function UsersPage() {
 
     const csv = [headers, ...rows]
       .map((row) =>
-        row.map((value) => `"${String(value).replace(/"/g, '""')}"`).join(",")
+        row.map((value) => `"${String(value).replace(/"/g, '""')}"`).join(","),
       )
       .join("\n");
 
-    const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
+    const blob = new Blob(["\uFEFF" + csv], {
+      type: "text/csv;charset=utf-8;",
+    });
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
@@ -206,14 +213,30 @@ export default function UsersPage() {
     setPage(1);
   };
 
+  const onViewDetails = (user: User) => {
+    setSelectedUser(user);
+    setIsDetailsOpen(true);
+  };
+  const handleDeleteClick = (user: User) => {
+    setDeleteUser(user);
+    setIsDeleteOpen(true);
+  };
+
+  const handleDelete = (id: string | number) => {
+    handleDelete(id);
+    setIsDeleteOpen(false);
+    setDeleteUser(null);
+  };
+
   return (
     <div className="min-h-screen bg-[#F5F8F7] text-slate-800">
-
       <main className="space-y-6 p-4 sm:p-7 lg:ml-64">
         {/* Page Header */}
         <section className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
           <div>
-            <div className="mb-1 text-xs text-slate-400">Administration / Users</div>
+            <div className="mb-1 text-xs text-slate-400">
+              Administration / Users
+            </div>
             <h1 className="text-2xl font-bold tracking-tight text-[#073B3A]">
               User Management
             </h1>
@@ -250,12 +273,31 @@ export default function UsersPage() {
 
         {/* Users Table (no edit prop) */}
         <UsersTable
+          onViewDetails={onViewDetails}
           users={filteredUsers}
           page={page}
           pageSize={pageSize}
           onPageChange={setPage}
           onStatusChange={handleStatusChange}
-          onDelete={handleDelete}
+          handleDeleteClick={handleDeleteClick}
+        />
+        {/* user  main  */}
+        <UserDetailsModal
+          user={selectedUser}
+          isOpen={isDetailsOpen}
+          onClose={() => setIsDetailsOpen(false)}
+          onStatusChange={handleStatusChange}
+          handleDeleteClick={handleDeleteClick}
+        />
+
+        <DeleteUserModal
+          user={deleteUser}
+          isOpen={isDeleteOpen}
+          onClose={() => {
+            setIsDeleteOpen(false);
+            setDeleteUser(null);
+          }}
+          handleDelete={handleDelete}
         />
       </main>
 
@@ -268,7 +310,9 @@ export default function UsersPage() {
           >
             <div className="mb-6 flex items-center justify-between">
               <div>
-                <h2 className="text-lg font-bold text-[#073B3A]">Add New User</h2>
+                <h2 className="text-lg font-bold text-[#073B3A]">
+                  Add New User
+                </h2>
                 <p className="mt-1 text-xs text-slate-400">
                   Create a new platform account.
                 </p>
@@ -284,7 +328,9 @@ export default function UsersPage() {
 
             <div className="space-y-4">
               <div>
-                <label className="mb-2 block text-sm font-medium">Full Name</label>
+                <label className="mb-2 block text-sm font-medium">
+                  Full Name
+                </label>
                 <input
                   required
                   value={form.name}
@@ -295,7 +341,9 @@ export default function UsersPage() {
               </div>
 
               <div>
-                <label className="mb-2 block text-sm font-medium">Email Address</label>
+                <label className="mb-2 block text-sm font-medium">
+                  Email Address
+                </label>
                 <input
                   required
                   type="email"
@@ -324,11 +372,15 @@ export default function UsersPage() {
               </div>
 
               <div>
-                <label className="mb-2 block text-sm font-medium">Country</label>
+                <label className="mb-2 block text-sm font-medium">
+                  Country
+                </label>
                 <input
                   required
                   value={form.country}
-                  onChange={(e) => setForm({ ...form, country: e.target.value })}
+                  onChange={(e) =>
+                    setForm({ ...form, country: e.target.value })
+                  }
                   placeholder="Enter country"
                   className="w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm outline-none focus:border-teal-600"
                 />

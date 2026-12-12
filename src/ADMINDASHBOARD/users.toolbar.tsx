@@ -3,7 +3,6 @@ import {
   Search,
   Plus,
   Download,
-  Filter,
   X,
 } from "lucide-react";
 
@@ -31,6 +30,10 @@ export default function UserToolbar({
   onReset,
 }: UserToolbarProps) {
   const hasFilters = search || role !== "All" || status !== "All";
+
+  const user={
+    role:'admin'
+  }
 
   return (
     <section className="rounded-xl border border-slate-200 bg-white p-4">
@@ -88,9 +91,8 @@ export default function UserToolbar({
           <option value="All">All Roles</option>
           <option value="Student">Student</option>
           <option value="Teacher">Teacher</option>
-          <option value="Mentor">Mentor</option>
+          {user.role==='admin' && <option value="Mentor">Mentor</option>}
           <option value="Institution Admin">Institution Admin</option>
-          <option value="Platform Admin">Platform Admin</option>
         </select>
 
         <select
