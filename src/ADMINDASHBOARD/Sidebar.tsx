@@ -17,6 +17,7 @@ import {
   X,
   Megaphone,
   Headset,
+  HardDrive,
 } from "lucide-react";
 
 export function Sidebar() {
@@ -53,6 +54,10 @@ export function Sidebar() {
       icon: Megaphone,
       href: "/admin/announcements",
     },{
+  name: "Storage Management",
+  icon: HardDrive,
+  href: "/admin/storage",
+},{
   name: "Support & Feedback",
   icon: Headset,
   href: "/admin/support",
