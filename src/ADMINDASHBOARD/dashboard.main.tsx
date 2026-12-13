@@ -260,37 +260,6 @@ export default function AdminDashboard() {
                   </div>
                 </div>
               </section>
-
-              {/* System Status */}
-              <section className="rounded-xl border border-slate-200 bg-white p-5">
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <div>
-                    <h3 className="font-bold text-[#073B3A]">System Status</h3>
-                    <p className="mt-1 text-xs text-slate-400">
-                      Demo service availability
-                    </p>
-                  </div>
-                  <span className="flex items-center gap-2 rounded-full bg-emerald-50 px-3 py-1.5 text-xs font-medium text-emerald-700">
-                    <CheckCircle2 size={14} /> All demo services operational
-                  </span>
-                </div>
-
-                <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
-                  {SYSTEM_SERVICES.map(({ name, operational }) => (
-                    <div
-                      key={name}
-                      className="flex items-center justify-between rounded-lg bg-slate-50 p-4"
-                    >
-                      <span className="text-sm text-slate-600">{name}</span>
-                      <span
-                        className={`text-xs font-semibold ${operational ? "text-emerald-600" : "text-slate-400"}`}
-                      >
-                        {operational ? "Operational" : "Not configured"}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              </section>
             </>
           )}
         </main>

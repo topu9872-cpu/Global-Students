@@ -217,6 +217,13 @@ export default function UsersPage() {
     setSelectedUser(user);
     setIsDetailsOpen(true);
   };
+  const handleRoleChange = (id: string, newRole: UserRole) => {
+    setUsers((current) =>
+      current.map((user) =>
+        user.id === id ? { ...user, role: newRole } : user,
+      ),
+    );
+  };
   const handleDeleteClick = (user: User) => {
     setDeleteUser(user);
     setIsDeleteOpen(true);
@@ -273,12 +280,13 @@ export default function UsersPage() {
 
         {/* Users Table (no edit prop) */}
         <UsersTable
-          onViewDetails={onViewDetails}
-          users={filteredUsers}
+          users={users}
           page={page}
           pageSize={pageSize}
           onPageChange={setPage}
+          onViewDetails={onViewDetails}
           onStatusChange={handleStatusChange}
+          onRoleChange={handleRoleChange}
           handleDeleteClick={handleDeleteClick}
         />
         {/* user  main  */}

@@ -18,6 +18,7 @@ import {
   Megaphone,
   Headset,
   HardDrive,
+  Sparkles,
 } from "lucide-react";
 
 export function Sidebar() {
@@ -38,6 +39,11 @@ export function Sidebar() {
     { name: "Overview", icon: LayoutDashboard, href: "/admin" },
     { name: "Users", icon: Users, href: "/admin/users" },
     { name: "Institutions", icon: Building2, href: "/admin/institutions" },
+    {
+      name: "AI Management",
+      icon: Sparkles,
+      href: "/admin/ai",
+    },
     { name: "Learning Resources", icon: BookOpen, href: "/admin/resources" },
     {
       name: "Opportunities",
@@ -45,23 +51,25 @@ export function Sidebar() {
       href: "/admin/opportunities",
     },
     {
-  name: "Library Management",
-  icon: BookOpen,
-  href: "/admin/library",
-},
+      name: "Library Management",
+      icon: BookOpen,
+      href: "/admin/library",
+    },
     {
       name: "Announcements",
       icon: Megaphone,
       href: "/admin/announcements",
-    },{
-  name: "Storage Management",
-  icon: HardDrive,
-  href: "/admin/storage",
-},{
-  name: "Support & Feedback",
-  icon: Headset,
-  href: "/admin/support",
-},
+    },
+    {
+      name: "Storage Management",
+      icon: HardDrive,
+      href: "/admin/storage",
+    },
+    {
+      name: "Support & Feedback",
+      icon: Headset,
+      href: "/admin/support",
+    },
     ...(user.role === "admin"
       ? [
           {
