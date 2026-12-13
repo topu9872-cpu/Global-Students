@@ -1,24 +1,11 @@
-// import { user } from "@/ADMINDASHBOARD/Sidebar";
-import { LazyLoader } from "@/COMPONENTS/Shere/LazyLoder";
-
-const SubscriptionsPage = LazyLoader(
-  () => import("@/ADMINDASHBOARD/subscriptions.main"),
-);
-
+import SubscriptionsManagementMain from "@/ADMINDASHBOARD/subscriptions.main";
 
 const Page = () => {
- const user={
-  role:'admin'
- }
-return (
-   <div>
-      {user.role === "admin" ? (
-        <SubscriptionsPage />
-      ) : (
-        <p>Access denied</p>
-      )}
+  return (
+    <div>
+      <SubscriptionsManagementMain/>
     </div>
-);
+  );
 };
 
 export default Page;

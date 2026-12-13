@@ -1,519 +1,771 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
-import { CreditCard, X } from "lucide-react";
+import { useState, type FormEvent } from "react";
 import {
-  BillingCycle,
+  Users,
+  TrendingUp,
+  AlertCircle,
+  CheckCircle2,
+  Plus,
+  Globe,
+  Sparkles,
+  Edit,
+  X,
+  Trash2,
+} from "lucide-react";
+
+import type {
   SubscriptionPlan,
   SubscriptionStatus,
+  UserSubscription,
 } from "./types/Subscriptions";
-import SubscriptionStats from "./subscription.stats";
-import SubscriptionToolbar from "./subscription.toolbar";
-import SubscriptionsTable from "./subscriptions.table";
+import SubscriptionsOverviewTab from "./subscriptions.OverviewTab";
+import SubscriptionsTableTab from "./subscriptions.TableTab";
+import SubscriptionFormModal from "./subscriptions.FormModal";
+
+type Tab = "Overview" | "Subscriptions" | "Plans";
+
+const statusStyles: Record<SubscriptionStatus, string> = {
+  Active:
+    "bg-emerald-50 text-emerald-700 ring-1 ring-inset ring-emerald-600/20",
+  Trial: "bg-indigo-50 text-indigo-700 ring-1 ring-inset ring-indigo-600/20",
+  "Past Due":
+    "bg-amber-50 text-amber-700 ring-1 ring-inset ring-amber-600/20",
+  Cancelled:
+    "bg-slate-100 text-slate-700 ring-1 ring-inset ring-slate-500/20",
+  Expired: "bg-rose-50 text-rose-700 ring-1 ring-inset ring-rose-600/20",
+  Suspended:
+    "bg-orange-50 text-orange-700 ring-1 ring-inset ring-orange-600/20",
+};
 
 const initialPlans: SubscriptionPlan[] = [
   {
-    id: "SUB-001",
+    id: "PLAN-001",
     name: "Free",
-    description: "Essential features for every student.",
-    price: 0,
-    currency: "BDT",
-    billingCycle: "Lifetime",
-    subscribers: 8500,
-    status: "Active",
-    createdAt: "2026-11-01",
+    description: "Essential learning features.",
+    monthlyPrice: 0,
+    yearlyPrice: 0,
+    currency: "USD",
+    features: [
+      "Basic learning tools",
+      "Community access",
+      "Limited study planner",
+    ],
+    isActive: true,
+    isPopular: false,
   },
   {
-    id: "SUB-002",
-    name: "Student Plus Monthly",
-    description: "Advanced learning tools and productivity features.",
-    price: 199,
-    currency: "BDT",
-    billingCycle: "Monthly",
-    subscribers: 1250,
-    status: "Active",
-    createdAt: "2026-11-05",
+    id: "PLAN-002",
+    name: "Student Plus",
+    description: "More tools for serious learners.",
+    monthlyPrice: 4.99,
+    yearlyPrice: 39.99,
+    currency: "USD",
+    features: [
+      "Advanced study planner",
+      "Unlimited bookmarks",
+      "Learning analytics",
+      "Premium opportunities",
+    ],
+    isActive: true,
+    isPopular: true,
   },
   {
-    id: "SUB-003",
-    name: "Student Plus Yearly",
-    description: "Annual access with discounted pricing.",
-    price: 1499,
-    currency: "BDT",
-    billingCycle: "Yearly",
-    subscribers: 720,
-    status: "Active",
-    createdAt: "2026-11-08",
+    id: "PLAN-003",
+    name: "Teacher Pro",
+    description: "Tools for professional educators.",
+    monthlyPrice: 9.99,
+    yearlyPrice: 89.99,
+    currency: "USD",
+    features: [
+      "Class management",
+      "Student analytics",
+      "Advanced teaching tools",
+      "Priority support",
+    ],
+    isActive: true,
+    isPopular: false,
   },
   {
-    id: "SUB-004",
+    id: "PLAN-004",
     name: "Institution",
-    description: "Centralized student management for institutions.",
-    price: 4999,
-    currency: "BDT",
-    billingCycle: "Yearly",
-    subscribers: 45,
-    status: "Inactive",
-    createdAt: "2026-11-12",
+    description: "Management tools for institutions.",
+    monthlyPrice: 29.99,
+    yearlyPrice: 279.99,
+    currency: "USD",
+    features: [
+      "Institution dashboard",
+      "Teacher management",
+      "Student management",
+      "Advanced analytics",
+    ],
+    isActive: true,
+    isPopular: false,
   },
 ];
 
-const emptyForm = {
-  name: "",
-  description: "",
-  price: "0",
-  currency: "BDT",
-  billingCycle: "Monthly" as BillingCycle,
-};
+const initialSubscriptions: UserSubscription[] = [
+  {
+    id: "SUB-001",
+    userName: "Mehedi Hasan",
+    userEmail: "mehedi@example.com",
+    userRole: "Student",
+    planName: "Student Plus",
+    amount: 4.99,
+    currency: "USD",
+    interval: "Monthly",
+    status: "Active",
+    startDate: "2026-11-10",
+    nextBillingDate: "2026-12-10",
+    country: "Bangladesh",
+  },
+  {
+    id: "SUB-002",
+    userName: "John Smith",
+    userEmail: "john@example.com",
+    userRole: "Teacher",
+    planName: "Teacher Pro",
+    amount: 9.99,
+    currency: "USD",
+    interval: "Monthly",
+    status: "Active",
+    startDate: "2026-11-15",
+    nextBillingDate: "2026-12-15",
+    country: "United States",
+  },
+  {
+    id: "SUB-003",
+    userName: "Global Academy",
+    userEmail: "admin@academy.com",
+    userRole: "Institution",
+    planName: "Institution",
+    amount: 279.99,
+    currency: "USD",
+    interval: "Yearly",
+    status: "Active",
+    startDate: "2026-10-01",
+    nextBillingDate: "2027-10-01",
+    country: "United Kingdom",
+  },
+  {
+    id: "SUB-004",
+    userName: "Sarah Ahmed",
+    userEmail: "sarah@example.com",
+    userRole: "Student",
+    planName: "Student Plus",
+    amount: 4.99,
+    currency: "USD",
+    interval: "Monthly",
+    status: "Past Due",
+    startDate: "2026-10-10",
+    nextBillingDate: "2026-12-10",
+    country: "Bangladesh",
+  },
+  {
+    id: "SUB-005",
+    userName: "Alex Johnson",
+    userEmail: "alex@example.com",
+    userRole: "Self-Learner",
+    planName: "Student Plus",
+    amount: 39.99,
+    currency: "USD",
+    interval: "Yearly",
+    status: "Cancelled",
+    startDate: "2026-01-10",
+    nextBillingDate: "2027-01-10",
+    country: "Canada",
+  },
+  {
+    id: "SUB-006",
+    userName: "Learning Center",
+    userEmail: "info@learning.com",
+    userRole: "Institution",
+    planName: "Institution",
+    amount: 29.99,
+    currency: "USD",
+    interval: "Monthly",
+    status: "Trial",
+    startDate: "2026-12-01",
+    nextBillingDate: "2026-12-15",
+    country: "India",
+  },
+];
 
-const PAGE_SIZE = 5;
-
-export default function SubscriptionsPage() {
+export default function SubscriptionsMain() {
+  const [tab, setTab] = useState<Tab>("Overview");
+  const [subscriptions, setSubscriptions] =
+    useState<UserSubscription[]>(initialSubscriptions);
   const [plans, setPlans] = useState<SubscriptionPlan[]>(initialPlans);
-  const [search, setSearch] = useState("");
-  const [cycleFilter, setCycleFilter] =
-    useState<BillingCycle | "All">("All");
-  const [statusFilter, setStatusFilter] =
-    useState<SubscriptionStatus | "All">("All");
+  const [editingPlan, setEditingPlan] = useState<SubscriptionPlan | null>(null);
+  const [newFeature, setNewFeature] = useState("");
+  const [modalOpen, setModalOpen] = useState(false);
 
-  const [page, setPage] = useState(1);
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const [editingPlan, setEditingPlan] =
-    useState<SubscriptionPlan | null>(null);
-  const [form, setForm] = useState(emptyForm);
-  const [error, setError] = useState("");
+  const activeCount = subscriptions.filter(
+    (s) => s.status === "Active"
+  ).length;
 
-  const filteredPlans = useMemo(() => {
-    const query = search.toLowerCase().trim();
+  const pastDueCount = subscriptions.filter(
+    (s) => s.status === "Past Due"
+  ).length;
 
-    return plans.filter((plan) => {
-      const matchesSearch =
-        plan.name.toLowerCase().includes(query) ||
-        plan.description.toLowerCase().includes(query);
+  const monthlyRevenue = subscriptions
+    .filter((s) => s.status === "Active")
+    .reduce((total, s) => {
+      if (s.currency !== "USD") return total;
+      if (s.interval === "Yearly") return total + s.amount / 12;
+      if (s.interval === "Lifetime") return total;
+      return total + s.amount;
+    }, 0);
 
-      const matchesCycle =
-        cycleFilter === "All" || plan.billingCycle === cycleFilter;
-
-      const matchesStatus =
-        statusFilter === "All" || plan.status === statusFilter;
-
-      return matchesSearch && matchesCycle && matchesStatus;
-    });
-  }, [plans, search, cycleFilter, statusFilter]);
-
-  const totalPages = Math.max(
-    1,
-    Math.ceil(filteredPlans.length / PAGE_SIZE)
-  );
-
-  useEffect(() => {
-    setPage(1);
-  }, [search, cycleFilter, statusFilter]);
-
-  useEffect(() => {
-    if (page > totalPages) setPage(totalPages);
-  }, [page, totalPages]);
-
-  const paginatedPlans = filteredPlans.slice(
-    (page - 1) * PAGE_SIZE,
-    page * PAGE_SIZE
-  );
-
-  const stats = {
-    totalPlans: plans.length,
-    activePlans: plans.filter((plan) => plan.status === "Active").length,
-    subscribers: plans.reduce(
-      (total, plan) => total + plan.subscribers,
-      0
-    ),
-    monthlyRevenue: plans
-      .filter((plan) => plan.status === "Active")
-      .reduce((total, plan) => {
-        if (plan.billingCycle === "Monthly") {
-          return total + plan.price * plan.subscribers;
-        }
-
-        if (plan.billingCycle === "Yearly") {
-          return total + (plan.price / 12) * plan.subscribers;
-        }
-
-        return total;
-      }, 0),
-  };
-
-  const openAddModal = () => {
-    setEditingPlan(null);
-    setForm(emptyForm);
-    setError("");
-    setIsModalOpen(true);
-  };
-
-  const openEditModal = (plan: SubscriptionPlan) => {
-    setEditingPlan(plan);
-    setForm({
-      name: plan.name,
-      description: plan.description,
-      price: String(plan.price),
-      currency: plan.currency,
-      billingCycle: plan.billingCycle,
-    });
-    setError("");
-    setIsModalOpen(true);
-  };
-
-  const closeModal = () => {
-    setIsModalOpen(false);
-    setEditingPlan(null);
-    setForm(emptyForm);
-    setError("");
-  };
-
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    setError("");
-
-    const name = form.name.trim();
-    const description = form.description.trim();
-    const currency = form.currency.trim().toUpperCase();
-    const price = Number(form.price);
-
-    if (!name || !description || !currency) {
-      setError("Please fill in all fields.");
-      return;
-    }
-
-    if (!Number.isFinite(price) || price < 0) {
-      setError("Enter a valid price.");
-      return;
-    }
-
-    const planData = {
-      name,
-      description,
-      price,
-      currency,
-      billingCycle: form.billingCycle,
-    };
-
-    if (editingPlan) {
-      setPlans((current) =>
-        current.map((plan) =>
-          plan.id === editingPlan.id ? { ...plan, ...planData } : plan
-        )
-      );
-    } else {
-      const newPlan: SubscriptionPlan = {
-        id: `SUB-${Date.now()}`,
-        ...planData,
-        subscribers: 0,
-        status: "Inactive",
-        createdAt: new Date().toISOString().slice(0, 10),
-      };
-
-      setPlans((current) => [newPlan, ...current]);
-      setPage(1);
-    }
-
-    closeModal();
-  };
-
-  const handleDelete = (id: string) => {
-    const confirmed = window.confirm(
-      "Are you sure you want to delete this subscription plan?"
+  const updateStatus = (id: string, status: SubscriptionStatus) => {
+    setSubscriptions((prev) =>
+      prev.map((sub) => (sub.id === id ? { ...sub, status } : sub))
     );
-
-    if (!confirmed) return;
-
-    setPlans((current) => current.filter((plan) => plan.id !== id));
   };
 
-  const handleStatusChange = (
-    id: string,
-    status: SubscriptionStatus
-  ) => {
-    setPlans((current) =>
-      current.map((plan) =>
-        plan.id === id ? { ...plan, status } : plan
+  const handleEditSubscription = (updated: UserSubscription) => {
+    setSubscriptions((prev) =>
+      prev.map((sub) => (sub.id === updated.id ? updated : sub))
+    );
+  };
+
+  const togglePlan = (id: string) => {
+    setPlans((prev) =>
+      prev.map((plan) =>
+        plan.id === id ? { ...plan, isActive: !plan.isActive } : plan
       )
     );
   };
 
-  const handleExport = () => {
-    const headers = [
-      "ID",
-      "Plan",
-      "Description",
-      "Price",
-      "Currency",
-      "Billing Cycle",
-      "Subscribers",
-      "Status",
-      "Created At",
-    ];
-
-    const escapeCsv = (value: string | number) =>
-      `"${String(value).replace(/"/g, '""')}"`;
-
-    const rows = filteredPlans.map((plan) =>
-      [
-        plan.id,
-        plan.name,
-        plan.description,
-        plan.price,
-        plan.currency,
-        plan.billingCycle,
-        plan.subscribers,
-        plan.status,
-        plan.createdAt,
-      ]
-        .map(escapeCsv)
-        .join(",")
-    );
-
-    const csv = [headers.map(escapeCsv).join(","), ...rows].join("\n");
-    const blob = new Blob(["\uFEFF" + csv], {
-      type: "text/csv;charset=utf-8;",
-    });
-
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-
-    link.href = url;
-    link.download = "subscription-plans.csv";
-    link.click();
-
-    URL.revokeObjectURL(url);
+  const openPlanModal = (plan: SubscriptionPlan) => {
+    setEditingPlan({ ...plan, features: [...plan.features] });
+    setNewFeature("");
   };
 
-  return (
-    <div className="min-h-screen bg-[#F5F8F7] text-slate-800">
-      <main className="min-h-screen space-y-6 p-4 sm:p-6 lg:ml-64 lg:p-8">
-        {/* Header */}
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <div className="mb-1 text-xs text-slate-400">
-              Administration / Subscriptions
-            </div>
-            <div className="flex items-center gap-2">
-              <div className="rounded-lg bg-[#E8F2EF] p-2 text-[#087B72]">
-                <CreditCard size={20} />
-              </div>
-              <h1 className="text-2xl font-bold tracking-tight text-[#073B3A]">
-                Subscriptions
-              </h1>
-            </div>
+  const addFeatureRow = () => {
+    if (!editingPlan) return;
+    const trimmed = newFeature.trim();
+    if (!trimmed) return;
+    setEditingPlan({
+      ...editingPlan,
+      features: [...editingPlan.features, trimmed],
+    });
+    setNewFeature("");
+  };
 
-            <p className="mt-1 text-sm text-slate-500">
-              Manage subscription plans, pricing, and plan availability.
+  const updateFeatureRow = (index: number, value: string) => {
+    if (!editingPlan) return;
+    const updated = editingPlan.features.map((item, idx) =>
+      idx === index ? value : item
+    );
+    setEditingPlan({ ...editingPlan, features: updated });
+  };
+
+  const removeFeatureRow = (index: number) => {
+    if (!editingPlan) return;
+    setEditingPlan({
+      ...editingPlan,
+      features: editingPlan.features.filter((_, idx) => idx !== index),
+    });
+  };
+
+  const submitPlanEdit = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (!editingPlan) return;
+
+    const cleanedFeatures = editingPlan.features
+      .map((f) => f.trim())
+      .filter(Boolean);
+
+    const monthly = Number.isFinite(editingPlan.monthlyPrice)
+      ? Math.max(0, editingPlan.monthlyPrice)
+      : 0;
+    const yearly = Number.isFinite(editingPlan.yearlyPrice)
+      ? Math.max(0, editingPlan.yearlyPrice)
+      : 0;
+    const rawOff = (editingPlan as SubscriptionPlan & { offPercent?: number })
+      .offPercent;
+    const off =
+      typeof rawOff === "number" && Number.isFinite(rawOff)
+        ? Math.min(100, Math.max(0, rawOff))
+        : 0;
+
+    setPlans((prev) =>
+      prev.map((p) =>
+        p.id === editingPlan.id
+          ? ({
+              ...editingPlan,
+              name: editingPlan.name.trim() || p.name,
+              description: editingPlan.description.trim(),
+              monthlyPrice: monthly,
+              yearlyPrice: yearly,
+              offPercent: off,
+              features: cleanedFeatures,
+            } as SubscriptionPlan)
+          : p
+      )
+    );
+
+    setEditingPlan(null);
+    setNewFeature("");
+  };
+
+  const stats = [
+    {
+      label: "Active Subscriptions",
+      value: activeCount,
+      icon: CheckCircle2,
+      iconStyle: "bg-emerald-100 text-emerald-600",
+    },
+    {
+      label: "Monthly Revenue (USD)",
+      value: `$${monthlyRevenue.toFixed(2)}`,
+      icon: TrendingUp,
+      iconStyle: "bg-indigo-100 text-indigo-600",
+    },
+    {
+      label: "Total Subscribers",
+      value: subscriptions.length,
+      icon: Users,
+      iconStyle: "bg-violet-100 text-violet-600",
+    },
+    {
+      label: "Past Due",
+      value: pastDueCount,
+      icon: AlertCircle,
+      iconStyle: "bg-amber-100 text-amber-600",
+    },
+  ];
+
+  return (
+    <div className="space-y-6 text-slate-900">
+      <div className="relative overflow-hidden rounded-2xl border border-indigo-100 bg-linear-to-r from-indigo-600 via-violet-600 to-purple-600 p-5 text-white shadow-lg sm:p-6">
+        <div className="relative z-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+          <div>
+            <div className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-medium backdrop-blur-sm">
+              <Sparkles size={13} />
+              Billing & Tiers
+            </div>
+            <h1 className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">
+              Subscriptions
+            </h1>
+            <p className="mt-1 text-sm text-indigo-100">
+              Manage subscription plans, pricing, and active subscribers.
+            </p>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setModalOpen(true)}
+            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-indigo-700 shadow-sm transition hover:bg-indigo-50 sm:w-auto"
+          >
+            <Plus size={18} />
+            Create Subscription
+          </button>
+        </div>
+        <div className="pointer-events-none absolute -right-12 -top-12 h-48 w-48 rounded-full bg-white/10 blur-2xl" />
+      </div>
+
+     <SubscriptionFormModal
+  open={modalOpen}
+  plans={plans}
+  initialData={null}
+  onClose={() => setModalOpen(false)}
+  onSubmit={(record, isEdit) => {
+    setPlans((prev) =>
+      isEdit
+        ? prev.map((item) => (item.id === record.id ? record : item))
+        : [record, ...prev]
+    );
+  }}
+/>
+
+      <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+        {stats.map(({ label, value, icon: Icon, iconStyle }) => (
+          <div
+            key={label}
+            className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition hover:border-indigo-200 sm:p-5"
+          >
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                {label}
+              </span>
+              <div className={`rounded-xl p-2 ${iconStyle}`}>
+                <Icon size={18} />
+              </div>
+            </div>
+            <p className="mt-3 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+              {value}
+            </p>
+          </div>
+        ))}
+      </div>
+
+      <div className="flex gap-2 overflow-x-auto rounded-2xl border border-slate-200 bg-white p-1.5 shadow-sm">
+        {(["Overview", "Subscriptions", "Plans"] as Tab[]).map((item) => {
+          const active = tab === item;
+          return (
+            <button
+              key={item}
+              type="button"
+              onClick={() => setTab(item)}
+              className={`whitespace-nowrap rounded-xl px-4 py-2 text-sm font-semibold transition ${
+                active
+                  ? "bg-indigo-600 text-white shadow-sm"
+                  : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+              }`}
+            >
+              {item}
+            </button>
+          );
+        })}
+      </div>
+
+      {tab === "Overview" && (
+        <SubscriptionsOverviewTab
+          subscriptions={subscriptions}
+          plans={plans}
+          statusStyles={statusStyles}
+          onNavigatePlans={() => setTab("Plans")}
+        />
+      )}
+
+      {tab === "Subscriptions" && (
+        <SubscriptionsTableTab
+          subscriptions={subscriptions}
+          plans={plans}
+          statusStyles={statusStyles}
+          onUpdateStatus={updateStatus}
+          onEditSubscription={handleEditSubscription}
+        />
+      )}
+
+      {tab === "Plans" && (
+        <div className="space-y-5">
+          <div className="flex flex-col justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:flex-row sm:items-center">
+            <div>
+              <h2 className="text-base font-semibold text-slate-900">
+                Subscription Plans
+              </h2>
+              <p className="mt-0.5 text-xs text-slate-500">
+                Edit plan pricing, features, popularity, or availability.
+              </p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            {plans.map((plan) => (
+              <div
+                key={plan.id}
+                className={`flex flex-col justify-between rounded-2xl border bg-white p-5 shadow-sm transition sm:p-6 ${
+                  plan.isPopular
+                    ? "border-indigo-300 ring-1 ring-indigo-500/15"
+                    : "border-slate-200"
+                }`}
+              >
+                <div>
+                  <div className="flex items-start justify-between gap-3">
+                    <div>
+                      <span className="font-mono text-xs font-medium text-indigo-600">
+                        {plan.id}
+                      </span>
+                      <h3 className="mt-0.5 text-lg font-bold text-slate-900">
+                        {plan.name}
+                      </h3>
+                      <p className="mt-1 text-sm text-slate-500">
+                        {plan.description}
+                      </p>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      {plan.isPopular && (
+                        <span className="shrink-0 rounded-full bg-indigo-50 px-2.5 py-1 text-xs font-semibold text-indigo-600 ring-1 ring-inset ring-indigo-600/20">
+                          Popular
+                        </span>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => openPlanModal(plan)}
+                        className="inline-flex items-center gap-1 rounded-xl border border-slate-200 px-2.5 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-50"
+                      >
+                        <Edit size={13} /> Edit
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className="my-5 rounded-xl bg-slate-50 p-3.5">
+                    <p className="text-2xl font-bold text-slate-900">
+                      ${plan.monthlyPrice.toFixed(2)}
+                      <span className="text-sm font-normal text-slate-500">
+                        /month
+                      </span>
+                    </p>
+                    <p className="mt-0.5 text-xs text-slate-500">
+                      ${plan.yearlyPrice.toFixed(2)}/year billed annually
+                    </p>
+                  </div>
+
+                  <div className="space-y-2.5 border-t border-slate-100 pt-4">
+                    {plan.features.map((feature, idx) => (
+                      <p
+                        key={idx}
+                        className="flex items-center gap-2 text-sm text-slate-700"
+                      >
+                        <CheckCircle2
+                          size={15}
+                          className="shrink-0 text-indigo-600"
+                        />
+                        {feature}
+                      </p>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="mt-6 flex items-center justify-between border-t border-slate-100 pt-4">
+                  <span
+                    className={`rounded-full px-2.5 py-1 text-xs font-semibold ${
+                      plan.isActive
+                        ? "bg-emerald-50 text-emerald-700"
+                        : "bg-slate-100 text-slate-600"
+                    }`}
+                  >
+                    {plan.isActive ? "Active" : "Disabled"}
+                  </span>
+
+                  <button
+                    type="button"
+                    onClick={() => togglePlan(plan.id)}
+                    className={`rounded-xl px-3.5 py-2 text-xs font-semibold transition ${
+                      plan.isActive
+                        ? "border border-slate-200 text-slate-700 hover:bg-slate-50"
+                        : "bg-linear-to-r from-indigo-600 to-violet-600 text-white shadow-sm hover:from-indigo-700 hover:to-violet-700"
+                    }`}
+                  >
+                    {plan.isActive ? "Disable Plan" : "Enable Plan"}
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+            <div className="flex items-center gap-2.5">
+              <div className="rounded-xl bg-indigo-100 p-2 text-indigo-600">
+                <Globe size={18} />
+              </div>
+              <h3 className="text-base font-semibold text-slate-900">
+                Regional Pricing
+              </h3>
+            </div>
+            <p className="mt-2.5 text-sm text-slate-600">
+              Configure country-specific subscription prices and purchasing
+              power parity adjustments.
+            </p>
+            <p className="mt-2 text-xs font-medium text-amber-600">
+              Regional pricing management is planned for a future release.
             </p>
           </div>
         </div>
+      )}
 
-        {/* Statistics */}
-        <SubscriptionStats {...stats} />
-
-        {/* Toolbar */}
-        <SubscriptionToolbar
-          search={search}
-          setSearch={setSearch}
-          cycleFilter={cycleFilter}
-          setCycleFilter={setCycleFilter}
-          statusFilter={statusFilter}
-          setStatusFilter={setStatusFilter}
-          onAdd={openAddModal}
-          onExport={handleExport}
-        />
-
-        {/* Plans Table */}
-        <SubscriptionsTable
-          plans={paginatedPlans}
-          onEdit={openEditModal}
-          onDelete={handleDelete}
-          onStatusChange={handleStatusChange}
-        />
-
-        {/* Pagination */}
-        <div className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-sm text-slate-500">
-            Showing{" "}
-            {filteredPlans.length === 0
-              ? 0
-              : (page - 1) * PAGE_SIZE + 1}
-            {" - "}
-            {Math.min(page * PAGE_SIZE, filteredPlans.length)} of{" "}
-            {filteredPlans.length} plans
-          </p>
-
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              disabled={page === 1}
-              onClick={() => setPage((current) => current - 1)}
-              className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-600 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
-            >
-              Previous
-            </button>
-
-            <span className="px-2 text-sm text-slate-600">
-              Page {page} of {totalPages}
-            </span>
-
-            <button
-              type="button"
-              disabled={page === totalPages}
-              onClick={() => setPage((current) => current + 1)}
-              className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-600 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
-            >
-              Next
-            </button>
-          </div>
-        </div>
-      </main>
-
-      {/* Add / Edit Modal */}
-      {isModalOpen && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 backdrop-blur-[1px]"
-          onMouseDown={(event) => {
-            if (event.target === event.currentTarget) closeModal();
-          }}
-        >
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="subscription-modal-title"
-            className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-slate-200 bg-white p-6 shadow-xl"
+      {editingPlan && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-sm">
+          <form
+            onSubmit={submitPlanEdit}
+            className="max-h-[90vh] w-full max-w-lg space-y-4 overflow-y-auto rounded-2xl border border-slate-200 bg-white p-6 text-slate-900 shadow-2xl"
           >
-            <div className="mb-6 flex items-center justify-between">
+            <div className="flex items-center justify-between border-b border-slate-100 pb-4">
               <div>
-                <h2
-                  id="subscription-modal-title"
-                  className="text-lg font-bold text-[#073B3A]"
-                >
-                  {editingPlan ? "Edit Plan" : "Add Subscription Plan"}
-                </h2>
-                <p className="mt-1 text-xs text-slate-400">
-                  Configure the plan details and pricing.
-                </p>
+                <h3 className="text-lg font-semibold">Edit Plan</h3>
+                <p className="text-xs text-slate-500">{editingPlan.id}</p>
               </div>
-
               <button
                 type="button"
-                onClick={closeModal}
+                onClick={() => setEditingPlan(null)}
                 aria-label="Close modal"
-                className="rounded-lg p-2 text-slate-500 transition hover:bg-slate-100"
+                className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
               >
-                <X size={20} />
+                <X size={18} />
               </button>
             </div>
 
-            <form onSubmit={handleSubmit} className="space-y-4">
-              <div>
-                <label className="mb-1.5 block text-sm font-medium text-slate-700">
-                  Plan Name
-                </label>
+            <label className="block space-y-1 text-xs font-semibold text-slate-700">
+              <span>Plan Name</span>
+              <input
+                value={editingPlan.name}
+                onChange={(e) =>
+                  setEditingPlan({ ...editingPlan, name: e.target.value })
+                }
+                className="w-full rounded-xl border border-slate-200 bg-slate-50 p-2.5 text-sm font-normal outline-none focus:border-indigo-500 focus:bg-white"
+              />
+            </label>
+
+            <label className="block space-y-1 text-xs font-semibold text-slate-700">
+              <span>Description</span>
+              <input
+                value={editingPlan.description}
+                onChange={(e) =>
+                  setEditingPlan({
+                    ...editingPlan,
+                    description: e.target.value,
+                  })
+                }
+                className="w-full rounded-xl border border-slate-200 bg-slate-50 p-2.5 text-sm font-normal outline-none focus:border-indigo-500 focus:bg-white"
+              />
+            </label>
+
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+              <label className="block space-y-1 text-xs font-semibold text-slate-700">
+                <span>Monthly ({editingPlan.currency})</span>
                 <input
-                  value={form.name}
+                  type="number"
+                  step="0.01"
+                  min="0"
+                  value={editingPlan.monthlyPrice}
                   onChange={(e) =>
-                    setForm({ ...form, name: e.target.value })
-                  }
-                  placeholder="e.g. Student Plus"
-                  className="w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm outline-none focus:border-teal-600"
-                />
-              </div>
-
-              <div>
-                <label className="mb-1.5 block text-sm font-medium text-slate-700">
-                  Description
-                </label>
-                <textarea
-                  value={form.description}
-                  onChange={(e) =>
-                    setForm({ ...form, description: e.target.value })
-                  }
-                  rows={3}
-                  placeholder="Describe the plan..."
-                  className="w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm outline-none focus:border-teal-600"
-                />
-              </div>
-
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="mb-1.5 block text-sm font-medium text-slate-700">
-                    Price
-                  </label>
-                  <input
-                    type="number"
-                    min="0"
-                    step="0.01"
-                    value={form.price}
-                    onChange={(e) =>
-                      setForm({ ...form, price: e.target.value })
-                    }
-                    className="w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm outline-none focus:border-teal-600"
-                  />
-                </div>
-
-                <div>
-                  <label className="mb-1.5 block text-sm font-medium text-slate-700">
-                    Currency
-                  </label>
-                  <input
-                    value={form.currency}
-                    onChange={(e) =>
-                      setForm({ ...form, currency: e.target.value })
-                    }
-                    placeholder="BDT"
-                    maxLength={3}
-                    className="w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm uppercase outline-none focus:border-teal-600"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label className="mb-1.5 block text-sm font-medium text-slate-700">
-                  Billing Cycle
-                </label>
-                <select
-                  value={form.billingCycle}
-                  onChange={(e) =>
-                    setForm({
-                      ...form,
-                      billingCycle: e.target.value as BillingCycle,
+                    setEditingPlan({
+                      ...editingPlan,
+                      monthlyPrice: parseFloat(e.target.value),
                     })
                   }
-                  className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm outline-none focus:border-teal-600"
-                >
-                  <option value="Monthly">Monthly</option>
-                  <option value="Yearly">Yearly</option>
-                  <option value="Lifetime">Lifetime</option>
-                </select>
-              </div>
+                  className="w-full rounded-xl border border-slate-200 bg-slate-50 p-2.5 text-sm font-normal outline-none focus:border-indigo-500 focus:bg-white"
+                />
+              </label>
 
-              {error && (
-                <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-600">
-                  {error}
-                </p>
-              )}
+              <label className="block space-y-1 text-xs font-semibold text-slate-700">
+                <span>Yearly ({editingPlan.currency})</span>
+                <input
+                  type="number"
+                  step="0.01"
+                  min="0"
+                  value={editingPlan.yearlyPrice}
+                  onChange={(e) =>
+                    setEditingPlan({
+                      ...editingPlan,
+                      yearlyPrice: parseFloat(e.target.value),
+                    })
+                  }
+                  className="w-full rounded-xl border border-slate-200 bg-slate-50 p-2.5 text-sm font-normal outline-none focus:border-indigo-500 focus:bg-white"
+                />
+              </label>
 
-              <div className="flex flex-col-reverse gap-2 border-t border-slate-100 pt-4 sm:flex-row sm:justify-end">
+              <label className="block space-y-1 text-xs font-semibold text-slate-700">
+                <span>Off (%)</span>
+                <input
+                  type="number"
+                  step="1"
+                  min="0"
+                  max="100"
+                  value={
+                    (editingPlan as SubscriptionPlan & { offPercent?: number })
+                      .offPercent ?? 0
+                  }
+                  onChange={(e) =>
+                    setEditingPlan({
+                      ...editingPlan,
+                      offPercent: parseFloat(e.target.value),
+                    } as SubscriptionPlan)
+                  }
+                  className="w-full rounded-xl border border-slate-200 bg-slate-50 p-2.5 text-sm font-normal outline-none focus:border-indigo-500 focus:bg-white"
+                />
+              </label>
+            </div>
+
+            <div className="space-y-2.5">
+              <span className="block text-xs font-semibold text-slate-700">
+                Features (one by one)
+              </span>
+
+              <div className="flex gap-2">
+                <input
+                  value={newFeature}
+                  onChange={(e) => setNewFeature(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter") {
+                      e.preventDefault();
+                      addFeatureRow();
+                    }
+                  }}
+                  placeholder="Add a feature..."
+                  className="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm outline-none focus:border-indigo-500 focus:bg-white"
+                />
                 <button
                   type="button"
-                  onClick={closeModal}
-                  className="rounded-lg border border-slate-200 px-4 py-2.5 text-sm font-medium text-slate-600 hover:bg-slate-50"
+                  onClick={addFeatureRow}
+                  className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-indigo-600 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-indigo-700"
                 >
-                  Cancel
-                </button>
-
-                <button
-                  type="submit"
-                  className="rounded-lg bg-[#073B3A] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#0B514E]"
-                >
-                  {editingPlan ? "Save Changes" : "Create Plan"}
+                  <Plus size={15} /> Add
                 </button>
               </div>
-            </form>
-          </div>
+
+              <div className="space-y-2">
+                {editingPlan.features.map((feat, idx) => (
+                  <div key={idx} className="flex items-center gap-2">
+                    <input
+                      value={feat}
+                      onChange={(e) => updateFeatureRow(idx, e.target.value)}
+                      className="flex-1 rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-indigo-500"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => removeFeatureRow(idx)}
+                      aria-label="Remove feature"
+                      className="rounded-xl border border-slate-200 p-2 text-slate-400 transition hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600"
+                    >
+                      <Trash2 size={15} />
+                    </button>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="flex flex-wrap gap-5 pt-1 text-xs font-medium text-slate-700">
+              <label className="inline-flex items-center gap-2">
+                <input
+                  type="checkbox"
+                  checked={editingPlan.isPopular}
+                  onChange={(e) =>
+                    setEditingPlan({
+                      ...editingPlan,
+                      isPopular: e.target.checked,
+                    })
+                  }
+                  className="h-4 w-4 rounded border-slate-300 text-indigo-600"
+                />
+                Mark as Popular
+              </label>
+
+              <label className="inline-flex items-center gap-2">
+                <input
+                  type="checkbox"
+                  checked={editingPlan.isActive}
+                  onChange={(e) =>
+                    setEditingPlan({
+                      ...editingPlan,
+                      isActive: e.target.checked,
+                    })
+                  }
+                  className="h-4 w-4 rounded border-slate-300 text-indigo-600"
+                />
+                Plan Active
+              </label>
+            </div>
+
+            <div className="flex justify-end gap-2.5 border-t border-slate-100 pt-4">
+              <button
+                type="button"
+                onClick={() => setEditingPlan(null)}
+                className="rounded-xl border border-slate-200 px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                className="rounded-xl bg-linear-to-r from-indigo-600 to-violet-600 px-4 py-2 text-xs font-semibold text-white shadow-sm hover:from-indigo-700 hover:to-violet-700"
+              >
+                Save Plan
+              </button>
+            </div>
+          </form>
         </div>
       )}
     </div>

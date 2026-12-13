@@ -1,16 +1,43 @@
+export type SubscriptionStatus =
+  | "Active"
+  | "Trial"
+  | "Past Due"
+  | "Cancelled"
+  | "Expired"
+  | "Suspended";
 
-export type BillingCycle = "Monthly" | "Yearly" | "Lifetime";
+export type BillingInterval = "Monthly" | "Yearly" | "Lifetime";
 
-export type SubscriptionStatus = "Active" | "Inactive" | "Archived";
+export type SubscriptionUserRole =
+  | "Student"
+  | "Teacher"
+  | "Institution"
+  | "Self-Learner";
 
 export interface SubscriptionPlan {
   id: string;
   name: string;
   description: string;
-  price: number;
+  monthlyPrice: number;
+  yearlyPrice: number;
   currency: string;
-  billingCycle: BillingCycle;
-  subscribers: number;
+  features: string[];
+  isActive: boolean;
+  isPopular: boolean
+
+}
+
+export interface UserSubscription {
+  id: string;
+  userName: string;
+  userEmail: string;
+  userRole: SubscriptionUserRole;
+  planName: string;
+  amount: number;
+  currency: string;
+  interval: BillingInterval;
   status: SubscriptionStatus;
-  createdAt: string;
+  startDate: string;
+  nextBillingDate: string;
+  country: string;
 }

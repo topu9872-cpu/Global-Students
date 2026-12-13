@@ -41,24 +41,20 @@ export function Sidebar() {
       name: "Opportunities",
       icon: BriefcaseBusiness,
       href: "/admin/opportunities",
-    },{
-  name: "Announcements",
-  icon: Megaphone,
-  href: "/admin/announcements",
-},
+    },
+    {
+      name: "Announcements",
+      icon: Megaphone,
+      href: "/admin/announcements",
+    },
     ...(user.role === "admin"
       ? [
-         
           {
             name: "Subscriptions",
             icon: Wallet,
             href: "/admin/subscriptions",
           },
-          // {
-          //   name: "Subscriptions",
-          //   icon: Wallet,
-          //   href: "/admin/subscriptions",
-          // },
+
           {
             name: "System Monitoring",
             icon: Activity,
