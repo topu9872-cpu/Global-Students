@@ -43,6 +43,11 @@ export function Sidebar() {
       href: "/admin/opportunities",
     },
     {
+  name: "Library Management",
+  icon: BookOpen,
+  href: "/admin/library",
+},
+    {
       name: "Announcements",
       icon: Megaphone,
       href: "/admin/announcements",

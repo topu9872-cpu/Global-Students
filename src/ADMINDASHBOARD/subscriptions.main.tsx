@@ -29,10 +29,8 @@ const statusStyles: Record<SubscriptionStatus, string> = {
   Active:
     "bg-emerald-50 text-emerald-700 ring-1 ring-inset ring-emerald-600/20",
   Trial: "bg-indigo-50 text-indigo-700 ring-1 ring-inset ring-indigo-600/20",
-  "Past Due":
-    "bg-amber-50 text-amber-700 ring-1 ring-inset ring-amber-600/20",
-  Cancelled:
-    "bg-slate-100 text-slate-700 ring-1 ring-inset ring-slate-500/20",
+  "Past Due": "bg-amber-50 text-amber-700 ring-1 ring-inset ring-amber-600/20",
+  Cancelled: "bg-slate-100 text-slate-700 ring-1 ring-inset ring-slate-500/20",
   Expired: "bg-rose-50 text-rose-700 ring-1 ring-inset ring-rose-600/20",
   Suspended:
     "bg-orange-50 text-orange-700 ring-1 ring-inset ring-orange-600/20",
@@ -200,12 +198,10 @@ export default function SubscriptionsMain() {
   const [newFeature, setNewFeature] = useState("");
   const [modalOpen, setModalOpen] = useState(false);
 
-  const activeCount = subscriptions.filter(
-    (s) => s.status === "Active"
-  ).length;
+  const activeCount = subscriptions.filter((s) => s.status === "Active").length;
 
   const pastDueCount = subscriptions.filter(
-    (s) => s.status === "Past Due"
+    (s) => s.status === "Past Due",
   ).length;
 
   const monthlyRevenue = subscriptions
@@ -219,21 +215,21 @@ export default function SubscriptionsMain() {
 
   const updateStatus = (id: string, status: SubscriptionStatus) => {
     setSubscriptions((prev) =>
-      prev.map((sub) => (sub.id === id ? { ...sub, status } : sub))
+      prev.map((sub) => (sub.id === id ? { ...sub, status } : sub)),
     );
   };
 
   const handleEditSubscription = (updated: UserSubscription) => {
     setSubscriptions((prev) =>
-      prev.map((sub) => (sub.id === updated.id ? updated : sub))
+      prev.map((sub) => (sub.id === updated.id ? updated : sub)),
     );
   };
 
   const togglePlan = (id: string) => {
     setPlans((prev) =>
       prev.map((plan) =>
-        plan.id === id ? { ...plan, isActive: !plan.isActive } : plan
-      )
+        plan.id === id ? { ...plan, isActive: !plan.isActive } : plan,
+      ),
     );
   };
 
@@ -256,7 +252,7 @@ export default function SubscriptionsMain() {
   const updateFeatureRow = (index: number, value: string) => {
     if (!editingPlan) return;
     const updated = editingPlan.features.map((item, idx) =>
-      idx === index ? value : item
+      idx === index ? value : item,
     );
     setEditingPlan({ ...editingPlan, features: updated });
   };
@@ -302,8 +298,8 @@ export default function SubscriptionsMain() {
               offPercent: off,
               features: cleanedFeatures,
             } as SubscriptionPlan)
-          : p
-      )
+          : p,
+      ),
     );
 
     setEditingPlan(null);
@@ -366,19 +362,19 @@ export default function SubscriptionsMain() {
         <div className="pointer-events-none absolute -right-12 -top-12 h-48 w-48 rounded-full bg-white/10 blur-2xl" />
       </div>
 
-     <SubscriptionFormModal
-  open={modalOpen}
-  plans={plans}
-  initialData={null}
-  onClose={() => setModalOpen(false)}
-  onSubmit={(record, isEdit) => {
-    setPlans((prev) =>
-      isEdit
-        ? prev.map((item) => (item.id === record.id ? record : item))
-        : [record, ...prev]
-    );
-  }}
-/>
+      <SubscriptionFormModal
+        open={modalOpen}
+        plans={plans}
+        initialData={null}
+        onClose={() => setModalOpen(false)}
+        onSubmit={(record, isEdit) => {
+          setPlans((prev) =>
+            isEdit
+              ? prev.map((item) => (item.id === record.id ? record : item))
+              : [record, ...prev],
+          );
+        }}
+      />
 
       <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
         {stats.map(({ label, value, icon: Icon, iconStyle }) => (

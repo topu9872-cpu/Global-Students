@@ -1,3 +1,5 @@
+"use client";
+
 import {
   ChevronLeft,
   ChevronRight,
@@ -7,7 +9,15 @@ import {
   UserCheck,
   UserX,
 } from "lucide-react";
-import { User, UserStatus } from "./types/Users";
+import { User, UserRole, UserStatus } from "./types/Users";
+
+const ROLE_OPTIONS: UserRole[] = [
+  "Student",
+  "Teacher",
+  "Institution",
+  "Self-Learning",
+  "Moderator",
+];
 
 interface UsersTableProps {
   users: User[];
@@ -15,6 +25,7 @@ interface UsersTableProps {
   pageSize: number;
   onPageChange: (page: number) => void;
   onStatusChange: (id: string, status: UserStatus) => void;
+  onRoleChange: (id: string, role: UserRole) => void;
   handleDeleteClick: (user: User) => void;
   onViewDetails: (user: User) => void;
 }
@@ -31,6 +42,7 @@ export default function UsersTable({
   pageSize,
   onPageChange,
   onStatusChange,
+  onRoleChange,
   handleDeleteClick,
   onViewDetails,
 }: UsersTableProps) {
@@ -74,8 +86,26 @@ export default function UsersTable({
                   </div>
                 </td>
 
-                {/* Role */}
-                <td className="px-5 py-4 text-slate-600">{user.role}</td>
+                {/* Role Dropdown */}
+                <td className="px-5 py-4">
+                  <select
+                    aria-label={`Change role for ${user.name}`}
+                    value={user.role}
+                    onChange={(e) =>
+                      onRoleChange(user.id as string, e.target.value as UserRole)
+                    }
+                    className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 transition hover:border-slate-300 focus:border-[#087B72] focus:outline-none focus:ring-2 focus:ring-[#087B72]/15"
+                  >
+                    {!ROLE_OPTIONS.includes(user.role) && (
+                      <option value={user.role}>{user.role}</option>
+                    )}
+                    {ROLE_OPTIONS.map((roleOption) => (
+                      <option key={roleOption} value={roleOption}>
+                        {roleOption}
+                      </option>
+                    ))}
+                  </select>
+                </td>
 
                 {/* Country */}
                 <td className="px-5 py-4 text-slate-500">{user.country}</td>
@@ -98,6 +128,7 @@ export default function UsersTable({
                     {/* Activate */}
                     {user.status !== "Active" && (
                       <button
+                        type="button"
                         title="Activate user"
                         aria-label={`Activate ${user.name}`}
                         onClick={() =>
@@ -112,6 +143,7 @@ export default function UsersTable({
                     {/* Suspend */}
                     {user.status !== "Suspended" && (
                       <button
+                        type="button"
                         title="Suspend user"
                         aria-label={`Suspend ${user.name}`}
                         onClick={() =>
@@ -122,8 +154,10 @@ export default function UsersTable({
                         <ShieldCheck size={16} />
                       </button>
                     )}
+
                     {/* View Details */}
                     <button
+                      type="button"
                       title="View user details"
                       aria-label={`View details of ${user.name}`}
                       onClick={() => onViewDetails(user)}
@@ -131,7 +165,10 @@ export default function UsersTable({
                     >
                       <Eye size={16} />
                     </button>
+
+                    {/* Delete */}
                     <button
+                      type="button"
                       title="Delete user"
                       aria-label={`Delete ${user.name}`}
                       onClick={() => handleDeleteClick(user)}
@@ -175,6 +212,7 @@ export default function UsersTable({
 
         <div className="flex items-center gap-2">
           <button
+            type="button"
             disabled={page <= 1}
             onClick={() => onPageChange(page - 1)}
             className="rounded-lg border border-slate-200 p-2 text-slate-500 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-30"
@@ -187,6 +225,7 @@ export default function UsersTable({
           </span>
 
           <button
+            type="button"
             disabled={page >= totalPages}
             onClick={() => onPageChange(page + 1)}
             className="rounded-lg border border-slate-200 p-2 text-slate-500 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-30"

@@ -5,7 +5,9 @@ export type UserRole =
   | "Teacher"
   | "Mentor"
   | "Institution Admin"
-  | "Platform Admin";
+  | "Platform Admin"|"Institution"
+  |"Self-Learning"|
+  "Moderator"
 
 export type UserStatus =
   | "Active"
