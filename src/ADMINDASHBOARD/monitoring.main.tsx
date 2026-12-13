@@ -127,7 +127,7 @@ export default function MonitoringPage() {
   };
 
   return (
-    <main className="min-h-screen space-y-6 bg-[#F5F8F7] p-4 text-slate-800 sm:p-6 lg:ml-64 lg:p-8">
+    <main className="min-h-screen space-y-6 bg-[#F5F8F7] text-slate-800 ">
       <header className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <p className="mb-1 text-xs text-slate-400">

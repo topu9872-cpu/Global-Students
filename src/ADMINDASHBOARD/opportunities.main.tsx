@@ -3,14 +3,10 @@
 import { useEffect, useMemo, useState } from "react";
 import { BriefcaseBusiness, X } from "lucide-react";
 
-import type {
-  Opportunity,
-  OpportunityStatus,
-  OpportunityType,
-} from "./types/opportunities";
 import OpportunityToolbar from "./opportunity.toolbar";
 import OpportunitiesTable from "./opportunities.table";
 import OpportunityStats from "./opportunity.stats";
+import { Opportunity, OpportunityStatus, OpportunityType } from "./types/Opportunities";
 
 const initialOpportunities: Opportunity[] = [
   {
@@ -303,7 +299,7 @@ export default function OpportunitiesPage() {
 
   return (
     <div className="min-h-screen bg-[#F5F8F7] text-slate-800">
-      <main className="min-h-screen space-y-6 p-4 sm:p-6 lg:ml-64 lg:p-8">
+      <main className="min-h-screen space-y-6 ">
         {/* Page Header */}
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>

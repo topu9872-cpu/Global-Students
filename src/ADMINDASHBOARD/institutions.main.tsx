@@ -291,7 +291,7 @@ export default function InstitutionsPage() {
 
   return (
     <div className="min-h-screen bg-[#F5F8F7] text-slate-800">
-      <main className="min-h-screen space-y-6 p-4 sm:p-6 lg:ml-64 lg:p-8">
+      <main className="min-h-screen space-y-6">
         <div>
           <div className="flex items-center gap-2">
             <Building2 size={22} className="text-[#073B3A]" />

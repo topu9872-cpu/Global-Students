@@ -230,7 +230,7 @@ export default function UsersPage() {
 
   return (
     <div className="min-h-screen bg-[#F5F8F7] text-slate-800">
-      <main className="space-y-6 p-4 sm:p-7 lg:ml-64">
+      <main className="space-y-6 ">
         {/* Page Header */}
         <section className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
           <div>

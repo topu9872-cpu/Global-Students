@@ -16,6 +16,7 @@ import {
   Menu,
   X,
   Megaphone,
+  Headset,
 } from "lucide-react";
 
 export function Sidebar() {
@@ -51,7 +52,11 @@ export function Sidebar() {
       name: "Announcements",
       icon: Megaphone,
       href: "/admin/announcements",
-    },
+    },{
+  name: "Support & Feedback",
+  icon: Headset,
+  href: "/admin/support",
+},
     ...(user.role === "admin"
       ? [
           {

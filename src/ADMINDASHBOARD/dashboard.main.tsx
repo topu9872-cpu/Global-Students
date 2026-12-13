@@ -160,8 +160,8 @@ export default function AdminDashboard() {
 
   return (
     <div className="min-h-screen bg-[#F5F8F7] text-slate-800">
-      <div className="flex min-h-screen flex-col lg:ml-64">
-        <main className="mx-auto w-full max-w-375 flex-1 space-y-6 p-4 sm:p-7">
+      <div className="flex min-h-screen flex-col">
+        <main className="mx-auto w-full  flex-1 space-y-6 ">
           {activePage !== "Overview" ? (
             <section className="rounded-xl border border-slate-200 bg-white p-8 text-center">
               <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-xl bg-[#E8F2EF] text-[#087B72]">
