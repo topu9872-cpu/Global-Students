@@ -15,6 +15,7 @@ import {
   Settings,
   Menu,
   X,
+  Megaphone,
 } from "lucide-react";
 
 export function Sidebar() {
@@ -40,14 +41,24 @@ export function Sidebar() {
       name: "Opportunities",
       icon: BriefcaseBusiness,
       href: "/admin/opportunities",
-    },
+    },{
+  name: "Announcements",
+  icon: Megaphone,
+  href: "/admin/announcements",
+},
     ...(user.role === "admin"
       ? [
+         
           {
             name: "Subscriptions",
             icon: Wallet,
             href: "/admin/subscriptions",
           },
+          // {
+          //   name: "Subscriptions",
+          //   icon: Wallet,
+          //   href: "/admin/subscriptions",
+          // },
           {
             name: "System Monitoring",
             icon: Activity,
