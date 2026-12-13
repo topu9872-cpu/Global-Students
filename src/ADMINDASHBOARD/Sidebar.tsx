@@ -44,6 +44,11 @@ export function Sidebar() {
       icon: Sparkles,
       href: "/admin/ai",
     },
+    {
+      name: "Ad Management",
+      icon: Megaphone,
+      href: "/admin/ads",
+    },
     { name: "Learning Resources", icon: BookOpen, href: "/admin/resources" },
     {
       name: "Opportunities",
