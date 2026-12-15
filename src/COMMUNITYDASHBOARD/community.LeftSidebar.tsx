@@ -21,7 +21,7 @@ export function LeftSidebar({ activeNav, onSelectNav }: LeftSidebarProps) {
   const communityLinks = [
     { name: "Feed", href: "/community", icon: FileText },
 
-    { name: "Study Groups", href: "/community/groups", icon: Users },
+    { name: "Study Groups", href: "/community/stady-groups", icon: Users },
     {
       name: "Messages",
       href: "/community/messages",
