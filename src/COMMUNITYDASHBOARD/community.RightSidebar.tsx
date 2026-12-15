@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { Author } from './Types/community';
+import Link from 'next/link';
 
 interface RightSidebarProps {
   people: Author[];
@@ -14,7 +15,7 @@ const POPULAR_TOPICS = [
   'Programming',
   'Mathematics',
   'Scholarships',
-  'Web Development',
+  'Education',
   'IELTS',
 ];
 
@@ -66,9 +67,9 @@ export function RightSidebar({
             </div>
           ))}
         </div>
-        <button className="mt-3 text-xs font-semibold text-[#17464C] hover:underline">
+        <Link href={'/community/people'} className="mt-3 text-xs font-semibold text-[#17464C] hover:underline">
           See All
-        </button>
+        </Link>
       </section>
 
       <hr className="border-slate-200/80" />

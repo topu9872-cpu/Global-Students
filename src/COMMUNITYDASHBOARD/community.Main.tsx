@@ -1,6 +1,6 @@
-'use client';
+"use client";
 
-import React, { useState } from 'react';
+import React, { useState } from "react";
 
 import {
   Author,
@@ -8,103 +8,109 @@ import {
   FeedTab,
   QuestionPost,
   StudyGroupPost,
-} from './Types/community';
-import { LeftSidebar } from './community.LeftSidebar';
-import { DiscussionCard, QuestionCard, StudyGroupCard } from './community.FeedCards';
-import { RightSidebar } from './community.RightSidebar';
+} from "./Types/community";
+import { LeftSidebar } from "./community.LeftSidebar";
+import {
+  DiscussionCard,
+  QuestionCard,
+  StudyGroupCard,
+} from "./community.FeedCards";
+import { RightSidebar } from "./community.RightSidebar";
+import CreatePostModal from "./community.create-post";
+import AskQuestionModal from "./community.ask-question";
 
 const INITIAL_PEOPLE: Author[] = [
   {
-    id: 'u1',
-    name: 'Sarah Chen',
-    subtitle: 'Computer Science, Year 3',
-    avatar: 'https://i.pravatar.cc/150?u=sarah1',
+    id: "u1",
+    name: "Sarah Chen",
+    subtitle: "Computer Science, Year 3",
+    avatar: "https://i.pravatar.cc/150?u=sarah1",
     isFollowing: false,
   },
   {
-    id: 'u2',
-    name: 'Bana Luuna',
-    subtitle: 'Computer Science, Year 3',
-    avatar: 'https://i.pravatar.cc/150?u=bana',
+    id: "u2",
+    name: "Bana Luuna",
+    subtitle: "Computer Science, Year 3",
+    avatar: "https://i.pravatar.cc/150?u=bana",
     isFollowing: false,
   },
   {
-    id: 'u3',
-    name: 'Marcus Vance',
-    subtitle: 'Data Science, Year 2',
-    avatar: 'https://i.pravatar.cc/150?u=marcus',
+    id: "u3",
+    name: "Marcus Vance",
+    subtitle: "Data Science, Year 2",
+    avatar: "https://i.pravatar.cc/150?u=marcus",
     isFollowing: false,
   },
 ];
 
 const INITIAL_DISCUSSIONS: DiscussionPost[] = [
   {
-    id: 'd1',
-    type: 'discussion',
+    id: "d1",
+    type: "discussion",
     author: INITIAL_PEOPLE[0],
-    timeAgo: '3h ago',
-    title: 'How do you stay consistent while learning programming?',
+    timeAgo: "3h ago",
+    title: "How do you stay consistent while learning programming?",
     excerpt:
-      'Building small daily projects and tracking progress in public helped me avoid burnout during semester exams...',
-    tags: ['Programming', 'Study Tips'],
+      "Building small daily projects and tracking progress in public helped me avoid burnout during semester exams...",
+    tags: ["Programming", "Study Tips"],
     likes: 8,
     comments: 24,
   },
   {
-    id: 'd2',
-    type: 'discussion',
+    id: "d2",
+    type: "discussion",
     author: INITIAL_PEOPLE[0],
-    timeAgo: '3h ago',
-    title: 'Best resources for mastering relational vs. document schemas?',
+    timeAgo: "3h ago",
+    title: "Best resources for mastering relational vs. document schemas?",
     excerpt:
-      'Looking for practical exercises that bridge the gap between theoretical normalization and real-world indexing...',
-    tags: ['Databases', 'SQL', 'NoSQL'],
+      "Looking for practical exercises that bridge the gap between theoretical normalization and real-world indexing...",
+    tags: ["Databases", "SQL", "NoSQL"],
     likes: 15,
     comments: 11,
   },
 ];
 
 const INITIAL_QUESTION: QuestionPost = {
-  id: 'q1',
-  type: 'question',
+  id: "q1",
+  type: "question",
   isAnswered: true,
-  title: 'What is the difference between SQL and NoSQL databases?',
+  title: "What is the difference between SQL and NoSQL databases?",
   excerpt:
-    'SQL databases use structured schemas and tables with ACID compliance, whereas NoSQL databases store flexible JSON-like documents or key-value pairs...',
-  tags: ['Databases', 'SQL', 'NoSQL'],
+    "SQL databases use structured schemas and tables with ACID compliance, whereas NoSQL databases store flexible JSON-like documents or key-value pairs...",
+  tags: ["Databases", "SQL", "NoSQL"],
   upvotes: 32,
 };
 
 const INITIAL_GROUP: StudyGroupPost = {
-  id: 'g1',
-  type: 'group',
-  title: 'Full-Stack Development Learners',
+  id: "g1",
+  type: "group",
+  title: "Full-Stack Development Learners",
   description:
-    'Weekly code reviews, Next.js & TypeScript pair programming, and system design prep.',
-  visibility: 'Public',
-  membersCount: '1.5k',
-  coverLabel: 'Editorial',
+    "Weekly code reviews, Next.js & TypeScript pair programming, and system design prep.",
+  visibility: "Public",
+  membersCount: "1.5k",
+  coverLabel: "Editorial",
 };
 
-const TABS: FeedTab[] = ['For You', 'Following', 'Recent', 'Popular'];
+const TABS: FeedTab[] = ["For You", "Following", "Recent", "Popular"];
 
 export default function CommunityPage() {
-  const [activeNav, setActiveNav] = useState('Feed');
-  const [activeTab, setActiveTab] = useState<FeedTab>('For You');
-  const [composerText, setComposerText] = useState('');
+  const [activeNav, setActiveNav] = useState("Feed");
+  const [activeTab, setActiveTab] = useState<FeedTab>("For You");
+  const [composerText, setComposerText] = useState("");
   const [selectedTopic, setSelectedTopic] = useState<string | null>(null);
-
+  const [isPostOpen, setIsPostOpen] = useState(false);
   const [people, setPeople] = useState<Author[]>(INITIAL_PEOPLE);
   const [discussions, setDiscussions] =
     useState<DiscussionPost[]>(INITIAL_DISCUSSIONS);
   const [question, setQuestion] = useState<QuestionPost>(INITIAL_QUESTION);
   const [group, setGroup] = useState<StudyGroupPost>(INITIAL_GROUP);
-
+const [isQuestionOpen, setIsQuestionOpen] = useState(false);
   const handleToggleFollow = (authorId: string) => {
     setPeople((prev) =>
       prev.map((p) =>
-        p.id === authorId ? { ...p, isFollowing: !p.isFollowing } : p
-      )
+        p.id === authorId ? { ...p, isFollowing: !p.isFollowing } : p,
+      ),
     );
     setDiscussions((prev) =>
       prev.map((d) =>
@@ -113,8 +119,8 @@ export default function CommunityPage() {
               ...d,
               author: { ...d.author, isFollowing: !d.author.isFollowing },
             }
-          : d
-      )
+          : d,
+      ),
     );
   };
 
@@ -124,29 +130,29 @@ export default function CommunityPage() {
 
     const newPost: DiscussionPost = {
       id: `d-${Date.now()}`,
-      type: 'discussion',
+      type: "discussion",
       author: {
-        id: 'me',
-        name: 'Alex Rivera',
-        subtitle: 'Computer Science, Year 3',
-        avatar: 'https://i.pravatar.cc/150?u=alex',
+        id: "me",
+        name: "Alex Rivera",
+        subtitle: "Computer Science, Year 3",
+        avatar: "https://i.pravatar.cc/150?u=alex",
         isFollowing: false,
       },
-      timeAgo: 'Just now',
+      timeAgo: "Just now",
       title: trimmed,
-      excerpt: 'Shared directly from the community post composer.',
-      tags: selectedTopic ? [selectedTopic] : ['General'],
+      excerpt: "Shared directly from the community post composer.",
+      tags: selectedTopic ? [selectedTopic] : ["General"],
       likes: 0,
       comments: 0,
     };
 
     setDiscussions([newPost, ...discussions]);
-    setComposerText('');
+    setComposerText("");
   };
 
   const filteredDiscussions = selectedTopic
     ? discussions.filter((d) =>
-        d.tags.some((t) => t.toLowerCase() === selectedTopic.toLowerCase())
+        d.tags.some((t) => t.toLowerCase() === selectedTopic.toLowerCase()),
       )
     : discussions;
 
@@ -176,13 +182,13 @@ export default function CommunityPage() {
             </span>
             <div className="flex items-center gap-2">
               <button
-                onClick={handleCreatePost}
+                onClick={() => setIsPostOpen(true)}
                 className="px-3.5 py-1.5 rounded-lg text-xs font-medium bg-[#17464C] text-white hover:bg-[#11353A] transition-colors"
               >
                 Create Post
               </button>
-              <button
-                onClick={handleCreatePost}
+
+             <button onClick={() => setIsQuestionOpen(true)}
                 className="px-3.5 py-1.5 rounded-lg text-xs font-medium bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition-colors"
               >
                 Ask Question
@@ -200,13 +206,18 @@ export default function CommunityPage() {
               <span className="absolute bottom-0 right-0 w-2.5 h-2.5 bg-emerald-500 border-2 border-white rounded-full" />
             </div>
             <input
-              type="text"
-              value={composerText}
-              onChange={(e) => setComposerText(e.target.value)}
-              onKeyDown={(e) => e.key === 'Enter' && handleCreatePost()}
+              onClick={() => setIsPostOpen(true)}
               placeholder="Share something with the community..."
-              className="w-full text-sm text-slate-800 placeholder:text-slate-400 bg-transparent focus:outline-none"
+              className="w-full bg-transparent text-sm cursor-default text-slate-800 placeholder:text-slate-400 focus:outline-none"
             />
+
+          <AskQuestionModal
+  open={isQuestionOpen}
+  onClose={() => setIsQuestionOpen(false)}
+  onSubmit={(question) => {
+    console.log(question);
+  }}
+/>
           </div>
         </section>
 
@@ -220,8 +231,8 @@ export default function CommunityPage() {
                 onClick={() => setActiveTab(tab)}
                 className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
                   isActive
-                    ? 'bg-[#17464C] text-white'
-                    : 'text-slate-600 hover:bg-slate-200/60'
+                    ? "bg-[#17464C] text-white"
+                    : "text-slate-600 hover:bg-slate-200/60"
                 }`}
               >
                 {tab}
@@ -258,8 +269,8 @@ export default function CommunityPage() {
                               ? item.likes - 1
                               : item.likes + 1,
                           }
-                        : item
-                    )
+                        : item,
+                    ),
                   )
                 }
                 onToggleSave={(id) =>
@@ -267,8 +278,8 @@ export default function CommunityPage() {
                     prev.map((item) =>
                       item.id === id
                         ? { ...item, isSaved: !item.isSaved }
-                        : item
-                    )
+                        : item,
+                    ),
                   )
                 }
               />
@@ -302,6 +313,11 @@ export default function CommunityPage() {
             />
           </div>
         </div>
+        <CreatePostModal
+          open={isPostOpen}
+          onClose={() => setIsPostOpen(false)}
+          onPost={(post) => {}}
+        />
       </main>
 
       {/* Right Discovery Sidebar */}
