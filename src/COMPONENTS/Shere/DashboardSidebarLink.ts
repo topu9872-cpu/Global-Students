@@ -20,7 +20,7 @@ import {
 
 // Replace this with your authenticated user role
 const user = {
-    role:"teacher",
+    role:"student",
 };
 
 const accentColor = "bg-(--accent-soft) text-(--accent-color)";
@@ -68,16 +68,7 @@ export const stats: StatMetric[] =
                 href: "/certificates",
                 accentColor,
             },
-            {
-                id: "community",
-                label: "Community",
-                value: "2.4K",
-                trend: "↑ +8%",
-                trendPositive: true,
-                icon: Users,
-                href: "/community",
-                accentColor,
-            },
+            
             {
                 id: "library",
                 label: "Library",

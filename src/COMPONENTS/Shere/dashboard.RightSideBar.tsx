@@ -1,12 +1,7 @@
-
 "use client";
 
 import { useEffect, useState, type FocusEvent } from "react";
-import {
-  ArrowRight,
-  ChevronRight,
-  GraduationCap,
-} from "lucide-react";
+import { ArrowRight, ChevronRight, Clock, GraduationCap } from "lucide-react";
 import Link from "next/link";
 import { stats } from "./DashboardSidebarLink";
 
@@ -52,9 +47,7 @@ const StatsColumn = () => {
     return () => window.clearInterval(intervalId);
   }, [isAdvertisementPaused]);
 
-  const resumeAdvertisementRotation = (
-    event: FocusEvent<HTMLElement>,
-  ) => {
+  const resumeAdvertisementRotation = (event: FocusEvent<HTMLElement>) => {
     const nextTarget = event.relatedTarget;
 
     if (
@@ -66,9 +59,44 @@ const StatsColumn = () => {
   };
 
   const advertisement = advertisements[activeAdvertisement];
+  const scrollBars = [15, 25, 40, 55, 72, 88, 100];
 
   return (
     <aside className="flex w-full min-w-0 flex-col gap-3 lg:sticky lg:top-4 lg:max-h-[calc(100vh-2rem)] lg:overflow-y-auto lg:overscroll-contain lg:pr-1">
+      {/* Scrolling Time */}
+
+      <div className="flex min-w-0 flex-col justify-between rounded-2xl border border-(--border-color) bg-(--card-bg) p-3 sm:p-4 shadow-2xs">
+        <div className="flex items-center gap-2">
+          <Clock size={16} className="shrink-0 text-(--accent-color)" />
+          <h3 className="text-sm font-bold text-(--text-primary)">
+            Today's Scrolling Time
+          </h3>
+        </div>
+
+        <div className="mt-4 flex min-w-0 items-end justify-between gap-3">
+          <div className="min-w-0">
+            <p className="text-2xl font-extrabold tracking-tight text-(--text-primary)">
+              1h 24m
+            </p>
+            <p className="mt-1 text-xs font-semibold text-(--accent-color)">
+              ↑ +18 min
+            </p>
+            <p className="text-[11px] text-(--text-secondary)">
+              than yesterday
+            </p>
+          </div>
+
+          <div className="flex h-14 min-w-0 flex-1 items-end justify-end gap-1 overflow-hidden sm:h-16">
+            {scrollBars.map((height, i) => (
+              <div
+                key={i}
+                style={{ height: `${height}%` }}
+                className="min-w-1 max-w-2 flex-1 rounded-t-sm bg-(--accent-color)/80"
+              />
+            ))}
+          </div>
+        </div>
+      </div>
 
       {/* Dashboard Statistics */}
       <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-1">

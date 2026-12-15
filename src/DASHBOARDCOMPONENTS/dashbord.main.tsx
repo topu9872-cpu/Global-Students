@@ -87,7 +87,7 @@ const DashboardMain = () => {
   const handleSendMessage = (text: string) => {
     const userMsg: ChatMessage = {
       id: Date.now().toString(),
-      role: "user",
+      role: "student",
       content: text,
       timestamp: "Just now",
     };
