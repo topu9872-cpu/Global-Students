@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useRef, useState } from "react";
@@ -14,6 +13,7 @@ import {
   Smile,
   Type,
   Check,
+  Palette,
 } from "lucide-react";
 
 type Audience = "Public" | "Followers" | "Only me";
@@ -22,6 +22,7 @@ type PostBackground = {
   id: string;
   label: string;
   className: string;
+  swatchClass: string;
 };
 
 type CreatePostModalProps = {
@@ -36,34 +37,83 @@ type CreatePostModalProps = {
 };
 
 const backgrounds: PostBackground[] = [
-  { id: "none", label: "Default", className: "bg-(--bg-secondary)" },
-  { id: "teal", label: "Teal", className: "bg-[#17464C]" },
-  { id: "blue", label: "Blue", className: "bg-[#2563EB]" },
-  { id: "purple", label: "Purple", className: "bg-[#7048A8]" },
-  { id: "pink", label: "Pink", className: "bg-[#BE185D]" },
-  { id: "orange", label: "Orange", className: "bg-[#C65D20]" },
-  { id: "dark", label: "Dark", className: "bg-[#20242B]" },
   {
-    id: "ocean",
-    label: "Ocean",
-    className: "bg-gradient-to-br from-[#17464C] to-[#0077B6]",
+    id: "none",
+    label: "Plain",
+    className: "bg-transparent",
+    swatchClass:
+      "bg-(--bg-secondary) border border-dashed border-(--border-color)",
+  },
+  {
+    id: "teal",
+    label: "Deep Teal",
+    className:
+      "bg-gradient-to-br from-[#1B5860] to-[#0F2F34] shadow-inner ring-1 ring-inset ring-white/15",
+    swatchClass: "bg-gradient-to-br from-[#1B5860] to-[#0F2F34]",
+  },
+  {
+    id: "blue",
+    label: "Cobalt",
+    className:
+      "bg-gradient-to-br from-[#2563EB] to-[#1E3A8A] shadow-inner ring-1 ring-inset ring-white/15",
+    swatchClass: "bg-gradient-to-br from-[#2563EB] to-[#1E3A8A]",
+  },
+  {
+    id: "purple",
+    label: "Amethyst",
+    className:
+      "bg-gradient-to-br from-[#7E22CE] to-[#4C1D95] shadow-inner ring-1 ring-inset ring-white/15",
+    swatchClass: "bg-gradient-to-br from-[#7E22CE] to-[#4C1D95]",
+  },
+  {
+    id: "rose",
+    label: "Berry",
+    className:
+      "bg-gradient-to-br from-[#DB2777] to-[#831843] shadow-inner ring-1 ring-inset ring-white/15",
+    swatchClass: "bg-gradient-to-br from-[#DB2777] to-[#831843]",
   },
   {
     id: "sunset",
     label: "Sunset",
-    className: "bg-gradient-to-br from-[#F97316] to-[#BE185D]",
+    className:
+      "bg-gradient-to-br from-[#EA580C] via-[#DB2777] to-[#9D174D] shadow-inner ring-1 ring-inset ring-white/20",
+    swatchClass: "bg-gradient-to-br from-[#EA580C] via-[#DB2777] to-[#9D174D]",
   },
   {
-    id: "night",
-    label: "Night",
-    className: "bg-gradient-to-br from-[#312E81] to-[#111827]",
+    id: "ocean",
+    label: "Ocean",
+    className:
+      "bg-gradient-to-br from-[#0284C7] via-[#0369A1] to-[#17464C] shadow-inner ring-1 ring-inset ring-white/15",
+    swatchClass: "bg-gradient-to-br from-[#0284C7] via-[#0369A1] to-[#17464C]",
+  },
+  {
+    id: "forest",
+    label: "Emerald",
+    className:
+      "bg-gradient-to-br from-[#059669] to-[#064E3B] shadow-inner ring-1 ring-inset ring-white/15",
+    swatchClass: "bg-gradient-to-br from-[#059669] to-[#064E3B]",
+  },
+  {
+    id: "obsidian",
+    label: "Obsidian",
+    className:
+      "bg-gradient-to-br from-[#272B33] to-[#111318] shadow-inner ring-1 ring-inset ring-white/15",
+    swatchClass: "bg-gradient-to-br from-[#272B33] to-[#111318]",
   },
 ];
 
 const audienceOptions = [
   { value: "Public" as const, icon: Globe, description: "Anyone can see this" },
-  { value: "Followers" as const, icon: Users, description: "Your followers only" },
-  { value: "Only me" as const, icon: Lock, description: "Only you can see this" },
+  {
+    value: "Followers" as const,
+    icon: Users,
+    description: "Your followers only",
+  },
+  {
+    value: "Only me" as const,
+    icon: Lock,
+    description: "Only you can see this",
+  },
 ];
 
 export default function CreatePostModal({
@@ -79,7 +129,7 @@ export default function CreatePostModal({
   const [showAudience, setShowAudience] = useState(false);
   const [showEmoji, setShowEmoji] = useState(false);
   const [emojiLoading, setEmojiLoading] = useState(false);
-
+  const [showBackgrounds, setShowBackgrounds] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -105,7 +155,7 @@ export default function CreatePostModal({
   const selectedBackground =
     backgrounds.find((item) => item.id === background) ?? backgrounds[0];
 
-  const hasBackground = background !== "none";
+  const hasBackground = background !== "none" && !preview;
 
   const handleImage = (file?: File) => {
     if (!file || !file.type.startsWith("image/")) return;
@@ -116,6 +166,7 @@ export default function CreatePostModal({
     });
 
     setImage(file);
+    setBackground("none");
   };
 
   const removeImage = () => {
@@ -253,64 +304,94 @@ export default function CreatePostModal({
             </div>
           </div>
 
-          {/* Text Background Selector */}
-          <div className="mt-5">
-            <div className="mb-3 flex items-center gap-2">
-              <Type size={16} className="text-(--text-secondary)" />
-              <span className="text-sm font-semibold text-(--text-primary)">
-                Text background
-              </span>
-              <span className="text-xs text-(--text-secondary)">
-                (Optional)
-              </span>
-            </div>
+          <div className="relative mt-6">
+            <button
+              type="button"
+              onClick={() => setShowBackgrounds((prev) => !prev)}
+              className={`flex h-9 w-9 items-center justify-center rounded-lg transition-colors ${
+                showBackgrounds
+                  ? "bg-[#17464C]/10 text-[#17464C]"
+                  : "text-(--text-secondary) hover:bg-[#17464C]/10 hover:text-[#17464C]"
+              }`}
+            >
+              <Palette size={19} />
+            </button>
 
-            <div className="flex flex-wrap gap-2">
-              {backgrounds.map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  title={item.label}
-                  aria-label={`${item.label} background`}
-                  onClick={() => setBackground(item.id)}
-                  className={`relative h-8 w-8 rounded-lg ${item.className} transition hover:scale-105 ${
-                    background === item.id
-                      ? "ring-2 ring-[#17464C] ring-offset-2 ring-offset-(--card-bg)"
-                      : "border border-(--border-color)"
-                  }`}
-                >
-                  {background === item.id && (
-                    <Check
-                      size={15}
-                      className={`absolute inset-0 m-auto ${
-                        item.id === "none"
-                          ? "text-(--text-primary)"
-                          : "text-white"
-                      }`}
-                    />
-                  )}
-                </button>
-              ))}
-            </div>
+            {showBackgrounds && (
+              <div
+                className={`absolute left-10 top-1/2 z-50 ml-2 -translate-y-1/2 overflow-hidden rounded-xl border border-(--border-color) bg-(--card-bg) shadow-lg transition-[clip-path,opacity] duration-900 ease-[cubic-bezier(0.25,0.1,0.25,1)] ${
+                  showBackgrounds
+                    ? "opacity-100 [clip-path:inset(0_0_0_0_round_12px)]"
+                    : "pointer-events-none opacity-0 [clip-path:inset(0_100%_0_0_round_12px)]"
+                }`}
+              >
+                <div className="flex w-max items-center gap-2 p-2">
+                  {backgrounds.map((item, index) => {
+                    const isSelected = background === item.id;
+                    const isPlain = item.id === "none";
+
+                    return (
+                      <button
+                        key={item.id}
+                        type="button"
+                        title={item.label}
+                        onClick={() => setBackground(item.id)}
+                        style={{
+                          animation: showBackgrounds
+                            ? `colorButtonIn 500ms ease-out ${index * 180}ms both`
+                            : "none",
+                        }}
+                        className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${
+                          item.swatchClass
+                        } ${
+                          isSelected
+                            ? "ring-2 ring-[#17464C] ring-offset-2 ring-offset-(--card-bg)"
+                            : ""
+                        }`}
+                      >
+                        {isSelected ? (
+                          <Check
+                            size={15}
+                            className={
+                              isPlain ? "text-(--text-primary)" : "text-white"
+                            }
+                          />
+                        ) : (
+                          <span
+                            className={`text-xs font-bold ${isPlain ? "text-(--text-secondary)" : "text-white"}`}
+                          >
+                            Aa
+                          </span>
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
           </div>
 
           {/* Text Editor / Live Preview */}
           <div
-            className={`mt-4 min-h-40 overflow-hidden rounded-xl transition-all ${
+            className={`mt-4 overflow-hidden rounded-2xl transition-all duration-200 ${
               hasBackground
-                ? `${selectedBackground.className} flex items-center justify-center p-6`
-                : "bg-transparent"
+                ? `${selectedBackground.className} flex min-h-56 items-center justify-center px-6 py-8`
+                : "min-h-36 bg-transparent"
             }`}
           >
             <textarea
               value={content}
               onChange={(e) => setContent(e.target.value)}
-              placeholder="What's on your mind?"
-              rows={5}
-              className={`min-h-36 w-full resize-y bg-transparent text-[15px] leading-7 outline-none placeholder:opacity-70 ${
+              placeholder={
                 hasBackground
-                  ? "min-h-32 resize-none text-center text-xl font-bold text-white placeholder:text-white/70"
-                  : "text-(--text-primary) placeholder:text-(--text-secondary)"
+                  ? "Write a bold thought..."
+                  : "What's on your mind?"
+              }
+              rows={hasBackground ? 3 : 5}
+              className={`w-full bg-transparent p-4 outline-none transition-all ${
+                hasBackground
+                  ? "resize-none text-center text-xl font-bold leading-snug tracking-tight text-white drop-shadow-xs placeholder:font-semibold placeholder:text-white/75 sm:text-2xl"
+                  : "min-h-32 resize-y text-[15px] leading-7 text-(--text-primary) placeholder:text-(--text-secondary)"
               }`}
             />
           </div>

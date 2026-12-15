@@ -3,6 +3,18 @@
 @import "flag-icons/css/flag-icons.min.css";
 
 
+@keyframes colorButtonIn {
+  from {
+    opacity: 0;
+    transform: translateX(-12px) scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+
 :root {
   --stat-courses: #2563eb;
   --stat-learning: var(--accent-color);
