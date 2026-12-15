@@ -51,7 +51,10 @@ export function ChatThread({
   let newDividerRendered = false;
 
   const router = useRouter();
-  const recipientId = messages.map((m) => m.id);
+  const user={
+    id:3,
+    name:'topu'
+  }
   return (
     <div className="flex flex-col h-screen bg-[#F7FAFC] text-slate-900">
       {/* Top Chat Header */}
@@ -69,7 +72,7 @@ export function ChatThread({
 
           {/* Recipient Info */}
           <Link
-            href={`/community/members/${recipientId}`}
+            href={`/community/u/${encodeURIComponent(user.name)}/${user.id}`}
             className="flex items-center gap-3 min-w-0 group"
           >
             <Image

@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 
 import { ChatMessage } from './Types/chat';
-import { ChatThread } from './community.ChatThread';
+import { ChatThread } from './message.ChatThread';
 
 const INITIAL_MESSAGES: ChatMessage[] = [
   {

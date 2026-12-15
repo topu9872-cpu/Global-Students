@@ -1,7 +1,7 @@
 import { LazyLoader } from "@/COMPONENTS/Shere/LazyLoder";
 
 const DirectChatPage = LazyLoader(
-  () => import("@/COMMUNITYDASHBOARD/community.ChatMain"),
+  () => import("@/COMMUNITYDASHBOARD/message.ChatMain"),
 );
 
 const Page = () => {

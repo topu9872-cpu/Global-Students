@@ -1,29 +1,19 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
+import { useEffect, useState } from "react";
 import EmojiPicker, { EmojiClickData } from "emoji-picker-react";
 import {
   X,
-  ImagePlus,
   Globe,
   Users,
   Lock,
   ChevronDown,
   Smile,
-  Type,
   Check,
   Palette,
 } from "lucide-react";
 
 type Audience = "Public" | "Followers" | "Only me";
-
-type PostBackground = {
-  id: string;
-  label: string;
-  className: string;
-  swatchClass: string;
-};
 
 type CreatePostModalProps = {
   open: boolean;
@@ -31,12 +21,11 @@ type CreatePostModalProps = {
   onPost?: (post: {
     content: string;
     audience: Audience;
-    image: File | null;
     background: string | null;
   }) => void;
 };
 
-const backgrounds: PostBackground[] = [
+const backgrounds = [
   {
     id: "none",
     label: "Plain",
@@ -123,89 +112,42 @@ export default function CreatePostModal({
 }: CreatePostModalProps) {
   const [content, setContent] = useState("");
   const [audience, setAudience] = useState<Audience>("Public");
-  const [image, setImage] = useState<File | null>(null);
-  const [preview, setPreview] = useState<string | null>(null);
   const [background, setBackground] = useState("none");
   const [showAudience, setShowAudience] = useState(false);
   const [showEmoji, setShowEmoji] = useState(false);
   const [emojiLoading, setEmojiLoading] = useState(false);
   const [showBackgrounds, setShowBackgrounds] = useState(false);
-  const fileRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    if (!showEmoji) {
-      setEmojiLoading(false);
-      return;
-    }
-
+    if (!showEmoji) return setEmojiLoading(false);
     setEmojiLoading(true);
     const timer = window.setTimeout(() => setEmojiLoading(false), 600);
-
     return () => window.clearTimeout(timer);
   }, [showEmoji]);
 
-  useEffect(() => {
-    return () => {
-      if (preview) URL.revokeObjectURL(preview);
-    };
-  }, [preview]);
-
   if (!open) return null;
 
-  const selectedBackground =
+  const selectedBg =
     backgrounds.find((item) => item.id === background) ?? backgrounds[0];
-
-  const hasBackground = background !== "none" && !preview;
-
-  const handleImage = (file?: File) => {
-    if (!file || !file.type.startsWith("image/")) return;
-
-    setPreview((previous) => {
-      if (previous) URL.revokeObjectURL(previous);
-      return URL.createObjectURL(file);
-    });
-
-    setImage(file);
-    setBackground("none");
-  };
-
-  const removeImage = () => {
-    setImage(null);
-    setPreview((previous) => {
-      if (previous) URL.revokeObjectURL(previous);
-      return null;
-    });
-
-    if (fileRef.current) fileRef.current.value = "";
-  };
-
-  const handleEmoji = (emojiData: EmojiClickData) => {
-    setContent((prev) => prev + emojiData.emoji);
-  };
+  const hasBackground = background !== "none";
+  const SelectedIcon =
+    audienceOptions.find((item) => item.value === audience)?.icon ?? Globe;
 
   const handlePost = () => {
-    if (!content.trim() && !image) return;
-
+    if (!content.trim()) return;
     onPost?.({
       content: content.trim(),
       audience,
-      image,
       background: hasBackground ? background : null,
     });
-
     setContent("");
     setAudience("Public");
     setBackground("none");
-    setImage(null);
-    setPreview(null);
     setShowEmoji(false);
     setShowAudience(false);
-
+    setShowBackgrounds(false);
     onClose();
   };
-
-  const SelectedIcon =
-    audienceOptions.find((item) => item.value === audience)?.icon ?? Globe;
 
   return (
     <div
@@ -233,7 +175,6 @@ export default function CreatePostModal({
               Share something with your community.
             </p>
           </div>
-
           <button
             type="button"
             onClick={onClose}
@@ -261,7 +202,7 @@ export default function CreatePostModal({
                 <button
                   type="button"
                   onClick={() => {
-                    setShowAudience(!showAudience);
+                    setShowAudience((prev) => !prev);
                     setShowEmoji(false);
                   }}
                   className="flex items-center gap-1.5 rounded-md border border-(--border-color) bg-(--bg-secondary) px-2.5 py-1 text-xs font-medium text-(--text-secondary)"
@@ -273,15 +214,13 @@ export default function CreatePostModal({
 
                 {showAudience && (
                   <div className="absolute left-0 top-full z-30 mt-2 w-64 rounded-xl border border-(--border-color) bg-(--card-bg) p-1 shadow-xl">
-                    {audienceOptions.map((option) => {
-                      const Icon = option.icon;
-
-                      return (
+                    {audienceOptions.map(
+                      ({ value, icon: Icon, description }) => (
                         <button
-                          key={option.value}
+                          key={value}
                           type="button"
                           onClick={() => {
-                            setAudience(option.value);
+                            setAudience(value);
                             setShowAudience(false);
                           }}
                           className="flex w-full items-center gap-3 rounded-lg p-3 text-left transition hover:bg-(--bg-secondary)"
@@ -289,25 +228,27 @@ export default function CreatePostModal({
                           <Icon size={18} className="text-(--text-secondary)" />
                           <span className="flex-1">
                             <span className="block text-sm font-semibold text-(--text-primary)">
-                              {option.value}
+                              {value}
                             </span>
                             <span className="block text-xs text-(--text-secondary)">
-                              {option.description}
+                              {description}
                             </span>
                           </span>
                         </button>
-                      );
-                    })}
+                      ),
+                    )}
                   </div>
                 )}
               </div>
             </div>
           </div>
 
+          {/* Side Slide-out Background Swatches */}
           <div className="relative mt-6">
             <button
               type="button"
               onClick={() => setShowBackgrounds((prev) => !prev)}
+              aria-label="Toggle text backgrounds"
               className={`flex h-9 w-9 items-center justify-center rounded-lg transition-colors ${
                 showBackgrounds
                   ? "bg-[#17464C]/10 text-[#17464C]"
@@ -318,14 +259,8 @@ export default function CreatePostModal({
             </button>
 
             {showBackgrounds && (
-              <div
-                className={`absolute left-10 top-1/2 z-50 ml-2 -translate-y-1/2 overflow-hidden rounded-xl border border-(--border-color) bg-(--card-bg) shadow-lg transition-[clip-path,opacity] duration-900 ease-[cubic-bezier(0.25,0.1,0.25,1)] ${
-                  showBackgrounds
-                    ? "opacity-100 [clip-path:inset(0_0_0_0_round_12px)]"
-                    : "pointer-events-none opacity-0 [clip-path:inset(0_100%_0_0_round_12px)]"
-                }`}
-              >
-                <div className="flex w-max items-center gap-2 p-2">
+              <div className="absolute left-10 top-1/2 z-50  ml-2 -translate-y-1/2 overflow-x-auto p-2">
+                <div className="flex w-max items-center gap-2">
                   {backgrounds.map((item, index) => {
                     const isSelected = background === item.id;
                     const isPlain = item.id === "none";
@@ -337,13 +272,9 @@ export default function CreatePostModal({
                         title={item.label}
                         onClick={() => setBackground(item.id)}
                         style={{
-                          animation: showBackgrounds
-                            ? `colorButtonIn 500ms ease-out ${index * 180}ms both`
-                            : "none",
+                          animation: `colorButtonIn 500ms ease-out ${index * 180}ms both`,
                         }}
-                        className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${
-                          item.swatchClass
-                        } ${
+                        className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${item.swatchClass} ${
                           isSelected
                             ? "ring-2 ring-[#17464C] ring-offset-2 ring-offset-(--card-bg)"
                             : ""
@@ -358,7 +289,9 @@ export default function CreatePostModal({
                           />
                         ) : (
                           <span
-                            className={`text-xs font-bold ${isPlain ? "text-(--text-secondary)" : "text-white"}`}
+                            className={`text-xs font-bold ${
+                              isPlain ? "text-(--text-secondary)" : "text-white"
+                            }`}
                           >
                             Aa
                           </span>
@@ -375,7 +308,7 @@ export default function CreatePostModal({
           <div
             className={`mt-4 overflow-hidden rounded-2xl transition-all duration-200 ${
               hasBackground
-                ? `${selectedBackground.className} flex min-h-56 items-center justify-center px-6 py-8`
+                ? `${selectedBg.className} flex min-h-56 items-center justify-center px-6 py-8`
                 : "min-h-36 bg-transparent"
             }`}
           >
@@ -396,76 +329,35 @@ export default function CreatePostModal({
             />
           </div>
 
-          {/* Image Preview */}
-          {preview && (
-            <div className="relative mt-4 overflow-hidden rounded-xl border border-(--border-color) bg-(--bg-secondary)">
-              <Image
-                src={preview}
-                alt="Post image preview"
-                width={900}
-                height={600}
-                unoptimized
-                className="max-h-80 w-full object-contain"
-              />
-
-              <button
-                type="button"
-                onClick={removeImage}
-                aria-label="Remove image"
-                className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-black/70 text-white transition hover:bg-black"
-              >
-                <X size={17} />
-              </button>
-            </div>
-          )}
-
-          {/* Add to Post */}
+          {/* Add to Post (Emoji Only) */}
           <div className="mt-5 flex items-center justify-between rounded-xl border border-(--border-color) p-3">
             <span className="text-sm font-semibold text-(--text-primary)">
               Add to your post
             </span>
-
-            <div className="flex items-center gap-1">
-              <button
-                type="button"
-                onClick={() => fileRef.current?.click()}
-                aria-label="Add image"
-                className="flex h-10 w-10 items-center justify-center rounded-lg text-green-600 transition hover:bg-(--bg-secondary)"
-              >
-                <ImagePlus size={21} />
-              </button>
-
-              <button
-                type="button"
-                onClick={() => {
-                  setShowEmoji(!showEmoji);
-                  setShowAudience(false);
-                }}
-                aria-label="Open emoji picker"
-                className={`flex h-10 w-10 items-center justify-center rounded-lg transition hover:bg-(--bg-secondary) ${
-                  showEmoji
-                    ? "bg-(--bg-secondary) text-[#17464C]"
-                    : "text-yellow-600"
-                }`}
-              >
-                <Smile size={21} />
-              </button>
-            </div>
-
-            <input
-              ref={fileRef}
-              type="file"
-              accept="image/*"
-              hidden
-              onChange={(e) => handleImage(e.target.files?.[0])}
-            />
+            <button
+              type="button"
+              onClick={() => {
+                setShowEmoji((prev) => !prev);
+                setShowAudience(false);
+              }}
+              aria-label="Open emoji picker"
+              className={`flex h-10 w-10 items-center justify-center rounded-lg transition hover:bg-(--bg-secondary) ${
+                showEmoji
+                  ? "bg-(--bg-secondary) text-[#17464C]"
+                  : "text-yellow-600"
+              }`}
+            >
+              <Smile size={21} />
+            </button>
           </div>
 
           {/* Emoji Picker */}
           {showEmoji && (
             <div className="mt-3 overflow-hidden rounded-xl border border-(--border-color)">
               <EmojiPicker
-                onEmojiClick={handleEmoji}
+                onEmojiClick={(emojiData: EmojiClickData) =>
+                  setContent((prev) => prev + emojiData.emoji)
+                }
                 width="100%"
                 height={350}
                 searchPlaceHolder="Search all emojis..."
@@ -473,7 +365,6 @@ export default function CreatePostModal({
                 lazyLoadEmojis
               />
 
-              {/* Animated Emoji Loader */}
               {emojiLoading && (
                 <div className="flex items-center justify-center gap-2 border-t border-(--border-color) py-3">
                   <span className="flex gap-1">
@@ -498,7 +389,7 @@ export default function CreatePostModal({
         <div className="border-t border-(--border-color) bg-(--card-bg) p-5">
           <button
             type="button"
-            disabled={!content.trim() && !image}
+            disabled={!content.trim()}
             onClick={handlePost}
             className="w-full rounded-xl bg-[#17464C] py-3 text-sm font-semibold text-white transition hover:bg-[#10383D] disabled:cursor-not-allowed disabled:opacity-40"
           >

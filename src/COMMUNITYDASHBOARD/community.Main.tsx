@@ -18,6 +18,7 @@ import {
 import { RightSidebar } from "./community.RightSidebar";
 import CreatePostModal from "./community.create-post";
 import AskQuestionModal from "./community.ask-question";
+import Link from "next/link";
 
 const INITIAL_PEOPLE: Author[] = [
   {
@@ -197,9 +198,11 @@ const [isQuestionOpen, setIsQuestionOpen] = useState(false);
           </div>
 
           <div className="flex items-center gap-3">
+            
             <div className="relative shrink-0">
+              
               <img
-                src="https://i.pravatar.cc/150?u=alex"
+                src="https://i.pravatar.cc/100?img=32"
                 alt="Your avatar"
                 className="w-9 h-9 rounded-full object-cover bg-slate-200"
               />

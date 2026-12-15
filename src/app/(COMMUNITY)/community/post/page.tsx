@@ -1,9 +1,13 @@
-import CommunityPostsPage from "@/COMMUNITYDASHBOARD/post.MainPage";
+import { LazyLoader } from "@/COMPONENTS/Shere/LazyLoder";
+
+const CommunityPostsPage = LazyLoader(
+  () => import("@/COMMUNITYDASHBOARD/post.MainPage"),
+);
 
 const Page = () => {
   return (
     <div>
-      <CommunityPostsPage/>
+      <CommunityPostsPage />
     </div>
   );
 };

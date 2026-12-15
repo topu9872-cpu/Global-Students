@@ -21,6 +21,7 @@ import {
   StudyGroupPost,
 } from "./Types/community";
 import { CommentItem, CommentModal } from "./community.CommentModal";
+import Link from "next/link";
 
 function countAllComments(items: CommentItem[]): number {
   return items.reduce(
@@ -201,9 +202,12 @@ export function DiscussionCard({
                 className="h-9 w-9 shrink-0 rounded-full bg-slate-200 object-cover"
               />
               <div className="min-w-0">
-                <h4 className="truncate text-sm font-semibold text-slate-900">
+                <Link
+                  href={`/community/u/${encodeURIComponent(post.author.name)}/${post.author.id}`}
+                  className="truncate  hover:underline text-sm font-semibold text-slate-900"
+                >
                   {post.author.name}
-                </h4>
+                </Link>
                 <p className="truncate text-[11px] text-slate-500">
                   {post.author.subtitle} · {post.timeAgo}
                 </p>

@@ -1,16 +1,13 @@
 "use client";
-
-import React from "react";
 import {
   FileText,
-  HelpCircle,
   Users,
   MessageSquare,
   Bookmark,
-  PenLine,
   PanelsTopLeft,
 } from "lucide-react";
 import Link from "next/link";
+import { IoIosPeople } from "react-icons/io";
 
 interface LeftSidebarProps {
   activeNav: string;
@@ -21,7 +18,12 @@ export function LeftSidebar({ activeNav, onSelectNav }: LeftSidebarProps) {
   const communityLinks = [
     { name: "Feed", href: "/community", icon: FileText },
 
-    { name: "Study Groups", href: "/community/stady-groups", icon: Users },
+    {
+      name: "Study Groups",
+      href: "/community/study-groups",
+      icon: IoIosPeople,
+    },
+    { name: "People", href: "/community/people", icon: Users },
     {
       name: "Messages",
       href: "/community/messages",
