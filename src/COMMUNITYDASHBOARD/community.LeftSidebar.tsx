@@ -1,6 +1,6 @@
-'use client';
+"use client";
 
-import React from 'react';
+import React from "react";
 import {
   FileText,
   HelpCircle,
@@ -8,8 +8,9 @@ import {
   MessageSquare,
   Bookmark,
   PenLine,
-} from 'lucide-react';
-import Link from 'next/link';
+  PanelsTopLeft,
+} from "lucide-react";
+import Link from "next/link";
 
 interface LeftSidebarProps {
   activeNav: string;
@@ -18,17 +19,21 @@ interface LeftSidebarProps {
 
 export function LeftSidebar({ activeNav, onSelectNav }: LeftSidebarProps) {
   const communityLinks = [
-    { name: 'Feed', href:'/community', icon: FileText },
-    { name: 'Questions',href:'/community/questions', icon: HelpCircle },
-    { name: 'Study Groups', href:'/community/groups', icon: Users },
-    { name: 'Messages', href:'/community/messages', icon: MessageSquare, badge: 3 },
-    { name: 'Bookmarks',href:'/community/bookmarks', icon: Bookmark },
+    { name: "Feed", href: "/community", icon: FileText },
+
+    { name: "Study Groups", href: "/community/groups", icon: Users },
+    {
+      name: "Messages",
+      href: "/community/messages",
+      icon: MessageSquare,
+      badge: 3,
+    },
+    { name: "Bookmarks", href: "/community/bookmarks", icon: Bookmark },
   ];
 
   const activityLinks = [
-    { name: 'Posts', icon: FileText },
-    { name: 'Answers', icon: PenLine },
-    { name: 'Groups', icon: Users },
+    { name: "Post", href: "/community/post", icon: PanelsTopLeft },
+    { name: "Groups", icon: Users, href: "/community/post" },
   ];
 
   return (
@@ -43,13 +48,14 @@ export function LeftSidebar({ activeNav, onSelectNav }: LeftSidebarProps) {
             const Icon = item.icon;
             const isActive = activeNav === item.name;
             return (
-              <Link href={item.href}
+              <Link
+                href={item.href}
                 key={item.name}
                 onClick={() => onSelectNav(item.name)}
                 className={`w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
                   isActive
-                    ? 'bg-[#E1ECF2] text-[#14434A] font-semibold'
-                    : 'text-slate-600 hover:bg-slate-200/50 hover:text-slate-900'
+                    ? "bg-[#E1ECF2] text-[#14434A] font-semibold"
+                    : "text-slate-600 hover:bg-slate-200/50 hover:text-slate-900"
                 }`}
               >
                 <span className="flex items-center gap-3">
@@ -77,18 +83,19 @@ export function LeftSidebar({ activeNav, onSelectNav }: LeftSidebarProps) {
             const Icon = item.icon;
             const isActive = activeNav === item.name;
             return (
-              <button
+              <Link
+                href={item.href}
                 key={item.name}
                 onClick={() => onSelectNav(item.name)}
                 className={`w-full flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
                   isActive
-                    ? 'bg-[#E1ECF2] text-[#14434A] font-semibold'
-                    : 'text-slate-600 hover:bg-slate-200/50 hover:text-slate-900'
+                    ? "bg-[#E1ECF2] text-[#14434A] font-semibold"
+                    : "text-slate-600 hover:bg-slate-200/50 hover:text-slate-900"
                 }`}
               >
                 <Icon className="w-4 h-4 stroke-2" />
                 {item.name}
-              </button>
+              </Link>
             );
           })}
         </nav>
