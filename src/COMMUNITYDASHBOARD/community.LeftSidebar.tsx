@@ -33,7 +33,6 @@ export function LeftSidebar({ activeNav, onSelectNav }: LeftSidebarProps) {
 
   const activityLinks = [
     { name: "Post", href: "/community/post", icon: PanelsTopLeft },
-    { name: "Groups", icon: Users, href: "/community/post" },
   ];
 
   return (

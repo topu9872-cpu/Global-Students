@@ -25,7 +25,7 @@ import { CommentItem, CommentModal } from "./community.CommentModal";
 function countAllComments(items: CommentItem[]): number {
   return items.reduce(
     (sum, item) => sum + 1 + countAllComments(item.replies),
-    0
+    0,
   );
 }
 
@@ -256,19 +256,6 @@ export function DiscussionCard({
         </div>
 
         <div>
-          <div className="flex items-center justify-between border-b border-slate-100 pb-2 text-xs text-slate-500">
-            <span className="flex items-center gap-1">
-              <ThumbsUp className="h-3.5 w-3.5" /> {likesCount}
-            </span>
-            <button
-              type="button"
-              onClick={() => setCommentsOpen(true)}
-              className="flex items-center gap-1 hover:underline"
-            >
-              <MessageSquare className="h-3.5 w-3.5" /> {totalComments}
-            </button>
-          </div>
-
           <div className="relative flex items-center justify-between pt-2.5 text-xs font-medium text-slate-600">
             <button
               type="button"
@@ -277,8 +264,8 @@ export function DiscussionCard({
                 setLikesCount((n) => (isLiked ? n - 1 : n + 1));
                 onToggleLike(post.id);
               }}
-              className={`flex items-center gap-1 rounded-lg px-1.5 py-1 hover:bg-slate-50 ${
-                isLiked ? "font-semibold text-red-500" : ""
+              className={`flex items-center gap-1 rounded-lg px-3 space-x-1.5 py-1 ${
+                isLiked ? "font-semibold text-red-500 bg-red-100" : ""
               }`}
             >
               {isLiked ? (
@@ -286,7 +273,7 @@ export function DiscussionCard({
               ) : (
                 <FaRegHeart className="size-3.5" />
               )}
-              <span>Like</span>
+              {likesCount}{" "}
             </button>
 
             <button
@@ -294,7 +281,7 @@ export function DiscussionCard({
               onClick={() => setCommentsOpen(true)}
               className="flex items-center gap-1 rounded-lg px-1.5 py-1 hover:bg-slate-50 hover:text-[#17464C]"
             >
-              <MessageSquare className="h-3.5 w-3.5" /> Comment
+              <MessageSquare className="h-3.5 w-3.5" /> {totalComments}
             </button>
 
             <button
@@ -614,9 +601,7 @@ export function StudyGroupCard({
               onToggleSave(group.id);
             }}
             aria-label="Save group"
-            className={`hover:text-slate-800 ${
-              saved ? "text-[#17464C]" : ""
-            }`}
+            className={`hover:text-slate-800 ${saved ? "text-[#17464C]" : ""}`}
           >
             <Bookmark
               className="h-4 w-4"
